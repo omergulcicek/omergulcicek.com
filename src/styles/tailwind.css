@@ -311,6 +311,284 @@ html:not([data-entered]) main[data-enter] > :first-child > :has([data-page-rail]
   }
 }
 
+/* The Gitscout cards in the hero and in a post (GitscoutCard, MdxSeasonCard), copied from gitscout.io: its colors belong to
+   the card, so they stay the same in both themes. --card-mx and --card-my are where the light
+   falls; the pointer moves them on the new card, the old card ignores them. */
+@property --card-mx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 35%;
+}
+
+@property --card-my {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 25%;
+}
+
+.gs-card {
+  --gs-frame-1: #fff1b3;
+  --gs-frame-2: #b0820f;
+  --gs-bg-1: #fde68a;
+  --gs-bg-2: #e6b843;
+  --gs-ink: #2e2100;
+  --gs-muted: rgb(46 33 0 / 0.74);
+  --gs-line: #9a6f0a;
+  --gs-flag: #e30a17;
+  --gs-verified: #0089d0;
+  --gs-sheen: 0.55;
+  --gs-accent: var(--gs-ink);
+  color: var(--gs-ink);
+  background-color: var(--gs-frame-2);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--gs-frame-1) 70%, transparent),
+    0 24px 48px -16px color-mix(in oklab, var(--gs-frame-2) 30%, transparent);
+}
+
+.gs-card[data-variant="new-year"] {
+  --gs-frame-1: #fffaf0;
+  --gs-frame-2: #c9a24f;
+  --gs-bg-1: #ffffff;
+  --gs-bg-2: #f2f6fb;
+  --gs-ink: #13233f;
+  --gs-accent: #1b3466;
+  --gs-muted: rgb(19 35 63 / 0.72);
+  --gs-line: #c9a24f;
+  --gs-sheen: 0.35;
+  --gs-snow: #8fabcf;
+  --gs-firework: #3cbbf9;
+  --gs-carrot: #bf7c24;
+  --gs-scarf: oklch(0.704 0.191 22.216);
+  background-image: linear-gradient(
+    135deg,
+    var(--gs-frame-1),
+    var(--gs-frame-2) 35%,
+    var(--gs-frame-1) 60%,
+    var(--gs-frame-2)
+  );
+}
+
+.gs-card-accent {
+  color: var(--gs-accent);
+}
+
+.gs-card-inner {
+  background-color: var(--gs-bg-1);
+  background-image:
+    linear-gradient(
+      120deg,
+      transparent 22%,
+      rgb(255 255 255 / var(--gs-sheen)) 40%,
+      transparent 58%
+    ),
+    linear-gradient(170deg, var(--gs-bg-1), var(--gs-bg-2));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gs-frame-1) 30%, transparent);
+}
+
+.gs-card[data-variant="new"] .gs-card-inner {
+  background-size:
+    250% 100%,
+    auto;
+  background-position:
+    calc(100% - var(--card-mx)) 0,
+    0 0;
+}
+
+.gs-card-texture {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--gs-line) 22%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 12px 12px;
+  mask-image: linear-gradient(180deg, black, transparent 70%);
+}
+
+.gs-card-muted {
+  color: var(--gs-muted);
+}
+
+.gs-card-chip {
+  background-color: color-mix(in oklab, var(--gs-line) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gs-line) 35%, transparent);
+}
+
+.gs-card-rule {
+  border-color: color-mix(in oklab, var(--gs-line) 30%, transparent);
+}
+
+.gs-card[data-variant="old"] .gs-card-portrait {
+  box-shadow:
+    0 0 0 3px var(--gs-bg-1),
+    0 0 0 5px var(--gs-line);
+}
+
+.gs-card:not([data-variant="old"]) .gs-card-portrait {
+  padding: 3px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--gs-bg-1), var(--gs-bg-1)) padding-box,
+    linear-gradient(145deg, var(--gs-frame-1), var(--gs-frame-2)) border-box;
+}
+
+.gs-card [data-tier="poor"] {
+  color: #7f1d1d;
+}
+
+.gs-card [data-tier="good"] {
+  color: #713f12;
+}
+
+.gs-card [data-tier="great"] {
+  color: #365314;
+}
+
+.gs-card-badge {
+  --gs-hue: 240;
+  color: oklch(0.4 0.14 var(--gs-hue));
+  background-color: oklch(0.4 0.14 var(--gs-hue) / 0.12);
+  box-shadow: inset 0 0 0 1px oklch(0.4 0.14 var(--gs-hue) / 0.28);
+}
+
+.gs-card-badge[data-hue="star"] {
+  --gs-hue: 85;
+}
+
+.gs-card-badge[data-hue="earth"] {
+  --gs-hue: 175;
+}
+
+.gs-card-badge[data-hue="commit"] {
+  --gs-hue: 15;
+}
+
+.gs-card-tilt {
+  perspective: 900px;
+}
+
+.gs-card-tilt-inner {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 500ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.gs-card-tilt[data-tilting] .gs-card-tilt-inner {
+  scale: 1.02;
+  transition:
+    transform 80ms linear,
+    scale 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+}
+
+/* The tilt already moves the card; the hover lift keeps its rise but drops its small turn. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-lift:has(.gs-card-tilt):hover {
+    transform: translateY(-6px);
+  }
+}
+
+.gs-card-glare {
+  opacity: 0;
+  background: radial-gradient(
+    farthest-corner circle at var(--card-mx) var(--card-my),
+    rgb(255 255 255 / 0.55) 0%,
+    rgb(255 255 255 / 0.15) 30%,
+    transparent 65%
+  );
+  mix-blend-mode: overlay;
+  transition: opacity 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.gs-card-tilt[data-tilting] .gs-card-glare {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gs-card-glare {
+    animation: gs-glare-sweep 1100ms cubic-bezier(0.23, 1, 0.32, 1) 250ms backwards;
+  }
+}
+
+@keyframes gs-glare-sweep {
+  0% {
+    --card-mx: -20%;
+    --card-my: 10%;
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 0.6;
+  }
+
+  100% {
+    --card-mx: 120%;
+    --card-my: 60%;
+    opacity: 0;
+  }
+}
+
+/* Two 320px cards and their gap need a 672px column; a narrower one shrinks or stacks them. */
+@container (width < 42rem) {
+  .gs-card-size {
+    zoom: 0.76;
+  }
+}
+
+@container (width < 32rem) {
+  .gs-card-size {
+    zoom: 1;
+  }
+}
+
+@container (width < 20rem) {
+  .gs-card-size {
+    zoom: 0.88;
+  }
+}
+
+/* Cards held like a hand (MdxCardFan). --fan-i is a card's place from the middle, -2 to 2 with
+   five cards. The slot keeps its spot and the card inside it moves, so a card rising away from
+   the pointer does not flicker. */
+.card-fan {
+  --fan-step: 14%;
+}
+
+.card-fan-slot {
+  position: absolute;
+  top: 12%;
+  left: calc(50% + var(--fan-i) * var(--fan-step));
+  z-index: var(--fan-z);
+  width: 32%;
+  transform: translateX(-50%) translateY(calc(var(--fan-i) * var(--fan-i) * 4%))
+    rotate(calc(var(--fan-i) * 6deg));
+  transition: left 400ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card-fan-card {
+  border-radius: 9% / 6%;
+  box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.5);
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-fan:hover {
+    --fan-step: 16%;
+  }
+
+  .card-fan-slot:hover {
+    z-index: 10;
+  }
+
+  .card-fan-slot:hover .card-fan-card {
+    transform: rotate(calc(var(--fan-i) * -6deg)) translateY(-5%) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-fan-slot,
+  .card-fan-card {
+    transition: none;
+  }
+}
+
 /* Two icons in one spot, cross-faded on a state change: copy to copied, moon to sun. The first
    child shows by default; [data-copied] on the button or the dark theme shows the second. */
 .icon-swap {

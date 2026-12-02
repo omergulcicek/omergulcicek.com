@@ -41,6 +41,14 @@ export const ISLANDS = new Map<string, IslandLoader>([
     }
   ],
   [
+    "gitscout-cards",
+    async () => {
+      const { GitscoutCards } = await import("@/features/blog/components/mdx/islands/GitscoutCards")
+      const schema = z.object({ locale: localeSchema })
+      return (props) => createElement(GitscoutCards, schema.parse(props))
+    }
+  ],
+  [
     "mask-demo",
     async () => {
       const { MaskDemo } = await import("@/features/blog/components/mdx/islands/MaskDemo")

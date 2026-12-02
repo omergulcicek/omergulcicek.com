@@ -3,17 +3,20 @@ import type { ComponentProps } from "react"
 import { AddressDemo } from "@/features/blog/components/mdx/islands/AddressDemo"
 import { ButtonHierarchyDemo } from "@/features/blog/components/mdx/islands/ButtonHierarchyDemo"
 import { CssDemo } from "@/features/blog/components/mdx/islands/CssDemo"
+import { GitscoutCards } from "@/features/blog/components/mdx/islands/GitscoutCards"
 import { MaskDemo } from "@/features/blog/components/mdx/islands/MaskDemo"
 import { PasswordDemo } from "@/features/blog/components/mdx/islands/PasswordDemo"
 import { TokenDemo } from "@/features/blog/components/mdx/islands/TokenDemo"
 import { MdxAreaChart } from "@/features/blog/components/mdx/MdxAreaChart"
 import { MdxBookInfo } from "@/features/blog/components/mdx/MdxBookInfo"
 import { MdxButtonVariants } from "@/features/blog/components/mdx/MdxButtonVariants"
+import { MdxCardFan } from "@/features/blog/components/mdx/MdxCardFan"
 import { MdxImageStrip } from "@/features/blog/components/mdx/MdxImageStrip"
 import { MdxIsland } from "@/features/blog/components/mdx/MdxIsland"
 import { MdxLinksReview } from "@/features/blog/components/mdx/MdxLinksReview"
 import { MdxMediaInfo } from "@/features/blog/components/mdx/MdxMediaInfo"
 import { MdxNotice } from "@/features/blog/components/mdx/MdxNotice"
+import { MdxSeasonCard } from "@/features/blog/components/mdx/MdxSeasonCard"
 import { MdxTable } from "@/features/blog/components/mdx/MdxTable"
 import type { CssDemoName } from "@/features/blog/constants/css-demos.constants"
 import type { GetImageSize } from "@/features/blog/helpers/rehype-figure-captions"
@@ -50,6 +53,8 @@ export function getMdxComponents(locale: Locale, getImageSize: GetImageSize) {
     ChartAreaLinear: (props: WithoutLocale<ComponentProps<typeof MdxAreaChart>>) => (
       <MdxAreaChart {...props} locale={locale} />
     ),
+    CardFan: MdxCardFan,
+    SeasonCard: () => <MdxSeasonCard locale={locale} />,
     ImagesCarousel: (props: Pick<ComponentProps<typeof MdxImageStrip>, "images">) => (
       <MdxImageStrip
         images={props.images}
@@ -77,6 +82,11 @@ export function getMdxComponents(locale: Locale, getImageSize: GetImageSize) {
     ButtonHierarchyDemo: () => (
       <MdxIsland name="button-hierarchy-demo" props={{ locale }}>
         <ButtonHierarchyDemo locale={locale} />
+      </MdxIsland>
+    ),
+    GitscoutCards: () => (
+      <MdxIsland name="gitscout-cards" props={{ locale }}>
+        <GitscoutCards locale={locale} />
       </MdxIsland>
     ),
     TokenDemo: () => (

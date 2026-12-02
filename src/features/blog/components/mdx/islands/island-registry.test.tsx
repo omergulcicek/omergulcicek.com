@@ -30,6 +30,7 @@ const PROPLESS = [
   "ViraMaskDemo",
   "ViraAddressDemo",
   "ButtonHierarchyDemo",
+  "GitscoutCards",
   "TokenDemo",
   "ViraPasswordDemo"
 ] as const
