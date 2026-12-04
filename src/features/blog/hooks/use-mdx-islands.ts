@@ -10,8 +10,10 @@ import { ISLANDS } from "@/features/blog/components/mdx/islands/island-registry"
  * Brings the post's interactive MDX components to life. They sit in server HTML set with
  * `dangerouslySetInnerHTML`, outside React's tree, so each one gets a small root of its own.
  * A root renders over the identical static markup, so nothing visibly changes on load.
+ * `html` is the post's markup: when it changes, React replaces the islands' elements, so they
+ * start again in the new ones.
  */
-export function useMdxIslands(ref: RefObject<HTMLElement | null>) {
+export function useMdxIslands(ref: RefObject<HTMLElement | null>, html: string) {
   useEffect(() => {
     const container = ref.current
     if (!container) return
@@ -42,5 +44,5 @@ export function useMdxIslands(ref: RefObject<HTMLElement | null>) {
       cancelled = true
       for (const root of roots) root.unmount()
     }
-  }, [ref])
+  }, [ref, html])
 }

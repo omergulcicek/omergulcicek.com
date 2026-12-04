@@ -11,13 +11,33 @@ const PROPERTIES = ["--card-mx", "--card-my", "--rx", "--ry"] as const
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value))
 
+/** How much of the card must be on screen before its light sweeps across it. */
+const SWEEP_THRESHOLD = 0.6
+
 /**
  * Turns a card toward the pointer and moves its light along, as on gitscout.io. The position
  * goes to CSS variables once per frame, without React state, so a moving pointer never
- * re-renders the card.
+ * re-renders the card. The one sweep of light waits until the card is in view: a card far
+ * down a post would otherwise play it before anyone scrolls there.
  */
 export function useCardTilt<T extends HTMLElement>() {
   const ref = useRef<T>(null)
+
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return
+        node.dataset.sweep = ""
+        observer.disconnect()
+      },
+      { threshold: SWEEP_THRESHOLD }
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const node = ref.current

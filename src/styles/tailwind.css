@@ -505,6 +505,11 @@ html:not([data-entered]) main[data-enter] > :first-child > :has([data-page-rail]
   .gs-card-glare {
     animation: gs-glare-sweep 1100ms cubic-bezier(0.23, 1, 0.32, 1) 250ms backwards;
   }
+
+  /* A card that tilts sweeps once it is in view (useCardTilt sets data-sweep), not on load. */
+  .gs-card-tilt:not([data-sweep]) .gs-card-glare {
+    animation: none;
+  }
 }
 
 @keyframes gs-glare-sweep {

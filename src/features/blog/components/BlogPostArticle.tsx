@@ -50,7 +50,7 @@ export function BlogPostArticle({ category, slug }: BlogPostArticleProps) {
   const contentRef = useRef<HTMLDivElement>(null)
   useCodeBlockActions(contentRef)
   useImageZoom(contentRef)
-  useMdxIslands(contentRef)
+  useMdxIslands(contentRef, post.html)
 
   const basePath = category === "technical" ? "/blog" : "/notes"
   const url = localizedUrl(`${basePath}/${slug}`, locale)
