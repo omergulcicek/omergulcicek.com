@@ -22,12 +22,12 @@ const AVATAR = "/img/gitscout-avatar.webp"
 
 /** The old card colored each stat by its tier; the new one prints them in the card's ink. */
 const STATS = [
-  { key: "act", value: 87, tier: "great" },
+  { key: "act", value: 88, tier: "great" },
   { key: "imp", value: 78, tier: "good" },
   { key: "com", value: 70, tier: "good" },
-  { key: "rep", value: 59, tier: "poor" },
+  { key: "rep", value: 70, tier: "good" },
   { key: "con", value: 82, tier: "great" },
-  { key: "exp", value: 84, tier: "great" }
+  { key: "exp", value: 85, tier: "great" }
 ] as const
 
 const STAT_LABELS = {
@@ -73,7 +73,7 @@ export function GitscoutCardFace({
         <div className="relative flex items-start justify-between">
           <div className="relative flex flex-col">
             <span className="gs-card-accent text-6xl leading-none font-bold tracking-tighter tabular-nums">
-              78
+              80
             </span>
             <span lang="en" className="mt-1.5 text-xs font-semibold tracking-widest uppercase">
               Frontend
