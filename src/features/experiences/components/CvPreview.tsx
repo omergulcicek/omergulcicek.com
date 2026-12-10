@@ -19,8 +19,8 @@ const CV_FILES = { tr: "/omergulcicek_cv.pdf", en: "/omergulcicek_eng_cv.pdf" } 
 const CV_THUMBNAILS = { tr: "/media/cv/cv-tr.webp", en: "/media/cv/cv-en.webp" } as const
 
 /** Both PDFs have the same pages and date; update these with the files. */
-const CV_PAGES = 3
-const CV_UPDATED = "2026-10"
+const CV_PAGES = 2
+const CV_UPDATED = "2026-12"
 
 type CvLang = keyof typeof CV_FILES
 

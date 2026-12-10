@@ -39,8 +39,8 @@
       "startDate": "2025-12",
       "endDate": null,
       "summary": {
-        "tr": "Frontend geliştiriciler için açık kaynak ViraStack ekosistemini ve GitHub profillerini koleksiyon kartına dönüştüren Gitscout'u geliştiriyorum.",
-        "en": "Building ViraStack, an open-source ecosystem for frontend developers, and Gitscout, which turns GitHub profiles into collectible cards."
+        "tr": "Frontend geliştiriciler için açık kaynak ViraStack ekosistemini ve GitHub profillerini geliştirici kartına dönüştüren Gitscout'u geliştiriyorum.",
+        "en": "Building ViraStack, an open-source ecosystem for frontend developers, and Gitscout, which turns GitHub profiles into developer cards."
       },
       "technologies": ["React", "Next.js", "TypeScript", "TanStack Query", "Tailwind CSS"],
       "highlights": [
@@ -55,8 +55,8 @@
               "en": "Founded ViraStack, an open-source ecosystem that brings long-term quality and architectural order to frontend projects."
             },
             {
-              "tr": "Ekosistemde ücretsiz bir eğitim platformu, tek komutla üretime hazır proje kuran bir başlatıcı, AI ajanları için mimari kit ve erişilebilir React form paketleri yer alıyor.",
-              "en": "The ecosystem includes a free learning platform, a one-command starter for production-ready projects, an architecture kit for AI agents and accessible React form packages."
+              "tr": "Ekosistemde ücretsiz bir eğitim platformu, tek komutla üretime hazır proje kuran bir başlatıcı, AI ajanları için mimari kural seti ve erişilebilir React form paketleri yer alıyor.",
+              "en": "The ecosystem includes a free learning platform, a one-command starter for production-ready projects, an architecture rule set for AI agents and accessible React form packages."
             },
             {
               "tr": "Ürün kararlarını, geliştirmeyi, dokümantasyonu ve npm yayın sürecini uçtan uca yönetiyorum.",
@@ -71,8 +71,8 @@
           "href": "https://gitscout.io",
           "items": [
             {
-              "tr": "GitHub profilini bir koleksiyon kartına dönüştürüp liderlik tablosundaki yerini gösteren, iki geliştiriciyi karşılaştırmayı da sağlayan bir platform geliştirdim.",
-              "en": "Built a platform that turns a GitHub profile into a collectible card, shows where it ranks on the leaderboard and lets two developers go head to head."
+              "tr": "GitHub profilini bir geliştirici kartına dönüştürüp liderlik tablosundaki yerini gösteren, iki geliştiriciyi karşılaştırmayı da sağlayan bir platform geliştirdim.",
+              "en": "Built a platform that turns a GitHub profile into a developer card, shows where it ranks on the leaderboard and lets two developers go head to head."
             }
           ]
         }
@@ -165,7 +165,7 @@
     {
       "id": "gordion",
       "company": "Gordion",
-      "parent": "Jollytur",
+      "parent": "Jolly",
       "logo": "/media/company/gordion-112.webp",
       "role": {
         "tr": "Kıdemli Yazılım Mühendisi",
@@ -187,8 +187,8 @@
       "technologies": ["React", "Next.js", "GraphQL", "Styled Components", "Tailwind CSS"],
       "highlights": [
         {
-          "tr": "Jollytur'un otel, uçak bileti ve kültür turu rezervasyon platformları için ölçeklenebilir frontend mimarileri kurdum; GraphQL entegrasyonuyla veri akışını sadeleştirdim.",
-          "en": "Built scalable frontend architectures for Jollytur's hotel, flight and cultural tour booking platforms; simplified data flow through GraphQL integration."
+          "tr": "Jolly ağı üzerinden otellere ve firmalara sunulan otel, uçak bileti ve kültür turu rezervasyon platformlarının ölçeklenebilir frontend mimarilerini kurdum; GraphQL entegrasyonuyla veri akışını sadeleştirdim.",
+          "en": "Built scalable frontend architectures for hotel, flight and cultural tour booking platforms sold to hotels and companies through the Jolly network; simplified data flow through GraphQL integration."
         },
         {
           "tr": "Kurumsal UI Kit ve tasarım sistemi geliştirdim; 3+ rezervasyon ürününde kullanılarak yeni sayfa geliştirme süresini yaklaşık %30 kısalttı.",
@@ -250,8 +250,8 @@
       "startDate": "2020-12",
       "endDate": "2021-02",
       "summary": {
-        "tr": "30 öğrenciye Frontend 101 verdim.",
-        "en": "Taught Frontend 101 to 30 students."
+        "tr": "30 öğrenciye Frontend eğitimi verdim.",
+        "en": "Taught frontend development to 30 students."
       },
       "technologies": ["HTML", "CSS", "JavaScript", "Git", "React"],
       "highlights": []
@@ -446,8 +446,8 @@
       "repo": "omergulcicek/gitscout",
       "npm": null,
       "description": {
-        "tr": "GitHub kullanıcı adını yaz, koleksiyon kartını oluştur ve liderlik tablosundaki yerini gör.",
-        "en": "Enter a GitHub username, get your collectible card and see where you rank on the leaderboard."
+        "tr": "GitHub kullanıcı adını yaz, geliştirici kartını oluştur ve liderlik tablosundaki yerini gör.",
+        "en": "Enter a GitHub username, get your developer card and see where you rank on the leaderboard."
       }
     },
     {
