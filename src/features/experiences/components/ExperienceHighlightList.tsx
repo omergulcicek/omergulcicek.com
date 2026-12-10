@@ -1,9 +1,10 @@
-import { ArrowUpRightIcon } from "lucide-react"
 import { cn } from "cn"
 
 import type { Me } from "@/schemas/me.schema"
 
 import { localize } from "@/helpers/localize"
+
+import { ExperienceExternalLink } from "@/features/experiences/components/ExperienceExternalLink"
 
 type Highlights = Me["experiences"][number]["highlights"]
 type Highlight = Highlights[number]
@@ -60,18 +61,7 @@ export function ExperienceHighlightList({ highlights }: { highlights: Highlights
                 group.bordered && "border border-border"
               )}
             />
-            <a
-              href={group.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-0.5 underline-offset-4 hover:underline"
-            >
-              {group.project}
-              <ArrowUpRightIcon
-                aria-hidden
-                className="size-3.5 text-muted-foreground transition-[translate] duration-150 ease-out motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-              />
-            </a>
+            <ExperienceExternalLink href={group.href}>{group.project}</ExperienceExternalLink>
           </h3>
           <ItemList items={group.items} />
         </div>

@@ -40,6 +40,8 @@ export const meSchema = z.strictObject({
       company: z.union([z.string().min(1), localizedSchema]),
       /** The brand or project the work was for, shown muted beside the company ("Alışgidiş"); `null` for none. */
       parent: z.string().min(1).nullable(),
+      /** The company's website; `null` for work with no company, such as open source. */
+      href: z.url().nullable(),
       /** One logo, or two for work spread across two projects, shown fanned out. */
       // An array, not a tuple: JSON imports type arrays as `string[]`, and the type must accept me.json.
       logo: z.union([z.string().startsWith("/"), z.array(z.string().startsWith("/")).length(2)]),

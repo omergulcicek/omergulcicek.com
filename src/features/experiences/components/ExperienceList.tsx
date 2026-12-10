@@ -79,7 +79,12 @@ function FeaturedEntry({ experience, last }: EntryProps) {
       <article className="flex flex-col gap-3">
         <header className="flex flex-col gap-1">
           <div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <ExperienceCompany as="h2" company={text.company} parent={text.parent} />
+            <ExperienceCompany
+              as="h2"
+              company={text.company}
+              parent={text.parent}
+              href={experience.href}
+            />
             <span className="shrink-0 text-xs text-muted-foreground">
               <ExperiencePeriod
                 startDate={experience.startDate}
@@ -114,7 +119,12 @@ function CompactEntry({ experience, last }: EntryProps) {
       <ExperienceLogo logo={experience.logo} size="sm" className="mx-auto" />
       <article className="flex flex-col gap-1">
         <div className="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
-          <ExperienceCompany as="h3" company={text.company} parent={text.parent} />
+          <ExperienceCompany
+            as="h3"
+            company={text.company}
+            parent={text.parent}
+            href={experience.href}
+          />
           <span className="shrink-0 text-xs text-muted-foreground">
             <ExperiencePeriod
               startDate={experience.startDate}

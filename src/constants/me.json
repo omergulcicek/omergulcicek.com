@@ -27,6 +27,7 @@
       "id": "open-source",
       "company": { "tr": "Açık Kaynak", "en": "Open Source" },
       "parent": "ViraStack · Gitscout",
+      "href": null,
       "logo": ["/media/company/virastack-112.webp", "/media/company/gitscout-112.webp"],
       "role": {
         "tr": "Proje Sahibi ve Geliştirici",
@@ -82,6 +83,7 @@
       "id": "machinarium",
       "company": "Machinarium",
       "parent": null,
+      "href": "https://www.machinarium.co",
       "logo": "/media/company/machinarium-112.webp",
       "role": {
         "tr": "Yazılım Takım Lideri",
@@ -124,6 +126,7 @@
       "id": "alisgidis",
       "company": "Fibabanka",
       "parent": "Alışgidiş",
+      "href": "https://www.fibabanka.com.tr",
       "logo": "/media/company/fibabanka-112.webp",
       "role": {
         "tr": "Yazılım Takım Lideri",
@@ -166,6 +169,7 @@
       "id": "gordion",
       "company": "Gordion",
       "parent": "Jolly",
+      "href": "https://www.gordionteknoloji.com",
       "logo": "/media/company/gordion-112.webp",
       "role": {
         "tr": "Kıdemli Yazılım Mühendisi",
@@ -204,6 +208,7 @@
       "id": "hangikredi",
       "company": "HangiKredi",
       "parent": null,
+      "href": "https://www.hangikredi.com",
       "logo": "/media/company/hangikredi-112.webp",
       "role": {
         "tr": "Yazılım Mühendisi",
@@ -238,6 +243,7 @@
       "id": "kodluyoruz",
       "company": "Kodluyoruz",
       "parent": null,
+      "href": "https://www.kodluyoruz.org",
       "logo": "/media/company/kodluyoruz-112.webp",
       "role": {
         "tr": "Teknik Eğitmen & Mentor",
@@ -260,6 +266,7 @@
       "id": "akinon",
       "company": "Akinon",
       "parent": null,
+      "href": "https://akinon.com",
       "logo": "/media/company/akinon-112.webp",
       "role": {
         "tr": "Yazılım Mühendisi",
@@ -285,6 +292,7 @@
       "id": "turkcell",
       "company": "Turkcell",
       "parent": null,
+      "href": "https://www.turkcell.com.tr",
       "logo": "/media/company/turkcell-112.webp",
       "role": {
         "tr": "Yazılım Mühendisi",
@@ -310,6 +318,7 @@
       "id": "ziraat",
       "company": "Ziraat Teknoloji",
       "parent": null,
+      "href": "https://www.ziraatteknoloji.com",
       "logo": "/media/company/ziraat-112.webp",
       "role": {
         "tr": "Yazılım Mühendisi",
