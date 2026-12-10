@@ -1,10 +1,8 @@
-import { cn } from "cn"
-
 import { me } from "@/constants/me.constants"
 
 import { LabeledSection } from "@/components/shared/LabeledSection"
-import { surfaceDoubleFrameSmClass } from "@/components/shared/surface.styles"
 import { ExperienceCompany } from "@/features/experiences/components/ExperienceCompany"
+import { ExperienceLogo } from "@/features/experiences/components/ExperienceLogo"
 import { ExperiencePeriod } from "@/features/experiences/components/ExperiencePeriod"
 import { describeExperience } from "@/features/experiences/helpers/describe-experience"
 import * as m from "@/paraglide/messages.js"
@@ -28,18 +26,10 @@ export function ExperienceHighlights() {
 
           return (
             <li key={experience.id} className="flex items-center gap-4">
-              <img
-                src={experience.logo}
-                alt=""
-                width={40}
-                height={40}
-                loading="lazy"
-                decoding="async"
-                className={cn("size-10 shrink-0 object-cover", surfaceDoubleFrameSmClass)}
-              />
+              <ExperienceLogo logo={experience.logo} size="md" />
               <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <div className="flex min-w-0 flex-col gap-1">
-                  <ExperienceCompany as="h3" company={experience.company} parent={text.parent} />
+                  <ExperienceCompany as="h3" company={text.company} parent={text.parent} />
                   <p className="text-sm text-muted-foreground">{text.role}</p>
                 </div>
                 <p className="shrink-0 text-xs text-muted-foreground">
@@ -59,20 +49,15 @@ export function ExperienceHighlights() {
         <div className="flex flex-col gap-3">
           <h3 className="text-sm font-medium text-muted-foreground">{m.experiences_earlier()}</h3>
           <ul className="flex flex-wrap gap-3">
-            {earlier.map((experience) => (
-              <li key={experience.id}>
-                <img
-                  src={experience.logo}
-                  alt={experience.company}
-                  title={experience.company}
-                  width={32}
-                  height={32}
-                  loading="lazy"
-                  decoding="async"
-                  className={cn("size-8 object-cover", surfaceDoubleFrameSmClass)}
-                />
-              </li>
-            ))}
+            {earlier.map((experience) => {
+              const { company } = describeExperience(experience)
+
+              return (
+                <li key={experience.id}>
+                  <ExperienceLogo logo={experience.logo} size="sm" alt={company} title={company} />
+                </li>
+              )
+            })}
           </ul>
         </div>
       ) : null}

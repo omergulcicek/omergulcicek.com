@@ -11,7 +11,8 @@ export const localizedSchema = z.strictObject({
 const WORK_MODES = ["remote", "hybrid", "onsite"] as const
 
 /** Order here is the order the projects page shows the groups in. */
-export const PROJECT_GROUPS = ["virastack", "side", "translation", "archive"] as const
+/** Page order on the projects page: open source first, then ViraStack. */
+export const PROJECT_GROUPS = ["side", "virastack", "translation", "archive"] as const
 const PROJECT_STATUSES = ["active", "paused", "archived"] as const
 
 export const meSchema = z.strictObject({
@@ -35,10 +36,13 @@ export const meSchema = z.strictObject({
   experiences: z.array(
     z.strictObject({
       id: z.string().min(1),
-      company: z.string().min(1),
+      /** A name, or a localized label for work with no company, such as open source. */
+      company: z.union([z.string().min(1), localizedSchema]),
       /** The brand or project the work was for, shown muted beside the company ("Alışgidiş"); `null` for none. */
       parent: z.string().min(1).nullable(),
-      logo: z.string().startsWith("/"),
+      /** One logo, or two for work spread across two projects, shown fanned out. */
+      // An array, not a tuple: JSON imports type arrays as `string[]`, and the type must accept me.json.
+      logo: z.union([z.string().startsWith("/"), z.array(z.string().startsWith("/")).length(2)]),
       role: localizedSchema,
       location: z.strictObject({
         /** `null` for work with no fixed city, such as a personal project or online teaching. */
@@ -58,9 +62,22 @@ export const meSchema = z.strictObject({
       summary: localizedSchema,
       /**
        * What came of the role, taken from the CV. Roles with highlights get the full timeline
-       * entry; the early ones without show their summary on one compact line.
+       * entry; the early ones without show their summary on one compact line. Work spread
+       * across projects groups them under one linked heading per project instead.
        */
-      highlights: z.array(localizedSchema),
+      highlights: z.union([
+        z.array(localizedSchema),
+        z.array(
+          z.strictObject({
+            project: z.string().min(1),
+            logo: z.string().startsWith("/"),
+            /** Logos without an edge of their own get a thin border; framed ones (Gitscout) do not. */
+            bordered: z.boolean(),
+            href: z.url(),
+            items: z.array(localizedSchema).min(1)
+          })
+        )
+      ]),
       technologies: z.array(z.string().min(1))
     })
   ),

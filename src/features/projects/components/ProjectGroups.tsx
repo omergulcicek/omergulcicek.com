@@ -7,9 +7,20 @@ export function ProjectGroups() {
 
   return (
     <div className="flex flex-col gap-12">
-      {getProjectSections().map(({ id, title, projects }) => (
+      {getProjectSections().map(({ id, title, logo, projects }) => (
         <section key={id} aria-labelledby={id} className="flex flex-col gap-6">
-          <h2 id={id} className="text-xl font-semibold text-foreground">
+          <h2 id={id} className="flex items-center gap-2.5 text-xl font-semibold text-foreground">
+            {logo ? (
+              <img
+                src={logo}
+                alt=""
+                width={24}
+                height={24}
+                loading="lazy"
+                decoding="async"
+                className="size-6 rounded-md border border-border object-cover"
+              />
+            ) : null}
             {title}
           </h2>
           <ul className="grid gap-4 sm:grid-cols-2">

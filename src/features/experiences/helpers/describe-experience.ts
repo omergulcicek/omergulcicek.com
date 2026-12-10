@@ -22,6 +22,8 @@ export function describeExperience(experience: Experience) {
   const { city, workMode } = experience.location
 
   return {
+    company:
+      typeof experience.company === "string" ? experience.company : localize(experience.company),
     role: localize(experience.role),
     summary: localize(experience.summary),
     start: formatYearMonth(experience.startDate, locale),

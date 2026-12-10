@@ -24,13 +24,13 @@
   },
   "experiences": [
     {
-      "id": "virastack",
-      "company": "ViraStack",
-      "parent": null,
-      "logo": "/media/company/virastack-112.webp",
+      "id": "open-source",
+      "company": { "tr": "Açık Kaynak", "en": "Open Source" },
+      "parent": "ViraStack · Gitscout",
+      "logo": ["/media/company/virastack-112.webp", "/media/company/gitscout-112.webp"],
       "role": {
-        "tr": "Kurucu",
-        "en": "Founder"
+        "tr": "Proje Sahibi ve Geliştirici",
+        "en": "Creator & Maintainer"
       },
       "location": {
         "city": null,
@@ -39,26 +39,42 @@
       "startDate": "2025-12",
       "endDate": null,
       "summary": {
-        "tr": "Frontend geliştiriciler için açık kaynak ekosistem kuruyorum: şablonlar, AI kuralları, form paketleri, Academy.",
-        "en": "Building an open-source ecosystem for frontend developers: templates, AI rules, form packages and Academy."
+        "tr": "Frontend geliştiriciler için açık kaynak ViraStack ekosistemini ve GitHub profillerini koleksiyon kartına dönüştüren Gitscout'u geliştiriyorum.",
+        "en": "Building ViraStack, an open-source ecosystem for frontend developers, and Gitscout, which turns GitHub profiles into collectible cards."
       },
       "technologies": ["React", "Next.js", "TypeScript", "TanStack Query", "Tailwind CSS"],
       "highlights": [
         {
-          "tr": "Frontend projelerinde uzun vadeli kalite ve mimari düzen sağlayan açık kaynak ViraStack ekosistemini kurdum.",
-          "en": "Founded ViraStack, an open-source ecosystem that brings long-term quality and architectural order to frontend projects."
+          "project": "ViraStack",
+          "logo": "/media/company/virastack-112.webp",
+          "bordered": true,
+          "href": "https://virastack.com",
+          "items": [
+            {
+              "tr": "Frontend projelerinde uzun vadeli kalite ve mimari düzen sağlayan açık kaynak ViraStack ekosistemini kurdum.",
+              "en": "Founded ViraStack, an open-source ecosystem that brings long-term quality and architectural order to frontend projects."
+            },
+            {
+              "tr": "Ekosistemde ücretsiz bir eğitim platformu, tek komutla üretime hazır proje kuran bir başlatıcı, AI ajanları için mimari kit ve erişilebilir React form paketleri yer alıyor.",
+              "en": "The ecosystem includes a free learning platform, a one-command starter for production-ready projects, an architecture kit for AI agents and accessible React form packages."
+            },
+            {
+              "tr": "Ürün kararlarını, geliştirmeyi, dokümantasyonu ve npm yayın sürecini uçtan uca yönetiyorum.",
+              "en": "I own the full lifecycle end to end: product decisions, development, documentation and npm releases."
+            }
+          ]
         },
         {
-          "tr": "Ekosistemde ücretsiz bir eğitim platformu, tek komutla üretime hazır proje kuran bir başlatıcı, AI ajanları için mimari kit ve erişilebilir React form paketleri yer alıyor.",
-          "en": "The ecosystem includes a free learning platform, a one-command starter for production-ready projects, an architecture kit for AI agents and accessible React form packages."
-        },
-        {
-          "tr": "Ürün kararlarını, geliştirmeyi, dokümantasyonu ve npm yayın sürecini uçtan uca yönetiyorum.",
-          "en": "I own the full lifecycle end to end: product decisions, development, documentation and npm releases."
-        },
-        {
-          "tr": "Öncesinde Turkuaz CSS framework'ünü geliştirdim ve React dokümantasyonunun Türkçe çevirisine katkı verdim (500+ GitHub yıldızı).",
-          "en": "Earlier open-source work: the Turkuaz CSS framework and Turkish translations of the React docs (500+ GitHub stars)."
+          "project": "Gitscout",
+          "logo": "/media/company/gitscout-112.webp",
+          "bordered": false,
+          "href": "https://gitscout.io",
+          "items": [
+            {
+              "tr": "GitHub profilini bir koleksiyon kartına dönüştürüp liderlik tablosundaki yerini gösteren, iki geliştiriciyi karşılaştırmayı da sağlayan bir platform geliştirdim.",
+              "en": "Built a platform that turns a GitHub profile into a collectible card, shows where it ranks on the leaderboard and lets two developers go head to head."
+            }
+          ]
         }
       ]
     },
@@ -68,8 +84,8 @@
       "parent": null,
       "logo": "/media/company/machinarium-112.webp",
       "role": {
-        "tr": "Yazılım Mühendisi",
-        "en": "Software Engineer"
+        "tr": "Yazılım Takım Lideri",
+        "en": "Software Team Lead"
       },
       "location": {
         "city": {
@@ -81,14 +97,14 @@
       "startDate": "2025-08",
       "endDate": "2025-11",
       "summary": {
-        "tr": "5+ projenin frontend mimarisinden sorumluydum. Ortak modül mimarisiyle geliştirme süresini 2-3 kat kısalttım.",
-        "en": "Responsible for the frontend architecture of 5+ projects. Cut development time by 2–3x with a shared module architecture."
+        "tr": "10 kişilik frontend ekibine liderlik ettim. Ortak modül mimarisiyle geliştirme süresini 2-3 kat kısalttım.",
+        "en": "Led a 10-person frontend team. Cut development time by 2–3x with a shared module architecture."
       },
       "technologies": ["React", "Next.js", "TypeScript", "TanStack Query", "Tailwind CSS"],
       "highlights": [
         {
-          "tr": "2 e-ticaret sitesi ile PIM, CMS ve OMS panelleri dahil 5+ projenin frontend mimarisinden ve ekip genelinde teknik kaliteden sorumluydum.",
-          "en": "Responsible for the frontend architecture of 5+ projects, including 2 e-commerce sites and PIM, CMS and OMS panels, and for technical quality across the team."
+          "tr": "10 kişilik frontend ekibine liderlik ederek 2 e-ticaret sitesi ile PIM, CMS ve OMS panelleri dahil 5+ projenin frontend mimarisini ve teknik kalitesini yönettim.",
+          "en": "Led a 10-person frontend team, owning the frontend architecture and technical quality of 5+ projects, including 2 e-commerce sites and PIM, CMS and OMS panels."
         },
         {
           "tr": "Projelerde ayrı ayrı yazılan kodu ortak bir bileşen ve modül mimarisinde topladım; yeni geliştirme ve hata çözüm sürelerini 2-3 kat kısalttım.",
@@ -110,8 +126,8 @@
       "parent": "Alışgidiş",
       "logo": "/media/company/fibabanka-112.webp",
       "role": {
-        "tr": "Yazılım Mühendisi",
-        "en": "Software Engineer"
+        "tr": "Yazılım Takım Lideri",
+        "en": "Software Team Lead"
       },
       "location": {
         "city": {
@@ -123,14 +139,14 @@
       "startDate": "2024-03",
       "endDate": "2025-07",
       "summary": {
-        "tr": "alisgidis.com'un frontend mimarisini sıfırdan kurup 2 ayda yayına aldık. Lighthouse 90+.",
-        "en": "Built the frontend architecture of alisgidis.com from scratch and launched it in 2 months. Lighthouse 90+."
+        "tr": "alisgidis.com'un frontend ekibini ve mimarisini sıfırdan kurup 2 ayda yayına aldık. Lighthouse 90+.",
+        "en": "Built the frontend team and architecture of alisgidis.com from scratch and launched it in 2 months. Lighthouse 90+."
       },
       "technologies": ["React", "Next.js", "TypeScript", "TanStack Query", "Tailwind CSS"],
       "highlights": [
         {
-          "tr": "Fibabanka'nın e-ticaret girişimi alisgidis.com'un frontend mimarisini sıfırdan kurdum; teknoloji seçimlerinden ve ekibin kod standartlarından sorumluydum, siteyi 2 ayda yayına aldık.",
-          "en": "Built the frontend architecture of alisgidis.com, Fibabanka's e-commerce venture, from scratch; responsible for technology choices and the team's coding standards, and launched the site in 2 months."
+          "tr": "Fibabanka'nın e-ticaret girişimi alisgidis.com'un frontend ekibini ve mimarisini sıfırdan kurdum, 5 kişilik bu ekibe liderlik ettim; teknoloji seçimlerini ve kod standartlarını belirledim, siteyi 2 ayda yayına aldık.",
+          "en": "Built the frontend team and architecture of alisgidis.com, Fibabanka's e-commerce venture, from scratch and led its 5-person frontend team; set the technology choices and coding standards, and launched the site in 2 months."
         },
         {
           "tr": "Core Web Vitals iyileştirmeleriyle Lighthouse skorlarını 90+'a çıkardım; mobilde LCP süresini 3,8 saniyeden 1,9 saniyeye düşürdüm.",
@@ -148,12 +164,12 @@
     },
     {
       "id": "gordion",
-      "company": "Jollytur",
-      "parent": "Gordion",
-      "logo": "/media/company/jollytur-112.webp",
+      "company": "Gordion",
+      "parent": "Jollytur",
+      "logo": "/media/company/gordion-112.webp",
       "role": {
-        "tr": "Yazılım Geliştirme Uzmanı",
-        "en": "Software Development Specialist"
+        "tr": "Kıdemli Yazılım Mühendisi",
+        "en": "Senior Software Engineer"
       },
       "location": {
         "city": {
@@ -190,8 +206,8 @@
       "parent": null,
       "logo": "/media/company/hangikredi-112.webp",
       "role": {
-        "tr": "Yazılım Geliştirme Uzmanı",
-        "en": "Software Development Specialist"
+        "tr": "Yazılım Mühendisi",
+        "en": "Software Engineer"
       },
       "location": {
         "city": {
@@ -224,8 +240,8 @@
       "parent": null,
       "logo": "/media/company/kodluyoruz-112.webp",
       "role": {
-        "tr": "Eğitmen",
-        "en": "Instructor"
+        "tr": "Teknik Eğitmen & Mentor",
+        "en": "Technical Instructor & Mentor"
       },
       "location": {
         "city": null,
@@ -246,8 +262,8 @@
       "parent": null,
       "logo": "/media/company/akinon-112.webp",
       "role": {
-        "tr": "Yazılım Uzmanı",
-        "en": "Software Specialist"
+        "tr": "Yazılım Mühendisi",
+        "en": "Software Engineer"
       },
       "location": {
         "city": {
@@ -271,8 +287,8 @@
       "parent": null,
       "logo": "/media/company/turkcell-112.webp",
       "role": {
-        "tr": "Yazılım Uzmanı",
-        "en": "Software Specialist"
+        "tr": "Yazılım Mühendisi",
+        "en": "Software Engineer"
       },
       "location": {
         "city": {
@@ -296,8 +312,8 @@
       "parent": null,
       "logo": "/media/company/ziraat-112.webp",
       "role": {
-        "tr": "Yazılım Uzmanı",
-        "en": "Software Specialist"
+        "tr": "Yazılım Mühendisi",
+        "en": "Software Engineer"
       },
       "location": {
         "city": {
@@ -430,21 +446,8 @@
       "repo": "omergulcicek/gitscout",
       "npm": null,
       "description": {
-        "tr": "GitHub profilini bir koleksiyon kartına dönüştürüp liderlik tablosundaki yerini gösterir; iki geliştiriciyi karşılaştırmak da mümkün.",
-        "en": "Turns a GitHub profile into a collectible card and shows where it ranks on the leaderboard; two developers can also go head to head."
-      }
-    },
-    {
-      "id": "footy",
-      "title": "Footy",
-      "group": "side",
-      "status": "paused",
-      "href": "https://footy.omergulcicek.com",
-      "repo": null,
-      "npm": null,
-      "description": {
-        "tr": "Futbol bilgi oyunları.",
-        "en": "Football trivia games."
+        "tr": "GitHub kullanıcı adını yaz, koleksiyon kartını oluştur ve liderlik tablosundaki yerini gör.",
+        "en": "Enter a GitHub username, get your collectible card and see where you rank on the leaderboard."
       }
     },
     {

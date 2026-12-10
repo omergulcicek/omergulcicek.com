@@ -3,10 +3,9 @@ import { cn } from "cn"
 import { me } from "@/constants/me.constants"
 import type { Me } from "@/schemas/me.schema"
 
-import { localize } from "@/helpers/localize"
-
-import { surfaceDoubleFrameSmClass } from "@/components/shared/surface.styles"
 import { ExperienceCompany } from "@/features/experiences/components/ExperienceCompany"
+import { ExperienceHighlightList } from "@/features/experiences/components/ExperienceHighlightList"
+import { ExperienceLogo } from "@/features/experiences/components/ExperienceLogo"
 import { ExperiencePeriod } from "@/features/experiences/components/ExperiencePeriod"
 import { describeExperience } from "@/features/experiences/helpers/describe-experience"
 import * as m from "@/paraglide/messages.js"
@@ -76,19 +75,11 @@ function FeaturedEntry({ experience, last }: EntryProps) {
   return (
     <li className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 pb-8 last:pb-0">
       <TimelineLine last={last} top="top-12" />
-      <img
-        src={experience.logo}
-        alt=""
-        width={40}
-        height={40}
-        loading="lazy"
-        decoding="async"
-        className={cn("relative size-10 bg-background object-cover", surfaceDoubleFrameSmClass)}
-      />
+      <ExperienceLogo logo={experience.logo} size="md" />
       <article className="flex flex-col gap-3">
         <header className="flex flex-col gap-1">
           <div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <ExperienceCompany as="h2" company={experience.company} parent={text.parent} />
+            <ExperienceCompany as="h2" company={text.company} parent={text.parent} />
             <span className="shrink-0 text-xs text-muted-foreground">
               <ExperiencePeriod
                 startDate={experience.startDate}
@@ -106,11 +97,7 @@ function FeaturedEntry({ experience, last }: EntryProps) {
             </span>
           </p>
         </header>
-        <ul className="flex list-disc flex-col gap-2 pl-4 text-sm text-pretty text-foreground marker:text-muted-foreground">
-          {experience.highlights.map((highlight) => (
-            <li key={highlight.en}>{localize(highlight)}</li>
-          ))}
-        </ul>
+        <ExperienceHighlightList highlights={experience.highlights} />
         <p className="text-xs text-muted-foreground">{experience.technologies.join(" · ")}</p>
       </article>
     </li>
@@ -124,21 +111,10 @@ function CompactEntry({ experience, last }: EntryProps) {
     <li className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 pb-6 last:pb-0">
       <TimelineLine last={last} top="top-9" />
       {/* A smaller logo, centered on the same line as the featured ones. */}
-      <img
-        src={experience.logo}
-        alt=""
-        width={32}
-        height={32}
-        loading="lazy"
-        decoding="async"
-        className={cn(
-          "relative mx-auto size-8 bg-background object-cover",
-          surfaceDoubleFrameSmClass
-        )}
-      />
+      <ExperienceLogo logo={experience.logo} size="sm" className="mx-auto" />
       <article className="flex flex-col gap-1">
         <div className="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
-          <ExperienceCompany as="h3" company={experience.company} parent={text.parent} />
+          <ExperienceCompany as="h3" company={text.company} parent={text.parent} />
           <span className="shrink-0 text-xs text-muted-foreground">
             <ExperiencePeriod
               startDate={experience.startDate}
