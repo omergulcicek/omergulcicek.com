@@ -17,6 +17,12 @@ describe("convertMdxToMarkdown", () => {
     expect(convertMdxToMarkdown(source, SITE)).toBe("> **Not**\n>\n> İçerik")
   })
 
+  it("turns a chat into a transcript", () => {
+    const source =
+      '<ChatGroup name="Grup">\n<ChatSystem>Şifreli</ChatSystem>\n<ChatMessage from="Claude">Merhaba</ChatMessage>\n</ChatGroup>'
+    expect(convertMdxToMarkdown(source, SITE)).toBe("**Grup**\n\n*Şifreli*\n**Claude:** Merhaba")
+  })
+
   it("leaves code fences untouched", () => {
     const source = "```ts\nconst a = '](/x'\n```"
     expect(convertMdxToMarkdown(source, SITE)).toBe(source)

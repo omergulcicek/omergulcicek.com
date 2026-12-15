@@ -11,6 +11,9 @@ import { MdxAreaChart } from "@/features/blog/components/mdx/MdxAreaChart"
 import { MdxBookInfo } from "@/features/blog/components/mdx/MdxBookInfo"
 import { MdxButtonVariants } from "@/features/blog/components/mdx/MdxButtonVariants"
 import { MdxCardFan } from "@/features/blog/components/mdx/MdxCardFan"
+import { MdxChatGroup } from "@/features/blog/components/mdx/MdxChatGroup"
+import { MdxChatMessage } from "@/features/blog/components/mdx/MdxChatMessage"
+import { MdxChatSystem } from "@/features/blog/components/mdx/MdxChatSystem"
 import { MdxImageStrip } from "@/features/blog/components/mdx/MdxImageStrip"
 import { MdxIsland } from "@/features/blog/components/mdx/MdxIsland"
 import { MdxLinksReview } from "@/features/blog/components/mdx/MdxLinksReview"
@@ -54,6 +57,9 @@ export function getMdxComponents(locale: Locale, getImageSize: GetImageSize) {
       <MdxAreaChart {...props} locale={locale} />
     ),
     CardFan: MdxCardFan,
+    ChatGroup: MdxChatGroup,
+    ChatMessage: MdxChatMessage,
+    ChatSystem: MdxChatSystem,
     SeasonCard: () => <MdxSeasonCard locale={locale} />,
     ImagesCarousel: (props: Pick<ComponentProps<typeof MdxImageStrip>, "images">) => (
       <MdxImageStrip

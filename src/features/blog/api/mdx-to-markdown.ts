@@ -126,6 +126,19 @@ export function convertMdxToMarkdown(source: string, siteUrl: string) {
       }
       case "BlogNotice":
         return toBlockquote(readAttribute(node, "title"), children)
+      // A chat reads as a transcript: one paragraph per message, named by its sender.
+      case "ChatGroup": {
+        const name = readAttribute(node, "name")
+        return name ? `**${name}**\n\n${children}` : children
+      }
+      case "ChatMessage": {
+        const from = readAttribute(node, "from")
+        return from ? `**${from}:** ${children}` : children
+      }
+      case "ChatSystem": {
+        const title = readAttribute(node, "title")
+        return `*${title ? `${title}: ` : ""}${children}*`
+      }
       default:
         return children
     }
