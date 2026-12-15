@@ -47,11 +47,11 @@ Taslaklar RLS'yi aştığı için service role anahtarı gerekir. `.env.local`'d
 
 ## 5. Paylaşım metinleri
 
-Paylaşımı kullanıcı kendisi yapar. Tarayıcıdan LinkedIn'e ya da X'e girip post atma; metni hazırla, göster ve onaydan sonra hazır metinli paylaşım bağlantısını ver.
+Metinleri `social-media-manager` skill'iyle hazırla (hesap, dil, platform kuralları ve onay), sesi `ghostwriter`'dan al. Paylaşımı kullanıcı kendisi yapar. Bu siteye özel olanlar:
 
-- **X:** İngilizce yaz, İngilizce sürümün linkini kullan. Yazının tek bir fikrini öne çıkaran kısa bir post hazırla; yazı birden çok bulgu içeriyorsa kısa bir thread öner. Bağlantı: `https://x.com/intent/post?text=<url-encoded metin>&url=<yazı linki>`.
-- **LinkedIn:** Metni kullanıcıya hangi dilde olacağını sorarak yaz. Okur kitlesi daha geniş olduğu için X'ten daha uzun olabilir: yazının neden yazıldığını ve en önemli bulgusunu anlatan birkaç paragraf. Bağlantı: `https://www.linkedin.com/sharing/share-offsite/?url=<yazı linki>`. LinkedIn bu bağlantıya metin almaz, bu yüzden metni ayrıca kopyalanacak şekilde ver.
-- **Üslup:** Türkçe metinlerde `write-post` kuralları geçerli. Yazıda olmayan bir iddiayı ya da abartılı bir ifadeyi paylaşım metnine ekleme. Hashtag en fazla 2-3 tane olmalı ve yalnızca öneri olarak sunulmalı.
+- **X:** İngilizce sürümün linki. Hazır metinli bağlantı: `https://x.com/intent/post?text=<url-encoded metin>&url=<yazı linki>`.
+- **LinkedIn:** Türkçe metinle Türkçe yazının linki. Bağlantı: `https://www.linkedin.com/sharing/share-offsite/?url=<yazı linki>`. LinkedIn bu bağlantıya metin almaz; metni ayrıca kopyalanacak şekilde ver.
+- Yazıda olmayan bir iddiayı paylaşım metnine ekleme. Hashtag en fazla 2-3, yalnızca öneri olarak.
 
 ## Kontrol listesi
 
