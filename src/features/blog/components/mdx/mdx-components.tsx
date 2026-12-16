@@ -8,12 +8,14 @@ import { MaskDemo } from "@/features/blog/components/mdx/islands/MaskDemo"
 import { PasswordDemo } from "@/features/blog/components/mdx/islands/PasswordDemo"
 import { TokenDemo } from "@/features/blog/components/mdx/islands/TokenDemo"
 import { MdxAreaChart } from "@/features/blog/components/mdx/MdxAreaChart"
+import { MdxBarChart } from "@/features/blog/components/mdx/MdxBarChart"
 import { MdxBookInfo } from "@/features/blog/components/mdx/MdxBookInfo"
 import { MdxButtonVariants } from "@/features/blog/components/mdx/MdxButtonVariants"
 import { MdxCardFan } from "@/features/blog/components/mdx/MdxCardFan"
 import { MdxChatGroup } from "@/features/blog/components/mdx/MdxChatGroup"
 import { MdxChatMessage } from "@/features/blog/components/mdx/MdxChatMessage"
 import { MdxChatSystem } from "@/features/blog/components/mdx/MdxChatSystem"
+import { MdxHeadingIcon } from "@/features/blog/components/mdx/MdxHeadingIcon"
 import { MdxImageStrip } from "@/features/blog/components/mdx/MdxImageStrip"
 import { MdxIsland } from "@/features/blog/components/mdx/MdxIsland"
 import { MdxLinksReview } from "@/features/blog/components/mdx/MdxLinksReview"
@@ -52,10 +54,12 @@ export function getMdxComponents(locale: Locale, getImageSize: GetImageSize) {
       <MdxMediaInfo {...props} locale={locale} />
     ),
     MdxTable,
+    Icon: MdxHeadingIcon,
     LinksReview: MdxLinksReview,
     ChartAreaLinear: (props: WithoutLocale<ComponentProps<typeof MdxAreaChart>>) => (
       <MdxAreaChart {...props} locale={locale} />
     ),
+    BarChart: MdxBarChart,
     CardFan: MdxCardFan,
     ChatGroup: MdxChatGroup,
     ChatMessage: MdxChatMessage,

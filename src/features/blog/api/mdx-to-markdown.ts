@@ -124,6 +124,9 @@ export function convertMdxToMarkdown(source: string, siteUrl: string) {
         const src = readAttribute(node, "src")
         return src ? `![${readAttribute(node, "alt") ?? ""}](${absolutize(src)})` : ""
       }
+      // Heading icons are decorative; the heading text says it all.
+      case "Icon":
+        return ""
       case "BlogNotice":
         return toBlockquote(readAttribute(node, "title"), children)
       // A chat reads as a transcript: one paragraph per message, named by its sender.
