@@ -1,0 +1,5 @@
+{
+  "ignore": {
+    "files": [".output/**", "src/components/ui/**"]
+  }
+}

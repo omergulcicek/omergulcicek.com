@@ -23,8 +23,10 @@
     },
     {
       "name": "dev-3001",
-      "runtimeExecutable": "pnpm",
+      "runtimeExecutable": "env",
       "runtimeArgs": [
+        "VITE_APP_URL=http://localhost:3001",
+        "pnpm",
         "exec",
         "vite",
         "dev",
