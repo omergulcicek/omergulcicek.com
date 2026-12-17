@@ -27,6 +27,7 @@ import { MdxResultBar } from "@/features/blog/components/mdx/MdxResultBar"
 import { MdxSeasonCard } from "@/features/blog/components/mdx/MdxSeasonCard"
 import { MdxSquad } from "@/features/blog/components/mdx/MdxSquad"
 import { MdxTable } from "@/features/blog/components/mdx/MdxTable"
+import { MdxTierList } from "@/features/blog/components/mdx/MdxTierList"
 import type { CssDemoName } from "@/features/blog/constants/css-demos.constants"
 import type { GetImageSize } from "@/features/blog/helpers/rehype-figure-captions"
 import * as m from "@/paraglide/messages.js"
@@ -64,6 +65,7 @@ export function getMdxComponents(locale: Locale, getImageSize: GetImageSize) {
       <MdxAreaChart {...props} locale={locale} />
     ),
     BarChart: MdxBarChart,
+    TierList: MdxTierList,
     EqualColumns: MdxEqualColumns,
     ResultBar: (props: WithoutLocale<ComponentProps<typeof MdxResultBar>>) => (
       <MdxResultBar {...props} locale={locale} />

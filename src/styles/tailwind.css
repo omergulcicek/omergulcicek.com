@@ -43,6 +43,8 @@
  * Content colors, outside the five UI tokens: they draw things a post shows, never the
  * interface. pitch: the grass of a lineup in a post (MdxLineup); pitch-line: its markings.
  * position-*: a player's position in a squad (MdxSquad), always beside its written label.
+ * tier-*: the lettered rows of a tier list (MdxTierList), always beside the letter itself;
+ * tier-foreground is the letter on them.
  */
 :root {
   --pitch: oklch(0.6 0.12 150);
@@ -51,6 +53,11 @@
   --position-defender: oklch(0.58 0.16 255);
   --position-midfielder: oklch(0.62 0.15 150);
   --position-forward: oklch(0.6 0.21 25);
+  --tier-s: oklch(0.78 0.13 20);
+  --tier-a: oklch(0.83 0.12 60);
+  --tier-b: oklch(0.9 0.13 100);
+  --tier-c: oklch(0.85 0.13 145);
+  --tier-foreground: oklch(0.145 0 0);
 
   /*
    * destructive: the fill of a button whose action cannot be undone, like deleting. Tailwind
@@ -68,6 +75,10 @@
   --position-defender: oklch(0.68 0.14 255);
   --position-midfielder: oklch(0.7 0.14 150);
   --position-forward: oklch(0.68 0.19 25);
+  --tier-s: oklch(0.72 0.14 20);
+  --tier-a: oklch(0.78 0.13 60);
+  --tier-b: oklch(0.86 0.14 100);
+  --tier-c: oklch(0.8 0.14 145);
 }
 
 /* Aliases of the five tokens. Do not give any of these a value of its own. */
@@ -150,6 +161,11 @@
   --color-position-defender: var(--position-defender);
   --color-position-midfielder: var(--position-midfielder);
   --color-position-forward: var(--position-forward);
+  --color-tier-s: var(--tier-s);
+  --color-tier-a: var(--tier-a);
+  --color-tier-b: var(--tier-b);
+  --color-tier-c: var(--tier-c);
+  --color-tier-foreground: var(--tier-foreground);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
