@@ -38,6 +38,8 @@ const proseClass = cn(
   // Links: the site's text-link underline in brand.
   "prose-a:font-medium prose-a:decoration-brand/50 prose-a:underline-offset-4 prose-a:transition-[text-decoration-color] prose-a:duration-150 prose-a:hover:decoration-brand",
   "prose-figcaption:text-center prose-img:mx-auto prose-img:rounded-lg",
+  // Wrapping: no lone word on a paragraph's last line; headings split into even lines.
+  "prose-headings:text-balance prose-p:text-pretty prose-figcaption:text-pretty prose-li:text-pretty",
   "prose-code:rounded-sm prose-code:bg-muted prose-code:px-1 prose-code:font-mono prose-code:text-sm prose-code:font-normal prose-code:before:content-none prose-code:after:content-none",
   "[&_[data-footnote-ref]]:no-underline [&_[data-footnotes]]:text-sm [&_[data-footnotes]_li]:my-1 [&_[data-footnotes]_li>p]:my-0"
 )
