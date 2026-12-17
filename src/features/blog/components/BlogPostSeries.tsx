@@ -5,7 +5,10 @@ import { localize } from "@/helpers/localize"
 import { getLangParam } from "@/helpers/localized-url"
 
 import { cardFrameClass, titleLinkClass } from "@/components/shared/surface.styles"
-import { BLOG_SERIES_LABELS } from "@/features/blog/constants/blog-series.constants"
+import {
+  BLOG_SERIES_LABELS,
+  NEWEST_FIRST_SERIES
+} from "@/features/blog/constants/blog-series.constants"
 import { getSeriesPosts } from "@/features/blog/helpers/get-series-posts"
 import { useBlogPosts } from "@/features/blog/hooks/use-blog-posts"
 import type { BlogCategory } from "@/features/blog/schemas/blog-post.schema"
@@ -24,6 +27,9 @@ export function BlogPostSeries({ category, slug }: BlogPostSeriesProps) {
 
   const label = BLOG_SERIES_LABELS[result.series]
   const lang = getLangParam()
+  const newestFirst = NEWEST_FIRST_SERIES.has(result.series)
+  const ordered = newestFirst ? [...result.posts].reverse() : result.posts
+  const currentSlug = result.posts[result.position - 1]?.slug
 
   return (
     <nav aria-labelledby="post-series" className={cn("flex flex-col gap-4 p-4", cardFrameClass)}>
@@ -35,10 +41,13 @@ export function BlogPostSeries({ category, slug }: BlogPostSeriesProps) {
           {m.post_series_position({ position: result.position, total: result.posts.length })}
         </p>
       </div>
-      <ol className="flex list-decimal flex-col gap-2 pl-6 text-sm marker:text-muted-foreground marker:tabular-nums">
-        {result.posts.map((post, index) => {
+      <ol
+        reversed={newestFirst}
+        className="flex list-decimal flex-col gap-2 pl-6 text-sm marker:text-muted-foreground marker:tabular-nums"
+      >
+        {ordered.map((post) => {
           const params = { lang, slug: post.slug.replace(/^\//, "") }
-          if (index + 1 === result.position) {
+          if (post.slug === currentSlug) {
             return (
               <li key={post.slug} aria-current="page" className="font-medium text-foreground">
                 {post.title}
