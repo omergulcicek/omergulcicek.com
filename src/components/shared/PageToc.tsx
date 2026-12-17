@@ -1,3 +1,5 @@
+import type { ReactNode } from "react"
+
 import { cn } from "cn"
 
 import { PageRail } from "@/components/shared/PageRail"
@@ -9,6 +11,8 @@ type PageTocItem = {
   label: string
   /** 3 for a subsection, indented under its section; sections are 2, the default. */
   level?: 2 | 3
+  /** A decorative icon before the label, such as the one a post heading carries. */
+  icon?: ReactNode
 }
 
 type PageTocProps = {
@@ -24,7 +28,15 @@ export function PageToc({ items, lang }: PageTocProps) {
       <ul lang={lang} className="flex flex-col gap-2">
         {items.map((item) => (
           <li key={item.id} className={cn(item.level === 3 && "pl-3")}>
-            <a href={`#${item.id}`} className={cn(pageRailLinkClass, "text-pretty")}>
+            <a
+              href={`#${item.id}`}
+              className={cn(
+                pageRailLinkClass,
+                "text-pretty",
+                item.icon && "flex items-center gap-2"
+              )}
+            >
+              {item.icon}
               {item.label}
             </a>
           </li>

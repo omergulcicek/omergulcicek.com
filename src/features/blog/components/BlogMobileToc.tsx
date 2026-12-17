@@ -2,6 +2,7 @@ import { ChevronDownIcon } from "lucide-react"
 import { cn } from "cn"
 
 import { pageRailLinkClass } from "@/components/shared/surface.styles"
+import { MdxHeadingIcon } from "@/features/blog/components/mdx/MdxHeadingIcon"
 import type { PostHeading } from "@/features/blog/helpers/rehype-heading-ids"
 import * as m from "@/paraglide/messages.js"
 
@@ -22,9 +23,13 @@ export function BlogMobileToc({ headings, lang }: BlogMobileTocProps) {
         />
       </summary>
       <ul lang={lang} className="flex flex-col gap-2 border-t border-border px-4 py-3">
-        {headings.map(({ id, text, level }) => (
+        {headings.map(({ id, text, level, icon }) => (
           <li key={id} className={cn(level === 3 && "pl-3")}>
-            <a href={`#${id}`} className={cn(pageRailLinkClass, "text-pretty")}>
+            <a
+              href={`#${id}`}
+              className={cn(pageRailLinkClass, "text-pretty", icon && "flex items-center gap-2")}
+            >
+              {icon ? <MdxHeadingIcon name={icon} variant="toc" /> : null}
               {text}
             </a>
           </li>

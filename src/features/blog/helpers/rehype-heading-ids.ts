@@ -4,14 +4,34 @@ import { toSlug } from "@/helpers/to-slug"
 type HastNode = {
   type: string
   tagName?: string
+  /** An MDX JSX element's component name and attributes, such as `<Icon name="…" />`. */
+  name?: string
+  attributes?: { type: string; name?: string; value?: unknown }[]
   value?: string
   properties?: Record<string, unknown>
   children?: HastNode[]
 }
 
-export type PostHeading = { id: string; text: string; level: 2 | 3 }
+export type PostHeading = {
+  id: string
+  text: string
+  level: 2 | 3
+  /** The `<Icon name>` before the heading text, shown again in the table of contents. */
+  icon?: string
+}
 
 const LEVELS: Record<string, PostHeading["level"]> = { h2: 2, h3: 3 }
+
+/** The name of the heading's `<Icon name="…" />`, if it has one. */
+function iconOf(node: HastNode): string | undefined {
+  for (const child of node.children ?? []) {
+    if (child.type === "mdxJsxTextElement" && child.name === "Icon") {
+      const value = child.attributes?.find((attribute) => attribute.name === "name")?.value
+      if (typeof value === "string") return value
+    }
+  }
+  return undefined
+}
 
 function textOf(node: HastNode): string {
   if (node.type === "text") return node.value ?? ""
@@ -40,7 +60,8 @@ export function rehypeHeadingIds(headings: PostHeading[]) {
         const id = typeof existing === "string" ? existing : count === 1 ? base : `${base}-${count}`
 
         node.properties = { ...node.properties, id }
-        headings.push({ id, text, level })
+        const icon = iconOf(node)
+        headings.push(icon ? { id, text, level, icon } : { id, text, level })
         return
       }
       for (const child of node.children ?? []) visit(child)

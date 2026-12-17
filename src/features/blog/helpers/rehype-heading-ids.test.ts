@@ -33,4 +33,19 @@ describe("rehypeHeadingIds", () => {
     ])
     expect(tree.children[0]).toMatchObject({ properties: { id: "neden-zustand" } })
   })
+
+  it("keeps the name of a heading's <Icon /> out of the text", () => {
+    const headings: PostHeading[] = []
+    const icon = {
+      type: "mdxJsxTextElement",
+      name: "Icon",
+      attributes: [{ type: "mdxJsxAttribute", name: "name", value: "spotify" }],
+      children: []
+    }
+    const tree = { type: "root", children: [heading("h2", icon, text(" Spotify"))] }
+
+    rehypeHeadingIds(headings)()(tree as never)
+
+    expect(headings).toEqual([{ id: "spotify", text: "Spotify", level: 2, icon: "spotify" }])
+  })
 })

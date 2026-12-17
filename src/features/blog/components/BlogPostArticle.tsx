@@ -12,6 +12,7 @@ import { BlogPostNeighbors } from "@/features/blog/components/BlogPostNeighbors"
 import { BlogPostSeries } from "@/features/blog/components/BlogPostSeries"
 import { BlogRelatedPosts } from "@/features/blog/components/BlogRelatedPosts"
 import { BlogShareActions } from "@/features/blog/components/BlogShareActions"
+import { MdxHeadingIcon } from "@/features/blog/components/mdx/MdxHeadingIcon"
 import { tagLabel, tagSlug } from "@/features/blog/helpers/blog-tags"
 import { formatPostDate } from "@/features/blog/helpers/format-post-date"
 import { useBlogPost } from "@/features/blog/hooks/use-blog-post"
@@ -61,7 +62,12 @@ export function BlogPostArticle({ category, slug }: BlogPostArticleProps) {
       {post.headings.length > 1 ? (
         <PageToc
           lang={post.locale}
-          items={post.headings.map(({ id, text, level }) => ({ id, label: text, level }))}
+          items={post.headings.map(({ id, text, level, icon }) => ({
+            id,
+            label: text,
+            level,
+            icon: icon ? <MdxHeadingIcon name={icon} variant="toc" /> : undefined
+          }))}
         />
       ) : null}
       {/* lang follows the post, so an English post on the Turkish site is read in English. */}
