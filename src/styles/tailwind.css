@@ -41,9 +41,17 @@
 
 /*
  * Content colors, outside the five UI tokens: they draw things a post shows, never the
- * interface.
+ * interface. pitch: the grass of a lineup in a post (MdxLineup); pitch-line: its markings.
+ * position-*: a player's position in a squad (MdxSquad), always beside its written label.
  */
 :root {
+  --pitch: oklch(0.6 0.12 150);
+  --pitch-line: oklch(1 0 0 / 0.35);
+  --position-goalkeeper: oklch(0.8 0.16 85);
+  --position-defender: oklch(0.58 0.16 255);
+  --position-midfielder: oklch(0.62 0.15 150);
+  --position-forward: oklch(0.6 0.21 25);
+
   /*
    * destructive: the fill of a button whose action cannot be undone, like deleting. Tailwind
    * red-600 in both themes: white text on it reads at 4.8:1 (WCAG AA). Errors in forms stay in
@@ -51,6 +59,15 @@
    */
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
+}
+
+.dark {
+  --pitch: oklch(0.38 0.08 150);
+  --pitch-line: oklch(1 0 0 / 0.2);
+  --position-goalkeeper: oklch(0.82 0.15 85);
+  --position-defender: oklch(0.68 0.14 255);
+  --position-midfielder: oklch(0.7 0.14 150);
+  --position-forward: oklch(0.68 0.19 25);
 }
 
 /* Aliases of the five tokens. Do not give any of these a value of its own. */
@@ -127,6 +144,13 @@
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
 
+  --color-pitch: var(--pitch);
+  --color-pitch-line: var(--pitch-line);
+  --color-position-goalkeeper: var(--position-goalkeeper);
+  --color-position-defender: var(--position-defender);
+  --color-position-midfielder: var(--position-midfielder);
+  --color-position-forward: var(--position-forward);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -162,6 +186,45 @@
     }
     to {
       transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+  /* A lineup moving between two shapes; each player sets its own --x1/--y1 and --x2/--y2. */
+  --animate-lineup-shift: lineup-shift 8s ease-in-out infinite;
+  --animate-lineup-label-first: lineup-label-first 8s ease-in-out infinite;
+  --animate-lineup-label-second: lineup-label-second 8s ease-in-out infinite;
+  @keyframes lineup-shift {
+    0%,
+    35%,
+    100% {
+      left: var(--x1);
+      top: var(--y1);
+    }
+    50%,
+    85% {
+      left: var(--x2);
+      top: var(--y2);
+    }
+  }
+  @keyframes lineup-label-first {
+    0%,
+    35%,
+    100% {
+      opacity: 1;
+    }
+    50%,
+    85% {
+      opacity: 0;
+    }
+  }
+  @keyframes lineup-label-second {
+    0%,
+    35%,
+    100% {
+      opacity: 0;
+    }
+    50%,
+    85% {
+      opacity: 1;
     }
   }
 }

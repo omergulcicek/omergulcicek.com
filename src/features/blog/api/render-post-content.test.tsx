@@ -192,6 +192,20 @@ describe("renderPostContent", () => {
     })
   })
 
+  it("renders a bar chart's rows and a lineup's players as text, attack first", async () => {
+    const { document } = await renderToDocument(
+      [
+        '<BarChart title="Turlar" max={4} data={[{ label: "2016", value: 1, display: "Grup" }, { label: "2018", value: 0, display: "Katılamadı" }]} />',
+        '<Lineup title="Elit rakip" formation="5-2-1-2" lines={[["Kaleci"], ["Defans"], ["Forvet"]]} />'
+      ].join("\n\n")
+    )
+
+    const rows = [...document.querySelectorAll("figure:first-of-type li")]
+    expect(rows.map((row) => row.textContent)).toEqual(["2016Grup", "2018Katılamadı"])
+    const players = [...document.querySelectorAll("figure:last-of-type li")]
+    expect(players.map((player) => player.textContent)).toEqual(["Forvet", "Defans", "Kaleci"])
+  })
+
   it("rejects MDX with a component the site does not define", async () => {
     await expect(renderPostContent("<UnknownWidget />", "tr")).rejects.toThrow(/UnknownWidget/)
   })

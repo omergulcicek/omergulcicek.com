@@ -15,13 +15,17 @@ import { MdxCardFan } from "@/features/blog/components/mdx/MdxCardFan"
 import { MdxChatGroup } from "@/features/blog/components/mdx/MdxChatGroup"
 import { MdxChatMessage } from "@/features/blog/components/mdx/MdxChatMessage"
 import { MdxChatSystem } from "@/features/blog/components/mdx/MdxChatSystem"
+import { MdxEqualColumns } from "@/features/blog/components/mdx/MdxEqualColumns"
 import { MdxHeadingIcon } from "@/features/blog/components/mdx/MdxHeadingIcon"
 import { MdxImageStrip } from "@/features/blog/components/mdx/MdxImageStrip"
 import { MdxIsland } from "@/features/blog/components/mdx/MdxIsland"
+import { MdxLineup } from "@/features/blog/components/mdx/MdxLineup"
 import { MdxLinksReview } from "@/features/blog/components/mdx/MdxLinksReview"
 import { MdxMediaInfo } from "@/features/blog/components/mdx/MdxMediaInfo"
 import { MdxNotice } from "@/features/blog/components/mdx/MdxNotice"
+import { MdxResultBar } from "@/features/blog/components/mdx/MdxResultBar"
 import { MdxSeasonCard } from "@/features/blog/components/mdx/MdxSeasonCard"
+import { MdxSquad } from "@/features/blog/components/mdx/MdxSquad"
 import { MdxTable } from "@/features/blog/components/mdx/MdxTable"
 import type { CssDemoName } from "@/features/blog/constants/css-demos.constants"
 import type { GetImageSize } from "@/features/blog/helpers/rehype-figure-captions"
@@ -60,11 +64,21 @@ export function getMdxComponents(locale: Locale, getImageSize: GetImageSize) {
       <MdxAreaChart {...props} locale={locale} />
     ),
     BarChart: MdxBarChart,
+    EqualColumns: MdxEqualColumns,
+    ResultBar: (props: WithoutLocale<ComponentProps<typeof MdxResultBar>>) => (
+      <MdxResultBar {...props} locale={locale} />
+    ),
     CardFan: MdxCardFan,
     ChatGroup: MdxChatGroup,
     ChatMessage: MdxChatMessage,
     ChatSystem: MdxChatSystem,
     SeasonCard: () => <MdxSeasonCard locale={locale} />,
+    Lineup: (props: Omit<ComponentProps<typeof MdxLineup>, "hasImage">) => (
+      <MdxLineup {...props} hasImage={(src) => getImageSize(src) !== null} />
+    ),
+    Squad: (props: Omit<ComponentProps<typeof MdxSquad>, "hasImage">) => (
+      <MdxSquad {...props} hasImage={(src) => getImageSize(src) !== null} />
+    ),
     ImagesCarousel: (props: Pick<ComponentProps<typeof MdxImageStrip>, "images">) => (
       <MdxImageStrip
         images={props.images}
