@@ -51,7 +51,7 @@ export const getBlogPost = createServerFn({ method: "GET" })
     const post: BlogPostDetail = {
       ...meta,
       ...(await renderPostContent(content, meta.locale)),
-      readingMinutes: estimateReadingMinutes(content)
+      readingMinutes: estimateReadingMinutes(content, meta.locale)
     }
     cache.set(key, { renderedAt: Date.now(), post })
 
