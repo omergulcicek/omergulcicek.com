@@ -1,18 +1,13 @@
 import { createCsrfMiddleware, createMiddleware, createStart } from "@tanstack/react-start"
 
-/**
- * Baseline security headers (parity with the Next.js template's `headers()`).
- * Extend or replace when you add CSP / auth middleware.
- */
-const securityHeadersMiddleware = createMiddleware().server(async ({ next }) => {
-  const result = await next()
+import { getLegacyRedirect } from "@/helpers/get-legacy-redirect"
 
-  result.response.headers.set("X-Frame-Options", "DENY")
-  result.response.headers.set("X-Content-Type-Options", "nosniff")
-  result.response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin")
-  result.response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+/** The addresses of earlier versions of the site move for good before any route sees them. */
+const legacyRedirectMiddleware = createMiddleware().server(({ next, request }) => {
+  const target = getLegacyRedirect(new URL(request.url))
+  if (target === null) return next()
 
-  return result
+  return new Response(null, { status: 301, headers: { Location: target } })
 })
 
 /** A custom `src/start.ts` turns off TanStack Start's automatic CSRF protection, so it is added here. */
@@ -21,5 +16,5 @@ const csrfMiddleware = createCsrfMiddleware({
 })
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [securityHeadersMiddleware, csrfMiddleware]
+  requestMiddleware: [legacyRedirectMiddleware, csrfMiddleware]
 }))

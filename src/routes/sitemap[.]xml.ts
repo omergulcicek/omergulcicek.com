@@ -1,36 +1,56 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { localizedUrl } from "@/helpers/localized-url"
+import { SITE_PAGES } from "@/constants/site-pages.constants"
 
+import { buildSitemap } from "@/helpers/build-sitemap"
+import type { SitemapEntry } from "@/helpers/build-sitemap"
+import { hreflangLinks, localizedUrl } from "@/helpers/localized-url"
+
+import { getPostAlternates, getPostUrl } from "@/features/blog/helpers/post-links"
+import { sortPosts } from "@/features/blog/helpers/sort-posts"
+import { readPosts } from "@/features/blog/server/posts"
 import { locales } from "@/paraglide/runtime.js"
+import type { Locale } from "@/paraglide/runtime.js"
 
-const PATHS = ["/"]
+/** The pages that list posts change with every new one. The last change of the others is not known. */
+function getLastModified(path: string, locale: Locale) {
+  if (path !== SITE_PAGES.home.path && path !== SITE_PAGES.blog.path && path !== "/notes") {
+    return undefined
+  }
+  return sortPosts(readPosts(path === "/notes" ? "notes" : "blog", locale))[0]?.publishedAt
+}
+
+/** Every page in both languages, then every published post once, in the language it is written in. */
+function getEntries(): SitemapEntry[] {
+  const pages = Object.values(SITE_PAGES).flatMap(({ path }) =>
+    locales.map((locale) => ({
+      url: localizedUrl(path, locale),
+      lastModified: getLastModified(path, locale),
+      alternates: hreflangLinks(path)
+    }))
+  )
+  const posts = [
+    ...locales.flatMap((locale) => sortPosts(readPosts("blog", locale))),
+    ...sortPosts(readPosts("notes", "tr"))
+  ].map((post) => ({
+    url: getPostUrl(post),
+    lastModified: post.updatedAt ?? undefined,
+    alternates: getPostAlternates(post)
+  }))
+
+  return [...pages, ...posts]
+}
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
-        const lastmod = new Date().toISOString()
-        const urls = PATHS.flatMap((path) =>
-          locales.map(
-            (locale) => `  <url>
-    <loc>${localizedUrl(path, locale)}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${path === "/" ? "1.0" : "0.5"}</priority>
-  </url>`
-          )
-        )
-        const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.join("\n")}
-</urlset>
-`
-
-        return new Response(body, {
-          headers: { "Content-Type": "application/xml; charset=utf-8" }
+      GET: () =>
+        new Response(buildSitemap(getEntries()), {
+          headers: {
+            "Content-Type": "application/xml; charset=utf-8",
+            "Cache-Control": "public, max-age=3600"
+          }
         })
-      }
     }
   }
 })

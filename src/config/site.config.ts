@@ -1,17 +1,19 @@
 import type { SiteConfig } from "@/types/site-config.types"
 import { env } from "@/env"
 
-// FIXME: replace with your own site metadata, and public/og.png and public/logo.* with your images.
 export const siteConfig: SiteConfig = {
   name: env.VITE_APP_NAME,
   description:
-    "TanStack Start boilerplate built for scalable UI/UX, clean architecture, and agent-ready developer experience.",
-  shortName: "ViraStack Start",
+    "Ben Ömer Gülçiçek, yazılım mühendisiyim. Açık kaynak projelerimi, React, CSS ve yapay zekâ üzerine yazılarımı ve notlarımı burada topluyorum.",
+  shortName: "Ömer Gülçiçek",
   url: env.VITE_APP_URL,
   apiUrl: env.VITE_API_URL,
-  ogImage: `${env.VITE_APP_URL}/og.png`,
+  googleSiteVerification: "zmwXV_nPeKUGEdvaM6Ue26BgLZLUTuzjVVUHI6c8OO8",
+  email: "iletisim@omergulcicek.com",
   links: {
-    github: "https://github.com/virastack/start",
-    twitter: "https://x.com/virastack"
+    github: "https://github.com/omergulcicek",
+    linkedin: "https://linkedin.com/in/omergulcicek",
+    npm: "https://www.npmjs.com/~omergulcicek",
+    x: "https://x.com/omergulcicek"
   }
 }
