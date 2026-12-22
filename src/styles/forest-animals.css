@@ -1,0 +1,303 @@
+/*
+ * The visitors of the footer's forest: birds by day, foxes at night. Both are one minute loops that
+ * are empty for more than half of the time and wait while the footer is off the screen. The moves
+ * start and end outside the drawing, so nothing fades in place.
+ */
+@layer components {
+  .footer-forest {
+    --loop: 60s;
+
+    .bird,
+    .bird *,
+    .fox,
+    .fox * {
+      animation-delay: var(--delay);
+      animation-duration: var(--loop);
+      animation-iteration-count: infinite;
+      animation-fill-mode: backwards;
+    }
+
+    &[data-offscreen="true"] * {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bird,
+      .fox {
+        display: none;
+      }
+    }
+
+    /* ---------- Birds ---------- */
+
+    .bird {
+      fill: oklch(0.78 0.012 240);
+      animation-name: bird-across;
+    }
+
+    .height {
+      animation-name: bird-height;
+    }
+
+    .look {
+      animation-name: bird-look;
+    }
+
+    .wings {
+      animation-name: bird-wings;
+    }
+
+    .wing {
+      transform-origin: 0 -2px;
+      animation-name: bird-flap;
+      animation-duration: 0.17s;
+      animation-direction: alternate;
+      animation-timing-function: ease-in-out;
+    }
+
+    /* ---------- Foxes ---------- */
+
+    .fox {
+      fill: oklch(0.6 0.115 52);
+      animation-name: fox-walk;
+      animation-timing-function: linear;
+    }
+
+    .white {
+      fill: oklch(0.85 0.02 80);
+    }
+
+    .legs {
+      fill: none;
+      stroke: oklch(0.42 0.06 48);
+      stroke-width: 1.1;
+      stroke-linecap: round;
+    }
+
+    .turn {
+      animation-name: fox-turn;
+    }
+
+    .walking {
+      animation-name: fox-walking;
+      animation-timing-function: step-end;
+    }
+
+    .still {
+      animation-name: fox-still;
+      animation-timing-function: step-end;
+    }
+
+    .step {
+      transform-box: fill-box;
+      transform-origin: top;
+      animation-name: fox-step;
+      animation-duration: 0.26s;
+      animation-direction: alternate;
+      animation-timing-function: ease-in-out;
+    }
+
+    .other {
+      animation-direction: alternate-reverse;
+    }
+
+    .head {
+      transform-origin: -3px -5px;
+      animation-name: fox-look;
+      animation-timing-function: ease-in-out;
+    }
+
+    .tail {
+      transform-origin: 4.5px -4.2px;
+      animation-name: fox-tail;
+      animation-timing-function: ease-in-out;
+    }
+  }
+}
+
+/* In from the right, on the tree from second 5.5 to 15.5, gone at 19. */
+@keyframes bird-across {
+  0%,
+  3.3% {
+    transform: translateX(320px);
+    animation-timing-function: cubic-bezier(0.3, 0.3, 0.4, 1);
+  }
+  9.2%,
+  25.8% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.7);
+  }
+  31.7%,
+  100% {
+    transform: translateX(-90px);
+  }
+}
+
+@keyframes bird-height {
+  0%,
+  3.3% {
+    transform: translateY(-12px);
+    animation-timing-function: ease-in-out;
+  }
+  7.4% {
+    transform: translateY(-16px);
+    animation-timing-function: ease-in-out;
+  }
+  9.2%,
+  25.8% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.8);
+  }
+  31.7%,
+  100% {
+    transform: translateY(-50px) scale(0.6);
+  }
+}
+
+/* On the tree it turns around once and hops. */
+@keyframes bird-look {
+  0%,
+  13.9% {
+    transform: none;
+  }
+  14%,
+  17.9% {
+    transform: scaleX(-1);
+  }
+  18%,
+  21% {
+    transform: none;
+  }
+  21.3% {
+    transform: translateY(-1.5px);
+  }
+  21.6%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes bird-wings {
+  0%,
+  9.2% {
+    opacity: 1;
+  }
+  9.3%,
+  25.7% {
+    opacity: 0;
+  }
+  25.8%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes bird-flap {
+  from {
+    transform: none;
+  }
+  to {
+    transform: scaleY(-0.7);
+  }
+}
+
+/* In from the right until second 11, still until 17, back out by 26. */
+@keyframes fox-walk {
+  0%,
+  3.3% {
+    transform: translateX(270px);
+  }
+  18.3%,
+  28.6% {
+    transform: none;
+  }
+  43.3%,
+  100% {
+    transform: translateX(270px);
+  }
+}
+
+@keyframes fox-turn {
+  0%,
+  28.2% {
+    transform: none;
+  }
+  28.6%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes fox-walking {
+  0% {
+    opacity: 1;
+  }
+  18.3% {
+    opacity: 0;
+  }
+  28.6%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fox-still {
+  0% {
+    opacity: 0;
+  }
+  18.3% {
+    opacity: 1;
+  }
+  28.6%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fox-step {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(24deg);
+  }
+}
+
+/* It sniffs the ground, then looks up. */
+@keyframes fox-look {
+  0%,
+  19% {
+    transform: none;
+  }
+  20%,
+  22% {
+    transform: rotate(-24deg);
+  }
+  23.2%,
+  26.5% {
+    transform: rotate(9deg);
+  }
+  27.5%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes fox-tail {
+  0%,
+  19% {
+    transform: none;
+  }
+  20.5%,
+  23.5% {
+    transform: rotate(-16deg);
+  }
+  22%,
+  25% {
+    transform: rotate(6deg);
+  }
+  27%,
+  100% {
+    transform: none;
+  }
+}
