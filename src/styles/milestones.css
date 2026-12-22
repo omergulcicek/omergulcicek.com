@@ -1,0 +1,171 @@
+/*
+ * The journey page. A veil over the walked road shrinks with the page scroll, so it needs no
+ * listener and the end of the page is always the end of the road. Without support, or with reduced
+ * motion, there is no veil and the whole road shows. Every loop of a drawing
+ * starts and ends in the resting picture, rests most of the time and pauses off screen.
+ */
+@layer components {
+  .milestone-veil {
+    display: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        display: block;
+        transform-origin: bottom;
+        animation: milestone-walk linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+
+  .milestone-drawing {
+    --cycle: 6s;
+
+    .milestone-button,
+    .milestone-chalk,
+    .milestone-chalk-line,
+    .milestone-page-front,
+    .milestone-page-back,
+    .milestone-tree,
+    .milestone-bird {
+      transform-box: fill-box;
+      animation: var(--name) var(--cycle) infinite cubic-bezier(0.45, 0, 0.35, 1) paused;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+
+    &[data-playing="true"] :is([class^="milestone-"]) {
+      animation-play-state: running;
+    }
+
+    .milestone-button {
+      --name: milestone-press;
+      --cycle: 4.5s;
+    }
+
+    .milestone-chalk {
+      --name: milestone-chalk;
+    }
+
+    .milestone-chalk-line {
+      --name: milestone-chalk-line;
+      stroke-dasharray: 1;
+    }
+
+    .milestone-tree {
+      --name: milestone-sway;
+      --cycle: calc(5s + var(--level) * 0.9s);
+      transform-origin: 50% 100%;
+    }
+
+    .milestone-bird {
+      --name: milestone-hop;
+      --cycle: 5s;
+      transform-origin: 50% 100%;
+    }
+
+    .milestone-page-front {
+      --name: milestone-page-front;
+      --cycle: 7s;
+      transform-origin: 0% 50%;
+    }
+
+    .milestone-page-back {
+      --name: milestone-page-back;
+      --cycle: 7s;
+      transform-origin: 100% 50%;
+    }
+  }
+}
+
+@keyframes milestone-walk {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes milestone-press {
+  0%,
+  35%,
+  65%,
+  100% {
+    transform: none;
+  }
+  48% {
+    transform: translateY(8px);
+  }
+}
+
+/* The line goes back to its start and is drawn again, with the chalk at its end. */
+@keyframes milestone-chalk {
+  0%,
+  25%,
+  75%,
+  100% {
+    transform: none;
+  }
+  48% {
+    transform: translateX(-60px);
+  }
+}
+
+@keyframes milestone-chalk-line {
+  0%,
+  25%,
+  75%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+  48% {
+    stroke-dashoffset: 0.88;
+  }
+}
+
+@keyframes milestone-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes milestone-hop {
+  0%,
+  60%,
+  78%,
+  100% {
+    transform: none;
+  }
+  69% {
+    transform: translateY(-4px) rotate(-5deg);
+  }
+}
+
+/* One turn: the front folds up faster and faster, the back opens slower and slower. */
+@keyframes milestone-page-front {
+  0%,
+  40% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  56%,
+  100% {
+    transform: scaleX(0) skewY(-18deg);
+  }
+}
+
+@keyframes milestone-page-back {
+  0%,
+  56% {
+    transform: scaleX(0) skewY(18deg);
+    animation-timing-function: cubic-bezier(0.1, 0.4, 0.5, 1);
+  }
+  72%,
+  100% {
+    transform: none;
+  }
+}
