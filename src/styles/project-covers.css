@@ -1,0 +1,1060 @@
+/*
+ * The drawn covers of the projects. `.project-cover` is a size container and the art inside
+ * sets its font size from the cover's height, so everything is in `em` and scales with the cover.
+ * Colors come from the projects' own brands.
+ *
+ * Each cover has a first frame and a last one. `--on` goes from 0 to 1 when the card gets
+ * `data-playing`, and every value in between is a transition. With `prefers-reduced-motion` the
+ * covers show their last frame from the start.
+ *
+ * The finished Gitscout and ViraStack covers keep moving a little. `--rest` is how much: it grows from
+ * 0 to 1 when the card gets `data-resting`, so the movement fades in from the last frame and out again
+ * before a replay.
+ */
+@property --rest {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* How far the evening has come on the Arasta cover. Every paint is mixed from it. */
+@property --night {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer components {
+  .project-card {
+    --on: 0;
+    /* On the way back everything leaves as gently as it stops. */
+    --cover-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    --cover-pop: var(--cover-ease);
+
+    &[data-playing="true"] {
+      --on: 1;
+      --cover-ease: cubic-bezier(0.23, 1, 0.32, 1);
+      --cover-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --on: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: --rest 250ms ease-out;
+
+      &[data-resting="true"] {
+        --rest: 1;
+        transition: --rest 1500ms ease-in-out;
+      }
+    }
+  }
+
+  .project-cover {
+    width: 100%;
+    height: 100%;
+    container-type: size;
+    user-select: none;
+  }
+
+  .project-cover-art {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* ---------- Gitscout: contributions fly up and build the card (`use-gitscout-scene.ts`) ---------- */
+
+  .gitscout-cover {
+    background: oklch(0.165 0.006 85);
+    color: oklch(0.95 0.01 85);
+    font-size: 2.5cqh;
+    perspective: 63em;
+
+    > canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .gitscout-search {
+    position: absolute;
+    top: 9em;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    width: 22em;
+    height: 3.6em;
+    margin-left: -11em;
+    padding: 0 0.6em 0 1em;
+    border-radius: 1em;
+    background: oklch(0.225 0.006 85);
+    box-shadow:
+      0 0 0 0.07em oklch(1 0 0 / 0.12),
+      0 0.8em 2em oklch(0 0 0 / 0.3);
+    font-size: 1.6em;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .gitscout-caret::after {
+    content: "";
+    display: inline-block;
+    width: 0.09em;
+    height: 1.15em;
+    margin-left: 0.15em;
+    vertical-align: -0.2em;
+    background: oklch(0.86 0.13 90);
+  }
+
+  .gitscout-submit {
+    display: grid;
+    place-items: center;
+    width: 2.4em;
+    height: 2.4em;
+    margin-left: auto;
+    border-radius: 0.65em;
+    background: linear-gradient(#fde68a, #e6b843);
+    color: #2e2100;
+  }
+
+  .gitscout-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 18em;
+    height: 27em;
+    margin: -13.5em 0 0 -9em;
+    opacity: 0;
+  }
+
+  .gitscout-card-front {
+    --ink: #2b1406;
+
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 1.46em;
+    box-shadow: 0 1.5em 3em oklch(0 0 0 / 0.5);
+
+    > img,
+    > svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    > svg {
+      fill: var(--ink);
+    }
+  }
+
+  .gitscout-cover[data-tier="silver"] .gitscout-card-front {
+    --ink: #161b22;
+  }
+
+  .gitscout-cover[data-tier="gold"] .gitscout-card-front {
+    --ink: #2e2100;
+  }
+
+  /* The bright line that turns bronze into silver, and silver into gold. */
+  .gitscout-card-wipe {
+    position: absolute;
+    left: -10%;
+    width: 120%;
+    height: 1.6em;
+    margin-top: -0.8em;
+    background: linear-gradient(transparent, oklch(0.98 0.01 250 / 0.9), transparent);
+    opacity: 0;
+    rotate: -3.8deg;
+  }
+
+  .gitscout-card-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, oklch(1 0 0 / 0.3) 50%, transparent 65%);
+    transform: translateX(-100%);
+  }
+
+  .gitscout-tier {
+    position: absolute;
+    top: 50%;
+    width: calc((100% - 18em) / 2);
+    font-size: 1em;
+    opacity: 0;
+    translate: 0 -50%;
+
+    > span {
+      display: block;
+      background: linear-gradient(var(--tier-light), var(--tier-dark));
+      background-clip: text;
+      color: transparent;
+      font-size: 4em;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.3;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    &[data-side="start"] {
+      left: 0;
+    }
+
+    &[data-side="end"] {
+      right: 0;
+    }
+
+    &[data-tier="bronze"] {
+      --tier-light: #f7d6b5;
+      --tier-dark: #b87443;
+    }
+
+    &[data-tier="silver"] {
+      --tier-light: #f4f6f9;
+      --tier-dark: #98a2b0;
+    }
+
+    &[data-tier="gold"] {
+      --tier-light: #fff1b3;
+      --tier-dark: #d9a92f;
+    }
+  }
+
+  /* ---------- ViraStack: the mark, and the products behind it ---------- */
+
+  .virastack-cover {
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(15em 13em at 50% 50%, oklch(0.71 0.13 181 / 0.22), transparent 72%),
+      oklch(0.175 0.012 185);
+    color: oklch(0.96 0.005 185);
+    font-size: 5cqh;
+  }
+
+  .virastack-mark {
+    position: relative;
+    width: 8.5em;
+    height: 8.5em;
+    scale: calc(1 - var(--on) * 0.28);
+  }
+
+  .virastack-product {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    height: 2.4em;
+    padding: 0 0.85em 0 0.7em;
+    border-radius: 0.75em;
+    background: oklch(0.24 0.014 185);
+    box-shadow:
+      0 0 0 0.08em oklch(1 0 0 / 0.1),
+      0 0.5em 1.2em oklch(0 0 0 / 0.35);
+    font-size: 0.86em;
+    font-weight: 500;
+    line-height: 1;
+    opacity: var(--on);
+    /* Hidden, a product waits beside the mark, never behind it. */
+    --reach: calc(0.68 + var(--on) * 0.32);
+    transform: translate(calc(var(--x) * var(--reach)), calc(var(--y) * var(--reach)))
+      scale(calc(0.8 + var(--on) * 0.2));
+  }
+
+  /* ---------- Takvim: subscribe, and the special days land on the page ---------- */
+
+  .calendar-cover {
+    --paper: oklch(0.99 0.003 85);
+    --paper-ink: oklch(0.22 0.012 50);
+    background:
+      radial-gradient(16em 14em at 50% 42%, oklch(0.65 0.205 29 / 0.2), transparent 72%),
+      oklch(0.175 0.008 45);
+    color: oklch(0.97 0.004 80);
+    font-size: 5cqh;
+  }
+
+  .calendar-planner {
+    position: absolute;
+    top: 1.6em;
+    left: 50%;
+    width: 16.6em;
+    height: 13.35em;
+    margin-left: -8.3em;
+    color: var(--paper-ink);
+    filter: drop-shadow(0 0.7em 1em oklch(0 0 0 / 0.45));
+  }
+
+  .calendar-planner-under,
+  .calendar-planner-page {
+    position: absolute;
+    inset: 0;
+    border-radius: 1.1em;
+  }
+
+  /* The months to come, a little shorter in the dark below the page. */
+  .calendar-planner-under {
+    inset: 1em 0.3em -0.3em;
+    background: oklch(0.86 0.008 85);
+
+    &:first-child {
+      inset: 1em 0.6em -0.6em;
+      background: oklch(0.74 0.01 85);
+    }
+  }
+
+  .calendar-planner-page {
+    padding: 1.22em 0.75em 0;
+    background: linear-gradient(oklch(0.965 0.004 85), var(--paper) 1.6em);
+  }
+
+  .calendar-planner-title {
+    padding-left: 0.42em;
+    font-size: 1.15em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .calendar-planner-year {
+    color: oklch(0.65 0.008 60);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .calendar-planner-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 0.35em;
+  }
+
+  .calendar-planner-weekday {
+    height: 2.1em;
+    color: oklch(0.6 0.008 60);
+    font-size: 0.6em;
+    font-weight: 500;
+    line-height: 2.1;
+    text-align: center;
+  }
+
+  .calendar-planner-day {
+    position: relative;
+    display: grid;
+    height: 1.86em;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    line-height: 1;
+
+    /* The number's own size, so the cell can stay in the `em` of the planner. */
+    &:not(:has(> *)) {
+      height: calc(1.86em / 0.82);
+      font-size: 0.82em;
+    }
+
+    &[data-next-month="true"] {
+      color: oklch(0.8 0.005 60);
+    }
+  }
+
+  .calendar-planner-number {
+    font-size: 0.82em;
+    opacity: calc(1 - var(--on));
+  }
+
+  .calendar-sticker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.72em;
+    height: 1.72em;
+    margin: -0.92em 0 0 -0.9em;
+    opacity: var(--on);
+    transform: translateY(calc((1 - var(--on)) * -0.5em)) scale(calc(0.5 + var(--on) * 0.5));
+  }
+
+  .calendar-sticker-tile {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 0.48em;
+    box-shadow:
+      0 0.18em 0.35em oklch(0 0 0 / 0.22),
+      inset 0 0 0 0.04em oklch(1 0 0 / 0.25);
+    rotate: var(--tilt);
+  }
+
+  .calendar-sticker-day {
+    position: absolute;
+    right: -0.75em;
+    bottom: -0.55em;
+    display: grid;
+    min-width: 1.7em;
+    height: 1.55em;
+    padding: 0 0.35em;
+    place-items: center;
+    border-radius: 0.6em;
+    background: white;
+    box-shadow: 0 0.1em 0.35em oklch(0 0 0 / 0.25);
+    color: var(--paper-ink);
+    font-size: 0.55em;
+    font-weight: 700;
+  }
+
+  .calendar-planner-rings {
+    position: absolute;
+    top: -0.55em;
+    right: 1.3em;
+    left: 1.3em;
+    display: flex;
+    justify-content: space-between;
+    /* Keeps the holes above the page. */
+    isolation: isolate;
+  }
+
+  /* A wire that comes over the top edge and goes into its hole in the page. */
+  .calendar-ring {
+    position: relative;
+    width: 0.34em;
+    height: 1.2em;
+    border-radius: 1em;
+    background: linear-gradient(90deg, #77797d, #f4f5f6 38%, #c3c5c9 62%, #6c6e72);
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: -0.12em;
+      left: 50%;
+      z-index: -1;
+      width: 0.62em;
+      height: 0.5em;
+      margin-left: -0.31em;
+      border-radius: 1em;
+      background: oklch(0.3 0.01 60);
+    }
+  }
+
+  .calendar-subscribe {
+    position: absolute;
+    bottom: 1em;
+    left: 50%;
+    display: grid;
+    height: 2.4em;
+    place-items: center;
+    translate: -50% 0;
+    font-size: 0.88em;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+
+    > span {
+      display: flex;
+      grid-area: 1 / 1;
+      align-items: center;
+      gap: 0.5em;
+      height: 100%;
+      padding: 0 1.1em;
+      border-radius: 2em;
+      box-shadow: 0 0.6em 1.4em oklch(0 0 0 / 0.4);
+    }
+  }
+
+  .calendar-subscribe-before {
+    background: oklch(0.96 0.006 80);
+    color: oklch(0.2 0.005 50);
+    opacity: calc(1 - var(--on));
+    scale: calc(1 - var(--on) * 0.1);
+  }
+
+  .calendar-subscribe-after {
+    background: oklch(0.52 0.13 152);
+    color: white;
+    opacity: var(--on);
+    scale: calc(0.9 + var(--on) * 0.1);
+  }
+
+  /* ---------- Arasta: an empty lot gets its shop, then night falls ---------- */
+
+  /* Drawn in the units of the SVG, which scales with the cover. */
+  .arasta-cover {
+    --night: var(--on);
+    --dim: 32%;
+
+    display: block;
+    fill: none;
+    stroke: #1c1c1a;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* The new shop is the brightest one on the street. */
+  .arasta-own {
+    --dim: 10%;
+  }
+
+  .arasta-night {
+    opacity: var(--night);
+  }
+
+  .arasta-moon {
+    opacity: var(--night);
+    transform: translateY(calc((1 - var(--night)) * 40px));
+  }
+
+  /* The light of the shop window on the pavement. */
+  .arasta-pool {
+    opacity: var(--night);
+  }
+
+  /* Each window has its own moment and its own bulb; an unlit bulb is a dark room. */
+  .arasta-glass {
+    --lit: clamp(0, (var(--night) - 0.25 - var(--level) * 0.12) * 5, 1);
+    fill: color-mix(in oklab, #a9b4c9, var(--lamp, #ffd977) calc(var(--lit) * 100%));
+  }
+
+  .arasta-lamplight {
+    fill: #ffb84a;
+    opacity: calc(var(--night) * 0.22);
+  }
+
+  .arasta-closed {
+    fill: #10162e;
+    opacity: calc(0.15 + var(--night) * 0.3);
+  }
+
+  .arasta-sign,
+  .arasta-number,
+  .arasta-lot text {
+    fill: white;
+    stroke: none;
+    text-anchor: middle;
+  }
+
+  .arasta-sign {
+    font-size: 19.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .arasta-number {
+    font-size: 9px;
+    font-weight: 700;
+  }
+
+  .arasta-lot {
+    opacity: calc(1 - var(--on));
+
+    > rect:first-child {
+      fill: oklch(0.2 0.03 270 / 0.45);
+      stroke: oklch(1 0 0 / 0.6);
+      stroke-dasharray: 7 6;
+    }
+
+    > text {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    > .arasta-lot-plate {
+      fill: #b8232b;
+    }
+
+    > .arasta-lot-number {
+      font-size: 12px;
+      font-weight: 700;
+    }
+  }
+
+  .arasta-rise,
+  .arasta-unroll,
+  .arasta-pop,
+  .arasta-drop,
+  .arasta-owner,
+  .arasta-arm {
+    transform-box: fill-box;
+  }
+
+  .arasta-rise {
+    transform: scaleY(var(--on));
+    transform-origin: 50% 100%;
+    opacity: var(--on);
+  }
+
+  .arasta-unroll {
+    transform: scaleY(var(--on));
+    transform-origin: 50% 0;
+    opacity: var(--on);
+  }
+
+  .arasta-pop {
+    transform: scale(calc(0.7 + var(--on) * 0.3));
+    transform-origin: 50% 100%;
+    opacity: var(--on);
+  }
+
+  .arasta-drop {
+    transform: translateY(calc((1 - var(--on)) * -56px));
+    opacity: var(--on);
+  }
+
+  .arasta-owner {
+    transform: translateY(calc((1 - var(--on)) * 48px));
+  }
+
+  .arasta-arm {
+    transform: rotate(calc(var(--on) * -150deg));
+    transform-origin: 40% 12%;
+  }
+
+  /* ---------- Readme Manual: a terminal turns into an assembly manual ---------- */
+
+  .manual-cover {
+    --ink: #111;
+    --paper: #f4f4f2;
+
+    display: block;
+    background: radial-gradient(70% 70% at 50% 45%, oklch(0.27 0 0), transparent), oklch(0.17 0 0);
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    text {
+      fill: var(--ink);
+      stroke: none;
+    }
+  }
+
+  .manual-sheet {
+    /* Ends just past the edges of the cover, so the card cuts the corners and no line shows. */
+    x: calc(84px - var(--on) * 86px);
+    y: calc(86px - var(--on) * 88px);
+    width: calc(232px + var(--on) * 172px);
+    height: calc(130px + var(--on) * 174px);
+    rx: calc(12px - var(--on) * 12px);
+    fill: color-mix(in oklab, var(--paper) calc(var(--on) * 100%), oklch(0.235 0 0));
+    stroke: oklch(1 0 0 / 0.12);
+  }
+
+  .manual-terminal,
+  .manual-prompt {
+    opacity: calc(1 - var(--on));
+  }
+
+  .manual-title,
+  .manual-number {
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: 700;
+  }
+
+  .manual-title {
+    font-size: 30px;
+    letter-spacing: -0.02em;
+    opacity: var(--on);
+  }
+
+  .manual-number {
+    font-size: 21px;
+  }
+
+  .manual-command {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    transform: translate(calc((1 - var(--on)) * var(--x)), calc((1 - var(--on)) * var(--y)))
+      scale(calc(1.5 - var(--on) * 0.5));
+
+    > text {
+      fill: color-mix(in oklab, var(--ink) calc(var(--on) * 100%), oklch(0.93 0 0));
+    }
+
+    > .manual-prompt {
+      fill: oklch(0.65 0 0);
+    }
+  }
+
+  .manual-ink {
+    fill: var(--ink);
+  }
+
+  .manual-part {
+    transform: translate(calc((1 - var(--on)) * var(--x)), calc((1 - var(--on)) * var(--y)));
+    opacity: var(--on);
+  }
+
+  .manual-figure {
+    transform: translateY(calc((1 - var(--on)) * 24px)) scale(calc(0.7 + var(--on) * 0.3));
+    opacity: var(--on);
+  }
+
+  /* ---------- Pokémon: a battle for a tile of the map (`use-pokemon-scene.ts`) ---------- */
+
+  .pokemon-cover {
+    background: oklch(0.17 0.018 160);
+    font-size: 2.5cqh;
+  }
+
+  /* Shaken as one by the hit. */
+  .pokemon-world {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pokemon-board {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 80em;
+    max-width: none;
+    height: 40em;
+    margin-left: -40em;
+    /* The map goes on; only this corner of it is lit. */
+    mask-image: radial-gradient(64% 86% at 50% 74%, black 45%, transparent);
+  }
+
+  /* Yellower than Bulbasaur, so that it stands out on its own land. */
+  .pokemon-forest {
+    --land: #56691f;
+    --land-line: #768a38;
+  }
+
+  .pokemon-won {
+    --land: #86a032;
+    --land-line: #a9c14f;
+  }
+
+  .pokemon-lake {
+    --land: #274f7d;
+    --land-line: #3f6fa5;
+  }
+
+  .pokemon-tile {
+    fill: var(--land);
+    stroke: var(--land-line);
+    stroke-width: 0.16;
+    stroke-linejoin: round;
+  }
+
+  .pokemon-border {
+    fill: none;
+    stroke: #f7d02c;
+    stroke-width: 0.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Its origin is the spot in the middle of the front tile that the figures stand on. */
+  .pokemon-stage {
+    position: absolute;
+    top: 30em;
+    left: 50%;
+
+    > * {
+      position: absolute;
+      will-change: transform;
+    }
+
+    img {
+      position: absolute;
+      bottom: 0;
+      width: auto;
+      max-width: none;
+      transform-origin: 50% 100%;
+    }
+  }
+
+  .pokemon-shadow {
+    top: -1.2em;
+    left: -3.4em;
+    width: 6.8em;
+    height: 2.1em;
+    border-radius: 50%;
+    background: black;
+
+    /* Four feet take more room than two. */
+    &[data-part="bulbasaur-shadow"] {
+      left: -3.7em;
+      width: 7.4em;
+    }
+
+    &[data-part="ball-shadow"] {
+      top: -1.6em;
+      left: -2.2em;
+      width: 4.4em;
+      height: 1.4em;
+    }
+  }
+
+  /* The feet of each drawing stand on the origin. */
+  /*
+   * Bulbasaur is the lighter one (6.9 kg to 9 kg) and its head is lower (0.45 m to 0.5 m). Its
+   * drawing is wide, so at the same height it looks far bigger; it is drawn smaller to look right.
+   */
+  .pokemon-bulbasaur {
+    left: -4.8em;
+    height: 9em;
+  }
+
+  /* Mirrored, so that it faces its opponent. */
+  .pokemon-squirtle {
+    left: -6.2em;
+    height: 10.5em;
+    transform: scaleX(-1);
+  }
+
+  .pokemon-ball {
+    position: absolute;
+    bottom: 0.5em;
+    left: -2.4em;
+    width: 4.8em;
+    height: 4.8em;
+    overflow: visible;
+    stroke: #1c1c1a;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pokemon-leaf {
+    top: -1.2em;
+    left: -2.05em;
+    width: 4.1em;
+    height: 2.4em;
+    overflow: visible;
+    fill: #c8f05a;
+    stroke: #1c2a12;
+    stroke-width: 0.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    > path + path {
+      fill: none;
+      stroke-width: 0.5;
+    }
+  }
+
+  .pokemon-burst {
+    top: -12.5em;
+    left: -9.8em;
+    width: 16em;
+    height: 16em;
+    fill: #fff6d2;
+  }
+
+  /* ---------- Motion ---------- */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .calendar-subscribe-before,
+    .calendar-subscribe-after {
+      transition:
+        opacity 200ms ease-out,
+        scale 200ms var(--cover-ease);
+    }
+
+    .gitscout-caret::after,
+    .project-card[data-playing="false"] .manual-caret {
+      animation: cover-blink 1.1s steps(1) 4;
+    }
+
+    /* These move `translate` and `rotate`, so the `transform` of the cover's own animation stays free. */
+    .gitscout-card {
+      animation:
+        cover-float 3.6s ease-in-out infinite alternate,
+        cover-turn 5s ease-in-out infinite alternate;
+    }
+
+    .virastack-product {
+      --float: 0.22em;
+      animation: cover-float calc(2.6s + var(--level) * 0.25s) ease-in-out
+        calc(var(--level) * -1.7s) infinite alternate;
+    }
+
+    /* They breathe while they rest, each at its own pace. */
+    .pokemon-bulbasaur {
+      animation: cover-breathe 1.9s ease-in-out infinite alternate;
+    }
+
+    .pokemon-squirtle {
+      animation: cover-breathe 1.7s ease-in-out infinite alternate;
+    }
+
+    .virastack-mark {
+      transition: scale 500ms var(--cover-ease);
+    }
+
+    .virastack-product {
+      transition:
+        transform 500ms var(--cover-ease),
+        opacity 250ms ease-out;
+      transition-delay: calc(var(--on) * var(--level) * 45ms);
+    }
+
+    /* Going back, the last one out leaves first, and each is gone before it gets to the mark. */
+    .project-card[data-playing="false"] .virastack-product {
+      transition:
+        transform 400ms var(--cover-ease),
+        opacity 220ms ease-out;
+      transition-delay: calc((5 - var(--level)) * 35ms);
+    }
+
+    /* The number leaves just before its sticker lands, one day after the other. */
+    .calendar-planner-number {
+      transition: opacity 150ms ease-out calc(var(--on) * (200ms + var(--level) * 110ms));
+    }
+
+    .calendar-sticker {
+      transition:
+        transform 420ms var(--cover-pop),
+        opacity 150ms ease-out;
+      transition-delay: calc(var(--on) * (220ms + var(--level) * 110ms));
+    }
+
+    /* Going back, the stickers are peeled off softly from the last day to the first. */
+    .project-card[data-playing="false"] {
+      .calendar-planner-number,
+      .calendar-sticker {
+        transition-duration: 340ms;
+        transition-timing-function: ease-in-out;
+        transition-delay: calc((5 - var(--level)) * 55ms);
+      }
+
+      .calendar-subscribe-before,
+      .calendar-subscribe-after {
+        transition-duration: 400ms;
+        transition-timing-function: ease-in-out;
+        transition-delay: 150ms;
+      }
+    }
+
+    .arasta-cover {
+      transition: --night 250ms ease-out;
+    }
+
+    .arasta-lot,
+    .arasta-rise,
+    .arasta-unroll,
+    .arasta-pop,
+    .arasta-drop,
+    .arasta-owner,
+    .arasta-arm {
+      transition:
+        transform 250ms ease-in,
+        opacity 200ms ease-out;
+    }
+
+    .project-card[data-playing="true"] {
+      .arasta-cover {
+        transition: --night 800ms ease-in-out 1000ms;
+      }
+
+      .arasta-rise,
+      .arasta-unroll,
+      .arasta-pop,
+      .arasta-drop {
+        transition:
+          transform 380ms cubic-bezier(0.34, 1.3, 0.64, 1),
+          opacity 120ms ease-out;
+        transition-delay: calc(80ms + var(--level) * 90ms);
+      }
+
+      .arasta-owner {
+        transition: transform 350ms var(--cover-ease) 1650ms;
+      }
+
+      .arasta-arm {
+        transition: transform 450ms var(--cover-pop) 1850ms;
+      }
+    }
+
+    .manual-sheet {
+      transition:
+        x 450ms var(--cover-ease),
+        y 450ms var(--cover-ease),
+        width 450ms var(--cover-ease),
+        height 450ms var(--cover-ease),
+        rx 450ms var(--cover-ease),
+        fill 250ms ease-out;
+      transition-delay: calc((1 - var(--on)) * 150ms);
+    }
+
+    .manual-command {
+      transition: transform 500ms var(--cover-ease);
+      transition-delay: calc(var(--on) * var(--level) * 50ms + (1 - var(--on)) * 100ms);
+
+      > text {
+        transition:
+          fill 250ms ease-out,
+          opacity 150ms ease-out;
+        transition-delay: calc((1 - var(--on)) * 150ms);
+      }
+    }
+
+    .manual-terminal,
+    .manual-title,
+    .manual-part,
+    .manual-figure {
+      transition:
+        transform 200ms ease-in,
+        opacity 150ms ease-out;
+    }
+
+    .project-card[data-playing="true"] {
+      .manual-title {
+        transition-delay: 250ms;
+      }
+
+      .manual-part {
+        transition:
+          transform 380ms var(--cover-ease),
+          opacity 160ms ease-out;
+        transition-delay: calc(320ms + var(--level) * 90ms);
+      }
+
+      .manual-figure {
+        transition:
+          transform 380ms var(--cover-pop),
+          opacity 120ms ease-out;
+        transition-delay: 1600ms;
+      }
+    }
+  }
+}
+
+@keyframes cover-float {
+  from {
+    translate: 0 calc(var(--rest) * var(--float, 0.25em));
+  }
+  to {
+    translate: 0 calc(var(--rest) * var(--float, 0.25em) * -1);
+  }
+}
+
+@keyframes cover-breathe {
+  to {
+    scale: 1 calc(1 + var(--rest) * 0.018);
+  }
+}
+
+@keyframes cover-turn {
+  from {
+    rotate: y calc(var(--rest) * -5deg);
+  }
+  to {
+    rotate: y calc(var(--rest) * 5deg);
+  }
+}
+
+@keyframes cover-blink {
+  50% {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,153 @@
+/*
+ * The pictures of the archived projects. At rest each one shows its finished picture; hovering or
+ * focusing the card plays one short movement that ends in the same picture. The frame
+ * (`ArchiveCover`) has `data-playing` until that movement ends, so it must be finite.
+ */
+@layer components {
+  .archive-cover {
+    background: radial-gradient(
+      120% 130% at 50% 0%,
+      color-mix(in oklab, var(--tint) 24%, oklch(0.17 0 0)),
+      color-mix(in oklab, var(--tint) 10%, oklch(0.16 0 0))
+    );
+
+    --archive-duration: 1100ms;
+    --archive-stagger: 90ms;
+    /* Out of the resting picture, with no speed left at the turn. */
+    --archive-ease-away: cubic-bezier(0.45, 0, 0.55, 1);
+    /* Back into it: a soft start and a long slowdown, no bounce. */
+    --archive-ease-back: cubic-bezier(0.35, 0, 0.15, 1);
+  }
+
+  /* One dash, waiting before the start of its line. */
+  .archive-pulse {
+    stroke-dasharray: 40 200;
+    stroke-dashoffset: 40;
+  }
+
+  .archive-node,
+  .archive-cup {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .archive-cup {
+    transform-origin: bottom;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .archive-cover[data-playing] {
+      .archive-part {
+        animation: archive-part var(--archive-duration) backwards;
+        animation-delay: calc(var(--level, 0) * var(--archive-stagger));
+      }
+
+      /* React: a change runs down one branch, and only the components on it update. */
+      .archive-pulse {
+        animation: archive-pulse 420ms var(--archive-ease-away) backwards;
+        animation-delay: calc(var(--level, 0) * 300ms);
+      }
+
+      .archive-node {
+        animation: archive-node 520ms var(--archive-ease-back) backwards;
+        animation-delay: calc(var(--level, 0) * 300ms);
+      }
+
+      /* React Router: the address and the page change together, there and back. */
+      .archive-page {
+        animation: archive-page 2600ms var(--archive-ease-back);
+      }
+
+      .archive-address {
+        animation: archive-address 2600ms var(--archive-ease-back);
+      }
+
+      /* ES6: the versions roll by, and the counter stops at 6. */
+      .archive-version {
+        animation: archive-version 1900ms var(--archive-ease-back);
+      }
+
+      /* Gulp: files go in on one side and come out smaller on the other. */
+      .archive-belt {
+        animation: archive-belt 2700ms cubic-bezier(0.4, 0, 0.3, 1);
+      }
+
+      .archive-cup {
+        animation: archive-cup 700ms 250ms ease-in-out 3;
+      }
+    }
+  }
+}
+
+@keyframes archive-part {
+  from {
+    transform: none;
+    animation-timing-function: var(--archive-ease-away);
+  }
+  35% {
+    transform: var(--move);
+    animation-timing-function: var(--archive-ease-back);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes archive-pulse {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes archive-node {
+  40% {
+    transform: scale(1.22);
+  }
+}
+
+/* The strips below end one full turn further, on a copy of where they started. */
+@keyframes archive-page {
+  38%,
+  56% {
+    transform: translateX(-136px);
+  }
+  to {
+    transform: translateX(-272px);
+  }
+}
+
+@keyframes archive-address {
+  38%,
+  56% {
+    transform: translateY(-14px);
+  }
+  to {
+    transform: translateY(-28px);
+  }
+}
+
+@keyframes archive-version {
+  26%,
+  34% {
+    transform: translateY(-30px);
+  }
+  58%,
+  66% {
+    transform: translateY(-60px);
+  }
+  to {
+    transform: translateY(-90px);
+  }
+}
+
+@keyframes archive-belt {
+  to {
+    transform: translateX(102px);
+  }
+}
+
+@keyframes archive-cup {
+  50% {
+    transform: scale(1.05, 0.96);
+  }
+}
