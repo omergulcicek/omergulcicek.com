@@ -1,0 +1,99 @@
+---
+title: "Yerelleştirme Çeviri Değildir: Türkçe Arayüzde Yapılan Hatalar"
+description: "Yerelleştirmenin çeviriden farkını ve Türkçe arayüzlerde sık bozulan ek, İ/ı, çoğul ve tarih biçimlerini kodlu örneklerle anlattım."
+summary: "Ekler, İ/ı, çoğul ve tarih biçimleri nerede bozuluyor?"
+tags: ["Yerelleştirme"]
+published_at: "2026-11-04T12:00:00+00:00"
+updated_at: "2026-11-12T13:10:40.300562+00:00"
+featured_rank: 3
+series: null
+series_order: null
+translation_slug: null
+---
+
+Yerelleştirme çeviriden fazlası: tarih, para, sıralama, çoğul ve harf kuralları da hedef dile göre değişiyor. Türkçe arayüzde en kolay bozulan yerleri sırayla anlattım.
+
+## Çeviri Değil, Uyarlama
+
+W3C iki kavramı ayırıyor. **Internationalization (i18n)**, ürünü farklı dil ve kültürlere kolayca uyarlanabilecek şekilde tasarlamak. **Localization (l10n)** ise bu uyarlamanın kendisi. Çeviri bunun yalnızca bir parçası: tarih ve sayı biçimleri, para birimi, sıralama, isim sırası ve adres biçimi de yerele (*locale*) göre değişiyor.[^w3c]
+
+i18n koda ait iş: UI metnini koddan ayırmak, Unicode kullanmak, biçimlendirmeyi yerele bırakmak. W3C bunu sonradan eklemenin pahalı olduğunu söylüyor ve Y2K'yı örnek veriyor.[^w3c]
+
+## Metni Bölme, Eki Tahmin Etme
+
+Cümleyi parçalara bölüp birleştirirsen çevirmen sırayı değiştiremez. Her cümle tek bir mesaj olmalı, değişkenler *yer tutucu* olarak içinde durmalı. FormatJS de aynısını öneriyor.[^formatjs]
+
+```js
+// Kaçın
+const greeting = t("Hoş geldin")
+return `${greeting}, ${name}!`
+
+// Tercih et
+return t("Hoş geldin, {name}!", { name })
+```
+
+Türkçe'de asıl sorun **değişkenden sonra gelen ek**. Ek, kelimenin son harfine ve son ünlüsüne göre değişiyor:
+
+| Değişken | Yönelme | Bulunma | İlgi |
+| --- | --- | --- | --- |
+| Ahmet | Ahmet'e | Ahmet'te | Ahmet'in |
+| Ayşe | Ayşe'ye | Ayşe'de | Ayşe'nin |
+| Kars | Kars'a | Kars'ta | Kars'ın |
+
+`{name}'e` yazarsan *Ayşe'e* ve *Kars'e* çıkar. Logrus IT aynı sorunu oyun yerelleştirmesinde "Rodrigo'ya" ve "Elly'ye" örneğiyle anlatıyor.[^logrus]
+
+Pratik çözüm, cümleyi değişkenden sonra ek gerekmeyecek şekilde kurmak:
+
+```js
+// Ek gerekir
+t("{name}'e mesaj gönderildi", { name })
+
+// Ek gerekmez
+t("Alıcı: {name}", { name })
+```
+
+Cümle biraz daha kuru kalıyor ama hiçbir isimde bozulmuyor.
+
+## İ ve ı
+
+Türkçe'de **iki ayrı i** var: `i`/`İ` ve `ı`/`I`. JavaScript'in varsayılan büyük-küçük harf dönüşümü bunu bilmiyor:[^mdn-case]
+
+```js
+"izmir".toUpperCase()              // "IZMIR"
+"izmir".toLocaleUpperCase("tr")    // "İZMİR"
+
+"ISPARTA".toLowerCase()            // "isparta"
+"ISPARTA".toLocaleLowerCase("tr")  // "ısparta"
+```
+
+Ama her yere `"tr"` vermek de hata. Kullanıcıya gösterilen metinde doğru, fakat HTML etiketi, dosya uzantısı ve enum gibi *makine değerlerinde* yanlış sonuç verir: `"TITLE".toLocaleLowerCase("tr")` sonucu `"tıtle"` olur.
+
+## Çoğul ve Biçimler
+
+Türkçe'de sayıdan sonra isim **tekil** kalır: *5 kedi*, *5 kediler* değil. `Intl.PluralRules("tr")` de yalnızca `one` ve `other` döndürüyor,[^cldr] yani iki dal aynı yazılıyor. Çoğul sözdizimi yine de sıfır durumu ve ileride eklenecek diller için yer açıyor:
+
+```js
+t("{count, plural, =0 {Yorum yok} other {# yorum}}", { count })
+```
+
+Rusça'da `one/few/many/other`,[^cldr] Arapça'da altı kategori var.[^mdn-plural]
+
+Tarih, sayı ve para birimi de yerele göre değişiyor:
+
+| Biçim | tr-TR | en-US |
+| --- | --- | --- |
+| Uzun tarih | 31 Ekim 2026 | October 31, 2026 |
+| Kısa tarih | 31.10.2026 | 10/31/26 |
+| Para (TRY) | ₺1.234,50 | TRY 1,234.50 |
+| Sayı | 1.234.567,89 | 1,234,567.89 |
+
+Yüzde işareti bile yer değiştiriyor: Türkçe'de `%25`, İngilizce'de `25%`. `Intl.DateTimeFormat` ve `Intl.NumberFormat` bu farkları kendileri uyguluyor.
+
+Bu hataların hepsi aynı varsayımdan çıkıyor: İngilizce'nin kuralları her dilde geçerli sanılıyor. Metin kusursuz çevrilse bile ek, harf, çoğul ve biçimler kodda İngilizce'ye göre yazıldıysa arayüz bozuk kalıyor.
+
+[^w3c]: [W3C: Localization vs. Internationalization](https://www.w3.org/International/questions/qa-i18n)
+[^formatjs]: [FormatJS: Best practices](https://formatjs.github.io/docs/guides/best-practices)
+[^logrus]: [Logrus IT: Localization for Turkey](https://games.logrusit.com/en/news/localization-for-turkey/)
+[^mdn-case]: [MDN: String.prototype.toLocaleUpperCase()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLocaleUpperCase)
+[^cldr]: [Unicode CLDR: Language Plural Rules](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html)
+[^mdn-plural]: [MDN: Intl.PluralRules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules)

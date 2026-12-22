@@ -1,0 +1,92 @@
+---
+title: "Gitscout: Turning GitHub Profiles into Player Cards"
+description: "How my love of football cards became Gitscout, the attention it got, what I did to bring people back, and going over 5 GB of Supabase egress."
+summary: "547 cards on day one, then a 503 on every site I host."
+tags: ["Proje","Performans"]
+published_at: "2026-12-02T16:38:51.844+00:00"
+updated_at: "2026-12-18T12:28:03.962965+00:00"
+featured_rank: null
+series: null
+series_order: null
+translation_slug: "gitscout"
+project: "gitscout"
+---
+
+**[Gitscout](https://gitscout.io)** is my open source project that turns a GitHub profile into a player card. You type a username, and out comes a card with a rating. The idea, though, came from **football**, not from GitHub.
+
+<CardFan alt="Five of Gitscout's special cards: Halloween, Programmers' Day, birthday, Turkey's Republic Day and the Turkish football club Trabzonspor" images={["/blog/2026/11-30/gitscout-card-halloween.webp", "/blog/2026/11-30/gitscout-card-programmers-day.webp", "/blog/2026/11-30/gitscout-card-birthday.webp", "/blog/2026/11-30/gitscout-card-republic-day.webp", "/blog/2026/11-30/gitscout-card-trabzonspor.webp"]} />
+
+## Where the idea came from
+
+Every year when the new **FIFA** cards came out, there were ratings I disagreed with, so I fixed them my way on my own machine. I am also a good **Football Manager** player; I would spend ages studying players' charts and build small projects around them. *All of it stayed local.*
+
+One evening I decided to bring that curiosity into my own world: I would use the **GitHub Public API** to make cards for developers.
+
+## The attention I did not expect
+
+I believed the project had potential. But I don't have many followers on social media, so I didn't think it would have the impact I hoped for. I opened the site with cards for 15 people: me and my friends.
+
+I was wrong. By the end of the day I announced it, the site had **547 cards**. People shared their cards, messaged me privately, sent ideas and even opened PRs. Getting code from other people on an open source project felt especially good. **That motivated me a lot**, and I kept building without a break.
+
+By the end of the first week, Gitscout had **nearly 1,600** cards.
+
+<ChartAreaLinear title="Total cards" description="Nov 24 - Dec 1, end of day" data={[{ year: "24", count: 1 }, { year: "25", count: 547 }, { year: "26", count: 702 }, { year: "27", count: 1044 }, { year: "28", count: 1212 }, { year: "29", count: 1290 }, { year: "30", count: 1388 }, { year: "1", count: 1599 }]} />
+
+Since the card is what people share, I also **went back to its design.** *Hover over both cards:* on the left the shine stays still, on the right it follows your pointer.
+
+<GitscoutCards />
+
+## Get your card and leave
+
+The biggest problem showed up quickly: **people came to the site, created their card, left and never came back.** The page logs showed most of them bouncing between the home page and their own card, while almost nobody reached the league, head-to-head and country pages. I added those pages to the menu and the footer, and gave each of them a way in from the home page.
+
+The real question was how to bring people back. My first answer was **special cards**. On Women's Day, Programmers' Day, Turkey's Republic Day, Halloween and New Year's, the cards of the people concerned change to match the day on their own. I wanted them to catch the eye when shared; the hand at the top of this post is made of them.
+
+The second is the **[2026 recap](https://gitscout.io/season)**: everyone gets a card that sums up their year. Launching Gitscout at the end of November turned out to be **a happy coincidence** here. A yearly recap naturally gets shared in December, so while the project was only a few weeks old, I could already give people something new to share. That keeps the interest alive and Gitscout current. I want to repeat it at the end of every year.
+
+<SeasonCard />
+
+The third is the **[Friend League](https://gitscout.io/league)**. I wanted to make it a game, but asking *"Which one is better?"* about hundreds of strangers' cards wouldn't be fun. Instead, you set up your own league with friends or coworkers, ranked by monthly contributions. People competing with their friends started coming back again and again to check *"Where am I today?"*
+
+## A reason to sign in
+
+Verified accounts were another problem. By the end of the first week there were nearly 1,600 cards but **only 31** verified accounts. You don't need to sign in to create a card, and nobody knew what signing in would give them.
+
+I redesigned the sign-in page to show, with a list and visuals, what verifying your account unlocks, and put the same list in the moment your card is revealed. Verified accounts got a **blue check** next to their names, and I added **football teams** to the special cards. Once you verify your account, you can keep your team's card on your profile for good.
+
+Once the launch buzz faded, fewer people came to the site, but the ones who did were more engaged. Every few days I looked at the data, picked one gap, shipped a fix and tracked the result:
+
+- Signed up after creating their card: **4.4% → 13%**
+- Fully completed profiles: **7% → 17%**
+- Opted in to email updates: **7% → 17%**
+- Finished signing in with GitHub: **19% → 70%**
+
+The sign-in problem was GitHub's consent screen: people saw they'd be redirected to a Supabase address they didn't recognize and gave up. I connected sign-in straight to GitHub, and it now returns to gitscout.io.
+
+## Taking the card off the site
+
+Cards were being created but rarely made it to social media. I put sharing at **the most exciting moment**, right when the card is revealed. On mobile it opens the device's own share sheet, X and LinkedIn get a ready-made post, and every link shows its own card image. Soon I was getting tagged on X all the time.
+
+Nobody shared a weak card, though: bronze cards had a share rate of **0.8%**. On bronze and silver cards I now highlight the person's **strongest stat**, so everyone has something to show off.
+
+A share is seen once and then gone. So I built a **README badge** people can add to their GitHub profile and suggested it as soon as the card is revealed. Every badge became a permanent link that shows Gitscout to everyone who visits that profile.
+
+## First Supabase, then Vercel
+
+The attention had a price too. On the fifth day I went over the 5 GB of egress on Supabase's Free Plan[^egress]: the player list was small, but it was being read from scratch hundreds of times a day. Once I cached the list and the pages, daily traffic dropped from **1.35 GB to 188 MB**.
+
+Then Vercel scored one against me. On December 9 the monthly budget ran out, and **every site I host returned a 503**, this blog included. More than half the bill was builds: I was merging dozens of PRs a day, and every push kicked off a preview build of its own.
+
+The traffic was the real surprise. **787,000 requests** came in over six days, while real visitors numbered **720** a week. Every new player meant a profile page in two languages plus a card image, and bots from GPTBot, Meta and Amazon crawled those thousands of pages one by one, almost none of them served from the cache.
+
+I turned off preview builds and moved merges to set days. I blocked every bot except Google, Bing, AI search bots and link previews. Profile pages now stay on the CDN for a month and refresh only when their owner changes something; from January, cards will update once a month too. I saw the effect on day one: daily cost dropped from **about $2.50 to $0.38**, roughly **85%** less. Function invocations fell from **78,000 to 12,700**, origin transfer from **5.76 GB to 582 MB**, and the firewall turned away **55,000** requests in a single day. **Not planning for this was my mistake.** My goal is to stay within the credit my plan already includes.
+
+## My own card: 78 → 80
+
+My card came out at 78. Honestly, I pictured myself at around *84 or 85*. Comparing my card with others showed me where I fall short.
+
+Reviewing the PRs that came in to Gitscout, the stars the project earned and my own commits have already brought my rating up to **80**.
+
+In 2027 I plan to work harder on those gaps and **raise my rating**. **What's your rating?**
+
+[^egress]: [Supabase: Manage Egress usage](https://supabase.com/docs/guides/platform/manage-your-usage/egress)

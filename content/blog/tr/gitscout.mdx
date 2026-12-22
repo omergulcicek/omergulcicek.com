@@ -1,0 +1,92 @@
+---
+title: "Gitscout: Kart Merakımdan Doğan Proje"
+description: "Futbol kartı merakımı GitHub’a nasıl taşıdığım, Gitscout’un gördüğü ilgi, insanları geri getirmek için yaptıklarım ve aşılan 5 GB."
+summary: "İlk gün 547 kart, sonra kullanıcıyı geri getirme derdi."
+tags: ["Proje","Performans"]
+published_at: "2026-12-02T16:38:51.844+00:00"
+updated_at: "2026-12-18T12:28:03.063773+00:00"
+featured_rank: null
+series: null
+series_order: null
+translation_slug: "gitscout-github-profile-player-cards"
+project: "gitscout"
+---
+
+**[Gitscout](https://gitscout.io)**, GitHub profilini oyuncu kartına çeviren açık kaynak projem. Kullanıcı adını yazıyorsun, kartın ve puanın çıkıyor. Fikri ise GitHub'dan değil, **futboldan** geldi.
+
+<CardFan alt="Gitscout'un özel kartlarından beşi: Cadılar Bayramı, Programcılar Günü, doğum günü, Cumhuriyet Bayramı ve Trabzonspor" images={["/blog/2026/11-30/gitscout-kart-cadilar-bayrami.webp", "/blog/2026/11-30/gitscout-kart-programcilar-gunu.webp", "/blog/2026/11-30/gitscout-kart-dogum-gunu.webp", "/blog/2026/11-30/gitscout-kart-cumhuriyet-bayrami.webp", "/blog/2026/11-30/gitscout-kart-trabzonspor.webp"]} />
+
+## Fikir Nereden Çıktı?
+
+Her yıl **FIFA** kartları duyurulduğunda katılmadığım puanlar olur, localimde kendime göre düzeltirdim. İyi bir **Football Manager** oyuncusuyum da; oyuncuların grafiklerini uzun uzun inceler, bunlarla ilgili küçük projeler yapardım. *Hepsi localimde kaldı.*
+
+Bir akşam bu merakımı kendi dünyama taşımak istedim: **GitHub Public API**'yi kullanıp yazılımcıların kartlarını çıkaracaktım.
+
+## Beklemediğim İlgi
+
+Projenin potansiyeli olduğuna inanıyordum. Ama sosyal medyada çok takipçim yok, bu yüzden beklediğim etkiyi yaratamayacağımı düşünüyordum. Siteyi 15 kişinin kartıyla açtım: ben ve arkadaşlarım.
+
+Öyle olmadı. Duyurduğum günün sonunda sitede **547 kart** vardı. Kartını paylaşanlar, özelden yazanlar, fikir verenler, hatta PR açanlar oldu. Açık kaynak bir projeye başkalarının kod desteği vermesi ayrıca çok güzeldi. **Bu beni çok motive etti** ve durmaksızın geliştirmeye devam ettim.
+
+İlk haftanın sonunda Gitscout **1.600'e yakın** karta ulaştı.
+
+<ChartAreaLinear title="Toplam kart sayısı" description="24 Kasım - 1 Aralık, gün sonu" data={[{ year: "24", count: 1 }, { year: "25", count: 547 }, { year: "26", count: 702 }, { year: "27", count: 1044 }, { year: "28", count: 1212 }, { year: "29", count: 1290 }, { year: "30", count: 1388 }, { year: "1", count: 1599 }]} />
+
+Paylaşılan şey kart olunca **tasarımına da yeniden el attım.** *İki kartın da üzerinde gez:* Soldakinde parlama sabit, sağdakinde fareni takip ediyor.
+
+<GitscoutCards />
+
+## Kartını Alan Gidiyordu
+
+En büyük problemi kısa sürede gördüm: **İnsanlar siteye giriyor, kartını oluşturuyor, çıkıyor ve bir daha gelmiyordu.** Sayfa loglarına bakınca çoğunun ana sayfa ile kendi kartı arasında gidip geldiğini, lig, kapışma ve ülke sayfalarına neredeyse kimsenin ulaşmadığını gördüm. Bu sayfaları menüye ve altbilgiye ekledim, ana sayfaya da her birine kapı açan bölümler koydum.
+
+Asıl soru, insanları nasıl geri getireceğimdi. İlk cevabım **özel kartlar** oldu. Kadınlar Günü, Programcılar Günü, Cumhuriyet Bayramı, Cadılar Bayramı ve yılbaşında ilgili kişilerin kartı kendiliğinden o güne bürünüyor. Paylaşıldığında göze çarpsın istedim; yazının başındaki deste de bunlardan.
+
+İkincisi **[2026 özeti](https://gitscout.io/tr/season)**: Herkes yılını kendi kartıyla özetleyecek. Gitscout'u Kasım'ın sonunda yayına almam **güzel bir tesadüf** oldu. Yıllık özet doğal olarak Aralık'ta paylaşılıyor; yani proje daha birkaç haftalıkken insanlara yeniden paylaşacakları bir şey verebiliyorum. Bu da ilginin diri, Gitscout'un güncel kalmasını sağlıyor. Bunu her yıl tekrarlamayı hedefliyorum.
+
+<SeasonCard />
+
+Üçüncüsü **[Arkadaş Ligi](https://gitscout.io/tr/league)**. İşi oyunlaştırmak istiyordum ama yüzlerce yabancı kart arasında *"Hangisi daha iyi?"* diye sormak eğlenceli olmazdı. Bunun yerine arkadaşlarınla ya da şirketindekilerle kendi ligini kuruyorsun, sıralama aylık katkıya göre değişiyor. Arkadaşlarıyla yarışan kişi *"bugün kaçıncıyım?"* diye tekrar tekrar gelmeye başladı.
+
+## Giriş Yapmak İçin Bir Sebep
+
+Bir başka sorun onaylı hesaplardı. İlk haftanın sonunda 1.600'e yakın kart vardı ama onaylı hesap **sadece 31.** Kart oluşturmak için giriş gerekmiyor, giriş yapınca ne kazanacağını da kimse bilmiyordu.
+
+Giriş sayfasını, hesabını onaylarsan nelerin açılacağını maddeler ve görsellerle anlatacak şekilde yeniden tasarladım; aynı maddeleri kartın açıldığı ana da koydum. Onaylı hesapların isminin yanına **mavi tik** geldi, özel kartlara **futbol takımlarını** ekledim. Hesabını onaylayan, takımının kartını profilinde kalıcı olarak kullanabiliyor.
+
+Lansman heyecanı geçince siteye gelenler azaldı ama gelenler daha istekliydi. Her dönem verilere bakıp bir eksik seçtim, çözümünü uygulayıp sonucunu izledim:
+
+- Kartını oluşturup hesap açanlar: **%4,4 → %13**
+- Profilini tamamen dolduranlar: **%7 → %17**
+- E-posta bildirimlerine izin verenler: **%7 → %17**
+- GitHub girişini tamamlayanlar: **%19 → %70**
+
+Girişteki sorun GitHub'ın izin ekranıydı: İnsanlar, onaylayınca tanımadıkları bir Supabase adresine yönlendirileceklerini görüp vazgeçiyordu. Girişi doğrudan GitHub'a bağladım, dönüş artık gitscout.io'ya oluyor.
+
+## Kartı Sitenin Dışına Taşımak
+
+Kartlar oluşturuluyor ama sosyal medyaya pek taşınmıyordu. Paylaşımı, kartın açıldığı **en heyecanlı ana** koydum. Mobilde cihazın paylaşma ekranı açılıyor, X ve LinkedIn için metin hazır geliyor, her link de kendi kart görseliyle görünüyor. Sonuçta X'te sürekli etiketlenmeye başladım.
+
+Zayıf kartı ise kimse paylaşmıyordu: Bronz kartlarda paylaşım oranı **%0,8**'di. Bronz ve gümüş kartlarda kişinin **en güçlü istatistiğini** öne çıkardım; böylece herkesin gururla gösterecek bir şeyi oldu.
+
+Paylaşım bir kez görülüp kayboluyordu. Bu yüzden GitHub profiline eklenebilen bir **README rozeti** yaptım ve kart açılır açılmaz önerdim. Her rozet, profili ziyaret eden herkese Gitscout'u gösteren kalıcı bir link oldu.
+
+## Önce Supabase, Sonra Vercel
+
+İlginin bir de bedeli oldu. Beşinci gün Supabase'in ücretsiz plandaki 5 GB'lık egress sınırını[^egress] aştım: Oyuncu listesi küçüktü ama günde yüzlerce kez baştan okunuyordu. Listeyi ve sayfaları cache'e alınca günlük trafik **1,35 GB'tan 188 MB'a** indi.
+
+İkinci gol Vercel'den geldi. 9 Aralık'ta aylık bütçe doldu ve Gitscout'la birlikte bu blog dahil **bütün sitelerim 503 verdi.** Faturanın yarısından fazlası build'lerdi: Günde onlarca PR merge'liyordum ve her push ayrıca bir önizleme build'i başlatıyordu.
+
+Asıl şaşırtan trafik oldu. 6 günde **787 bin istek** gelmişti, gerçek ziyaretçi ise haftada **720** kişiydi. Her yeni oyuncu iki dilde birer profil sayfası ve bir kart görseli demekti. GPTBot, Meta ve Amazon'un botları bu binlerce sayfayı tek tek tarıyor, neredeyse hiçbiri cache'ten karşılanmıyordu.
+
+Önizleme build'lerini kapattım, merge'leri belli günlere topladım. Google, Bing, yapay zekâ arama botları ve paylaşım önizlemeleri dışındaki botları engelledim. Profil sayfaları artık CDN'de bir ay kalıyor, yalnızca sahibi bir şey değiştirince yenileniyor; Ocak'tan itibaren kartlar da ayda bir güncellenecek. Etkisini ilk gün gördüm: Günlük maliyet **~$2,5'ten $0,38'e** indi, yani yaklaşık **%85**. Sunucu çağrıları **78 binden 12,7 bine**, origin trafiği **5,76 GB'tan 582 MB'a** düştü; firewall tek günde **55 bin** isteği kapıda durdurdu. **Bunları önden planlamamak benim hatamdı.** Hedefim, planın içindeki krediyle yetinmek.
+
+## Kendi Kartım: 78 → 80
+
+Benim kartım 78 çıktı. Dürüst olmak gerekirse kendimi *84-85* gibi hayal ediyordum. Kartımı başkalarınınkiyle kıyaslayınca eksik kaldığım yerleri gördüm.
+
+Gitscout'a gelen PR'ları review etmem, projeye gelen yıldızlar ve attığım commit'ler sayesinde puanım **80**'e yükseldi.
+
+2027'de bu eksiklerin daha çok üzerine gidip **puanımı yükseltmeyi** hedefliyorum. **Senin kartın kaç?**
+
+[^egress]: [Supabase: Manage Egress usage](https://supabase.com/docs/guides/platform/manage-your-usage/egress)

@@ -1,0 +1,49 @@
+---
+title: "Takvim Projemi Kullanan Tanımadığım İnsanlar"
+description: "Takvim'de kayıt yok, kimin kullandığını hiç bilmiyordum. Loglara baktım: 24 saatte 109 Apple cihazı. Şimdi onlarla tanışmak istiyorum."
+summary: "Loglarda 24 saatte 109 Apple cihazı gördüm."
+tags: ["Proje"]
+published_at: "2026-12-16T18:34:21+00:00"
+updated_at: "2026-12-16T18:34:22.362297+00:00"
+featured_rank: null
+series: null
+series_order: null
+translation_slug: null
+project: "calendar"
+---
+
+![Mac ve iPhone takviminde aynı Takvim etkinlikleri](/blog/2026/12-16/takvim-hero.webp)
+
+[**Takvim**](https://takvim.omergulcicek.com), ilgi alanlarını takvim uygulamana abonelik olarak ekleyebildiğin **ücretsiz ve açık kaynak** bir site. Dini günler, tarihî olaylar, edebiyat yıl dönümleri ve takım maçları gibi kategorilerden istediklerini seçiyorsun, linki <Icon name="apple" variant="inline" />**Apple**, <Icon name="google-calendar" variant="inline" />**Google** ya da <Icon name="outlook" variant="inline" />**Outlook** Takvim'e ekliyorsun. Yeni bir etkinlik eklediğimde senin takviminde de kendiliğinden görünüyor. Nasıl çalıştığını [ilk yazıda](/notes/ilgi-alanlarinizi-tek-tikla-takviminize-ekleyin) anlatmıştım.
+
+Sitede kayıt yok, hesap yok. Bu yüzden Takvim'i kaç kişinin kullandığını bugüne kadar hiç bilmiyordum.
+
+Geçen gün Claude Code'la Vercel loglarını inceledim. Son 24 saatte gelen isteklere, ağlara ve cihaz bilgilerine baktık. Kendi cihazlarımı saymadım.
+
+## Kaç Kişi Kullanıyor
+
+- **109 Apple cihazı**, 85 farklı ağdan.
+- **Yaklaşık 75-85 kişi**, yalnızca Apple Takvim tarafında.
+- Google ve Outlook Takvim kullananlar da var ama onların sayısını loglardan çıkaramıyorum.
+
+Bu insanların neredeyse hiçbiri siteye bir daha uğramıyor. 24 saatte ana sayfaya yalnızca 28 istek gelmiş. Bir kez girip takvime abone oluyorlar, sonrası telefonda kendiliğinden güncelleniyor. Takvim zaten böyle kullanılsın diye yapıldı ama bu yüzden onları hiç görmedim.
+
+## Hangi Cihazlar
+
+<BarChart
+	title="Takvim'i kullanan cihazlar"
+	description="İlk 100 log satırından 90 cihaz"
+	data={[
+		{ label: "iPhone ya da iPad", value: 63 },
+		{ label: "Mac", value: 11 },
+		{ label: "Google Takvim", value: 11 },
+		{ label: "Flutter uygulaması", value: 4 },
+		{ label: "Outlook", value: 1 }
+	]}
+/>
+
+## Seni Tanımak İstiyorum
+
+Bu sayıları görünce çok sevindim. Bir yandan da Takvim'i kimlerin kullandığını merak ediyorum. Onlara ulaşıp proje hakkında konuşabilsem bu çok daha hoşuma giderdi.
+
+Takvim'i kullanıyorsan bana [X](https://x.com/omergulcicek), [LinkedIn](https://linkedin.com/in/omergulcicek) ya da [e-posta](mailto:iletisim@omergulcicek.com) üzerinden yaz. Hangi kategorileri eklediğini, neyi eksik bulduğunu duymak isterim.

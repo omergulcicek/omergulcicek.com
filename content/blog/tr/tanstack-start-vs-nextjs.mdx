@@ -1,0 +1,58 @@
+---
+title: "TanStack Start mı, Next.js mi? 2026 Karşılaştırması"
+description: "RSC-first Next.js ile tip güvenli TanStack Start arasında kazanan değil; mental model, olgunluk ve trade-off üzerinden bir karşılaştırma."
+summary: "Net kazanan yok, kendi projelerimde seçimim TanStack Start."
+tags: ["Next.js","TanStack"]
+published_at: "2026-07-17T12:00:00+00:00"
+updated_at: "2026-11-12T13:20:23.302601+00:00"
+featured_rank: null
+series: null
+series_order: null
+translation_slug: null
+---
+
+2026 yılında React ile full-stack bir uygulama geliştirmek istediğimizde karşımıza genellikle iki ana seçenek çıkıyor: Yılların getirdiği standartlarıyla **Next.js** ve esnekliğiyle öne çıkan **TanStack Start**. Bu yazıda, hangi aracın daha iyi olduğundan ziyade, projenize uygun mental modeli nasıl seçeceğinize bakıyoruz.
+
+![TanStack Start vs Next.js](/blog/2026/07-17/tanstack-start-vs-nextjs.webp)
+
+## Varsayılan Sınırları Kim Belirler?
+
+Next.js dokümantasyonuna göre App Router mimarisinde bileşenler varsayılan olarak *Server Components* şeklinde çalışır.[^next-rsc] Kullanıcı etkileşimi, tarayıcı API'leri veya client bir işlem gerektiğinde `"use client"` ile bu sınırı kendiniz çizmeniz gerekir. Blog veya içerik sitelerinde bu yaklaşım tarayıcıya daha az JavaScript göndermeyi kolaylaştırır. Ancak arayüzünüzün büyük bir kısmı tıklama, sürükleme ve anlık durum yönetimi içeriyorsa, bu sınırları sürekli yönetmek geliştiriciyi yorabilir.
+
+TanStack Start resmi karşılaştırmasında ise bu felsefe tersten işliyor: Tip güvenliği, açık kalıplar ve rota bazında seçilebilir *SSR*.[^start-comparison] Start'ın kendisi artık kararlı (stable) sürümde.[^start-overview] *RSC* _(React Server Components)_ ise Next.js'te varsayılan bir standartken, Start tarafında hâlâ **deneysel** ve isteğe bağlı.[^start-comparison] TanStack, RSC desteğinin v1'in ilk sürümlerinde de deneysel kalacağını yazıyor.[^start-rsc] İki aracın da RSC desteklediği doğru olsa da, olgunluk seviyeleri aynı değil.
+
+## Veri Katmanı ve Sunucu İletişimi
+
+Next.js'te sunucuya veri yazma ve okuma işlemleri çoğunlukla **Server Actions** (`"use server"`) ile birlikte framework'ün kendi `fetch` önbelleği üzerinden ilerler. Özellikle formlarla entegrasyon konusunda bu yapı oldukça güçlüdür.
+
+TanStack Start'ta ise sunucu çağrıları **`createServerFn`** üzerinden yapılır. Resmi karşılaştırmaya göre Start, server function'lar için tipleri çıkarılan bir doğrulama API'si ve middleware desteği sunuyor; Next.js'te ise action girdisi uygulama koduyla ya da bir şemayla doğrulanıyor.[^start-comparison] Router loader'ları sayesinde önbellek kontrolü sağlanırken, **TanStack Query** entegrasyonu da birinci sınıf desteklenir. Next.js projelerinde de Query kullanmak mümkündür, ancak burada standartları belirlemek tamamen ekibin kendi disiplinine kalır.
+
+Kişisel sitemi Next.js'ten TanStack Start'a taşırken hissettiğim en büyük fark, "framework benim yerime karar verdi" hissiyatının ortadan kalkması oldu. Yükleyici ve sunucu sınırları daha okunaklı hale gelse de, Next.js'in yıllardır hazır sunduğu görsel, font ve meta veri optimizasyonu gibi parçaları kendi başınıza yeniden düşünmeniz gerekiyor.
+
+## Geliştirme Hızı ve Deploy
+
+Start, derleme ve geliştirme süreçleri için Vite kullanıyor. Next.js ise Turbopack kullanıyor. İkisi de hızlı geliştirme döngüsü vaat ediyor;[^better-stack] TanStack'in karşılaştırma sayfası da açılış süresi ve anlık modül yenileme _(HMR)_ gibi farkların ayrıca ölçülmesi gerektiğini söylüyor.[^start-comparison] Burada asıl sormanız gereken soru; projedeki darboğazın geliştirme hızı mı yoksa uç nokta _(edge)_ optimizasyonu mu olduğu.
+
+Deploy tarafında Start, tek bir platforma kilitlenmemeyi hedefliyor. Resmi barındırma ortakları Cloudflare, Netlify ve Railway; Vercel dağıtımları ise Nitro üzerinden gerçekleşiyor.[^start-hosting] Next.js'in başka bir yerde çalışmayacağı bir abartı; TanStack'in karşılaştırması da self-hosting'in görsel optimizasyonu ve ISR'ı kapsadığını hatırlatıyor.[^start-comparison] Yine de en az sürtünmeyi Vercel üzerinde yaşadığınız bir gerçek.[^kunal]
+
+Ekosistem ve işe alım tarafında Next.js hâlâ oldukça geniş bir havuza sahip.[^kunal] Öte yandan, TanStack Router ve Query araçlarına zaten aşıksanız, Start size tutarlı bir full-stack kapı açıyor.
+
+## Hangisini Seçmeli?
+
+**Next.js**, üretim ortamında RSC'ye hemen ihtiyaç duyan, Vercel ekosistemini benimseyen, uzun yapılandırma ayarlarıyla uğraşmak yerine framework'ün sunduğu hazır kural ve standartlarla ilerlemek isteyen ve büyük bir topluluk desteği arayan ekipler için hâlâ en mantıklı seçim.
+
+**TanStack Start** ise uçtan uca tip güvenliği arayan, TanStack Query etrafında şekillenmiş bir veri katmanı isteyen, dağıtım esnekliğini önemseyen ve sunucu sınırlarını kendi belirlemek isteyen geliştiricilere daha uygun.
+
+Kısacası bu kıyaslamanın net bir kazananı yok. Yanlış seçim, ekibinizin problem tanımına uymayan varsayılanları tercih etmektir. Doğru seçim ise bu varsayılanları bilerek ve isteyerek kabul etmektir.
+
+Kendi açımdan bakacak olursam; uzun yıllar Next.js kullanmış olmama rağmen, gerek TanStack'in harika yükselişi, gerek daha esnek hissettirmesi, gerek tam anlamıyla type-safe (tip güvenli) olması ve TanStack Query entegrasyonuna ek olarak bilgi havuzuma yeni bir framework deneyimi eklemek istemem sebebiyle son projelerimde hep TanStack Start'ı tercih ediyorum. Kişisel sitemi ve birçok projemi çoktan TanStack ekosistemine taşıdım bile.
+
+Geçiş hikâyem için: [Next.js'ten TanStack ve Supabase'e Geçiş](/blog/nextjsten-tanstack-ve-supabasee-gecis).
+
+[^next-rsc]: [Next.js: Server and Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components)
+[^start-comparison]: [TanStack Start: Comparison](https://tanstack.com/start/latest/docs/framework/react/comparison)
+[^start-overview]: [TanStack Start: Overview](https://tanstack.com/start/latest/docs/framework/react/overview)
+[^start-rsc]: [TanStack: React Server Components Your Way](https://tanstack.com/blog/react-server-components)
+[^start-hosting]: [TanStack Start: Hosting](https://tanstack.com/start/latest/docs/framework/react/guide/hosting)
+[^better-stack]: [Better Stack: Next.js vs TanStack Start (2026)](https://www.better-stack.ai/p/blog/nextjs-vs-tanstack-2026)
+[^kunal]: [Kunal Ganglani: TanStack Start vs Next.js (Server Components)](https://www.kunalganglani.com/blog/tanstack-start-vs-nextjs-server-components)
