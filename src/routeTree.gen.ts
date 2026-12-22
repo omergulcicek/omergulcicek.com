@@ -9,12 +9,46 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
+import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SiteDotwebmanifestRouteImport } from './routes/site[.]webmanifest'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as Char123LangChar125RouteImport } from './routes/{-$lang}'
+import { Route as EnFeedDotxmlRouteImport } from './routes/en/feed[.]xml'
+import { Route as NotesFeedDotxmlRouteImport } from './routes/notes/feed[.]xml'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
+import { Route as Char123LangChar125AboutRouteImport } from './routes/{-$lang}/about'
+import { Route as Char123LangChar125BlogRouteImport } from './routes/{-$lang}/blog'
+import { Route as Char123LangChar125BookmarksRouteImport } from './routes/{-$lang}/bookmarks'
+import { Route as Char123LangChar125ExperiencesRouteImport } from './routes/{-$lang}/experiences'
+import { Route as Char123LangChar125FilmsRouteImport } from './routes/{-$lang}/films'
+import { Route as Char123LangChar125JourneyRouteImport } from './routes/{-$lang}/journey'
+import { Route as Char123LangChar125LibraryRouteImport } from './routes/{-$lang}/library'
+import { Route as Char123LangChar125NotesRouteImport } from './routes/{-$lang}/notes'
+import { Route as Char123LangChar125ProjectsRouteImport } from './routes/{-$lang}/projects'
+import { Route as Char123LangChar125UsesRouteImport } from './routes/{-$lang}/uses'
+import { Route as Char123LangChar125BlogSlugRouteImport } from './routes/{-$lang}/blog_.$slug'
+import { Route as Char123LangChar125BlogChar123slugChar125DotmdRouteImport } from './routes/{-$lang}/blog_.{$slug}[.]md'
+import { Route as Char123LangChar125NotesSlugRouteImport } from './routes/{-$lang}/notes_.$slug'
+import { Route as Char123LangChar125NotesChar123slugChar125DotmdRouteImport } from './routes/{-$lang}/notes_.{$slug}[.]md'
 
+const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
+  id: '/feed.xml',
+  path: '/feed.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
+  id: '/llms-full.txt',
+  path: '/llms-full.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
@@ -35,61 +69,294 @@ const Char123LangChar125Route = Char123LangChar125RouteImport.update({
   path: '/{-$lang}',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnFeedDotxmlRoute = EnFeedDotxmlRouteImport.update({
+  id: '/en/feed.xml',
+  path: '/en/feed.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotesFeedDotxmlRoute = NotesFeedDotxmlRouteImport.update({
+  id: '/notes/feed.xml',
+  path: '/notes/feed.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => Char123LangChar125Route,
 } as any)
+const Char123LangChar125AboutRoute = Char123LangChar125AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => Char123LangChar125Route,
+} as any)
+const Char123LangChar125BlogRoute = Char123LangChar125BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => Char123LangChar125Route,
+} as any)
+const Char123LangChar125BookmarksRoute =
+  Char123LangChar125BookmarksRouteImport.update({
+    id: '/bookmarks',
+    path: '/bookmarks',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
+const Char123LangChar125ExperiencesRoute =
+  Char123LangChar125ExperiencesRouteImport.update({
+    id: '/experiences',
+    path: '/experiences',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
+const Char123LangChar125FilmsRoute = Char123LangChar125FilmsRouteImport.update({
+  id: '/films',
+  path: '/films',
+  getParentRoute: () => Char123LangChar125Route,
+} as any)
+const Char123LangChar125JourneyRoute =
+  Char123LangChar125JourneyRouteImport.update({
+    id: '/journey',
+    path: '/journey',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
+const Char123LangChar125LibraryRoute =
+  Char123LangChar125LibraryRouteImport.update({
+    id: '/library',
+    path: '/library',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
+const Char123LangChar125NotesRoute = Char123LangChar125NotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
+  getParentRoute: () => Char123LangChar125Route,
+} as any)
+const Char123LangChar125ProjectsRoute =
+  Char123LangChar125ProjectsRouteImport.update({
+    id: '/projects',
+    path: '/projects',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
+const Char123LangChar125UsesRoute = Char123LangChar125UsesRouteImport.update({
+  id: '/uses',
+  path: '/uses',
+  getParentRoute: () => Char123LangChar125Route,
+} as any)
+const Char123LangChar125BlogSlugRoute =
+  Char123LangChar125BlogSlugRouteImport.update({
+    id: '/blog_/$slug',
+    path: '/blog/$slug',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
+const Char123LangChar125BlogChar123slugChar125DotmdRoute =
+  Char123LangChar125BlogChar123slugChar125DotmdRouteImport.update({
+    id: '/blog_/{$slug}.md',
+    path: '/blog/{$slug}.md',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
+const Char123LangChar125NotesSlugRoute =
+  Char123LangChar125NotesSlugRouteImport.update({
+    id: '/notes_/$slug',
+    path: '/notes/$slug',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
+const Char123LangChar125NotesChar123slugChar125DotmdRoute =
+  Char123LangChar125NotesChar123slugChar125DotmdRouteImport.update({
+    id: '/notes_/{$slug}.md',
+    path: '/notes/{$slug}.md',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
 
 export interface FileRoutesByFullPath {
+  '/feed.xml': typeof FeedDotxmlRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/site.webmanifest': typeof SiteDotwebmanifestRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/{-$lang}': typeof Char123LangChar125RouteWithChildren
+  '/en/feed.xml': typeof EnFeedDotxmlRoute
+  '/notes/feed.xml': typeof NotesFeedDotxmlRoute
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
+  '/{-$lang}/blog': typeof Char123LangChar125BlogRoute
+  '/{-$lang}/bookmarks': typeof Char123LangChar125BookmarksRoute
+  '/{-$lang}/experiences': typeof Char123LangChar125ExperiencesRoute
+  '/{-$lang}/films': typeof Char123LangChar125FilmsRoute
+  '/{-$lang}/journey': typeof Char123LangChar125JourneyRoute
+  '/{-$lang}/library': typeof Char123LangChar125LibraryRoute
+  '/{-$lang}/notes': typeof Char123LangChar125NotesRoute
+  '/{-$lang}/projects': typeof Char123LangChar125ProjectsRoute
+  '/{-$lang}/uses': typeof Char123LangChar125UsesRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/blog/$slug': typeof Char123LangChar125BlogSlugRoute
+  '/{-$lang}/blog/{$slug}.md': typeof Char123LangChar125BlogChar123slugChar125DotmdRoute
+  '/{-$lang}/notes/$slug': typeof Char123LangChar125NotesSlugRoute
+  '/{-$lang}/notes/{$slug}.md': typeof Char123LangChar125NotesChar123slugChar125DotmdRoute
 }
 export interface FileRoutesByTo {
+  '/feed.xml': typeof FeedDotxmlRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/site.webmanifest': typeof SiteDotwebmanifestRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/en/feed.xml': typeof EnFeedDotxmlRoute
+  '/notes/feed.xml': typeof NotesFeedDotxmlRoute
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
+  '/{-$lang}/blog': typeof Char123LangChar125BlogRoute
+  '/{-$lang}/bookmarks': typeof Char123LangChar125BookmarksRoute
+  '/{-$lang}/experiences': typeof Char123LangChar125ExperiencesRoute
+  '/{-$lang}/films': typeof Char123LangChar125FilmsRoute
+  '/{-$lang}/journey': typeof Char123LangChar125JourneyRoute
+  '/{-$lang}/library': typeof Char123LangChar125LibraryRoute
+  '/{-$lang}/notes': typeof Char123LangChar125NotesRoute
+  '/{-$lang}/projects': typeof Char123LangChar125ProjectsRoute
+  '/{-$lang}/uses': typeof Char123LangChar125UsesRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/blog/$slug': typeof Char123LangChar125BlogSlugRoute
+  '/{-$lang}/blog/{$slug}.md': typeof Char123LangChar125BlogChar123slugChar125DotmdRoute
+  '/{-$lang}/notes/$slug': typeof Char123LangChar125NotesSlugRoute
+  '/{-$lang}/notes/{$slug}.md': typeof Char123LangChar125NotesChar123slugChar125DotmdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/feed.xml': typeof FeedDotxmlRoute
+  '/llms-full.txt': typeof LlmsFullDottxtRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/site.webmanifest': typeof SiteDotwebmanifestRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/{-$lang}': typeof Char123LangChar125RouteWithChildren
+  '/en/feed.xml': typeof EnFeedDotxmlRoute
+  '/notes/feed.xml': typeof NotesFeedDotxmlRoute
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
+  '/{-$lang}/blog': typeof Char123LangChar125BlogRoute
+  '/{-$lang}/bookmarks': typeof Char123LangChar125BookmarksRoute
+  '/{-$lang}/experiences': typeof Char123LangChar125ExperiencesRoute
+  '/{-$lang}/films': typeof Char123LangChar125FilmsRoute
+  '/{-$lang}/journey': typeof Char123LangChar125JourneyRoute
+  '/{-$lang}/library': typeof Char123LangChar125LibraryRoute
+  '/{-$lang}/notes': typeof Char123LangChar125NotesRoute
+  '/{-$lang}/projects': typeof Char123LangChar125ProjectsRoute
+  '/{-$lang}/uses': typeof Char123LangChar125UsesRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/blog_/$slug': typeof Char123LangChar125BlogSlugRoute
+  '/{-$lang}/blog_/{$slug}.md': typeof Char123LangChar125BlogChar123slugChar125DotmdRoute
+  '/{-$lang}/notes_/$slug': typeof Char123LangChar125NotesSlugRoute
+  '/{-$lang}/notes_/{$slug}.md': typeof Char123LangChar125NotesChar123slugChar125DotmdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/feed.xml'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/robots.txt'
     | '/site.webmanifest'
     | '/sitemap.xml'
     | '/{-$lang}'
+    | '/en/feed.xml'
+    | '/notes/feed.xml'
+    | '/{-$lang}/about'
+    | '/{-$lang}/blog'
+    | '/{-$lang}/bookmarks'
+    | '/{-$lang}/experiences'
+    | '/{-$lang}/films'
+    | '/{-$lang}/journey'
+    | '/{-$lang}/library'
+    | '/{-$lang}/notes'
+    | '/{-$lang}/projects'
+    | '/{-$lang}/uses'
     | '/{-$lang}/'
+    | '/{-$lang}/blog/$slug'
+    | '/{-$lang}/blog/{$slug}.md'
+    | '/{-$lang}/notes/$slug'
+    | '/{-$lang}/notes/{$slug}.md'
   fileRoutesByTo: FileRoutesByTo
-  to: '/robots.txt' | '/site.webmanifest' | '/sitemap.xml' | '/{-$lang}'
+  to:
+    | '/feed.xml'
+    | '/llms-full.txt'
+    | '/llms.txt'
+    | '/robots.txt'
+    | '/site.webmanifest'
+    | '/sitemap.xml'
+    | '/en/feed.xml'
+    | '/notes/feed.xml'
+    | '/{-$lang}/about'
+    | '/{-$lang}/blog'
+    | '/{-$lang}/bookmarks'
+    | '/{-$lang}/experiences'
+    | '/{-$lang}/films'
+    | '/{-$lang}/journey'
+    | '/{-$lang}/library'
+    | '/{-$lang}/notes'
+    | '/{-$lang}/projects'
+    | '/{-$lang}/uses'
+    | '/{-$lang}'
+    | '/{-$lang}/blog/$slug'
+    | '/{-$lang}/blog/{$slug}.md'
+    | '/{-$lang}/notes/$slug'
+    | '/{-$lang}/notes/{$slug}.md'
   id:
     | '__root__'
+    | '/feed.xml'
+    | '/llms-full.txt'
+    | '/llms.txt'
     | '/robots.txt'
     | '/site.webmanifest'
     | '/sitemap.xml'
     | '/{-$lang}'
+    | '/en/feed.xml'
+    | '/notes/feed.xml'
+    | '/{-$lang}/about'
+    | '/{-$lang}/blog'
+    | '/{-$lang}/bookmarks'
+    | '/{-$lang}/experiences'
+    | '/{-$lang}/films'
+    | '/{-$lang}/journey'
+    | '/{-$lang}/library'
+    | '/{-$lang}/notes'
+    | '/{-$lang}/projects'
+    | '/{-$lang}/uses'
     | '/{-$lang}/'
+    | '/{-$lang}/blog_/$slug'
+    | '/{-$lang}/blog_/{$slug}.md'
+    | '/{-$lang}/notes_/$slug'
+    | '/{-$lang}/notes_/{$slug}.md'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  FeedDotxmlRoute: typeof FeedDotxmlRoute
+  LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SiteDotwebmanifestRoute: typeof SiteDotwebmanifestRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   Char123LangChar125Route: typeof Char123LangChar125RouteWithChildren
+  EnFeedDotxmlRoute: typeof EnFeedDotxmlRoute
+  NotesFeedDotxmlRoute: typeof NotesFeedDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/feed.xml': {
+      id: '/feed.xml'
+      path: '/feed.xml'
+      fullPath: '/feed.xml'
+      preLoaderRoute: typeof FeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms-full.txt': {
+      id: '/llms-full.txt'
+      path: '/llms-full.txt'
+      fullPath: '/llms-full.txt'
+      preLoaderRoute: typeof LlmsFullDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robots.txt': {
       id: '/robots.txt'
       path: '/robots.txt'
@@ -118,6 +385,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/feed.xml': {
+      id: '/en/feed.xml'
+      path: '/en/feed.xml'
+      fullPath: '/en/feed.xml'
+      preLoaderRoute: typeof EnFeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notes/feed.xml': {
+      id: '/notes/feed.xml'
+      path: '/notes/feed.xml'
+      fullPath: '/notes/feed.xml'
+      preLoaderRoute: typeof NotesFeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/{-$lang}/': {
       id: '/{-$lang}/'
       path: '/'
@@ -125,25 +406,158 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125IndexRouteImport
       parentRoute: typeof Char123LangChar125Route
     }
+    '/{-$lang}/about': {
+      id: '/{-$lang}/about'
+      path: '/about'
+      fullPath: '/{-$lang}/about'
+      preLoaderRoute: typeof Char123LangChar125AboutRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/blog': {
+      id: '/{-$lang}/blog'
+      path: '/blog'
+      fullPath: '/{-$lang}/blog'
+      preLoaderRoute: typeof Char123LangChar125BlogRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/bookmarks': {
+      id: '/{-$lang}/bookmarks'
+      path: '/bookmarks'
+      fullPath: '/{-$lang}/bookmarks'
+      preLoaderRoute: typeof Char123LangChar125BookmarksRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/experiences': {
+      id: '/{-$lang}/experiences'
+      path: '/experiences'
+      fullPath: '/{-$lang}/experiences'
+      preLoaderRoute: typeof Char123LangChar125ExperiencesRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/films': {
+      id: '/{-$lang}/films'
+      path: '/films'
+      fullPath: '/{-$lang}/films'
+      preLoaderRoute: typeof Char123LangChar125FilmsRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/journey': {
+      id: '/{-$lang}/journey'
+      path: '/journey'
+      fullPath: '/{-$lang}/journey'
+      preLoaderRoute: typeof Char123LangChar125JourneyRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/library': {
+      id: '/{-$lang}/library'
+      path: '/library'
+      fullPath: '/{-$lang}/library'
+      preLoaderRoute: typeof Char123LangChar125LibraryRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/notes': {
+      id: '/{-$lang}/notes'
+      path: '/notes'
+      fullPath: '/{-$lang}/notes'
+      preLoaderRoute: typeof Char123LangChar125NotesRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/projects': {
+      id: '/{-$lang}/projects'
+      path: '/projects'
+      fullPath: '/{-$lang}/projects'
+      preLoaderRoute: typeof Char123LangChar125ProjectsRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/uses': {
+      id: '/{-$lang}/uses'
+      path: '/uses'
+      fullPath: '/{-$lang}/uses'
+      preLoaderRoute: typeof Char123LangChar125UsesRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/blog_/$slug': {
+      id: '/{-$lang}/blog_/$slug'
+      path: '/blog/$slug'
+      fullPath: '/{-$lang}/blog/$slug'
+      preLoaderRoute: typeof Char123LangChar125BlogSlugRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/blog_/{$slug}.md': {
+      id: '/{-$lang}/blog_/{$slug}.md'
+      path: '/blog/{$slug}.md'
+      fullPath: '/{-$lang}/blog/{$slug}.md'
+      preLoaderRoute: typeof Char123LangChar125BlogChar123slugChar125DotmdRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/notes_/$slug': {
+      id: '/{-$lang}/notes_/$slug'
+      path: '/notes/$slug'
+      fullPath: '/{-$lang}/notes/$slug'
+      preLoaderRoute: typeof Char123LangChar125NotesSlugRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/notes_/{$slug}.md': {
+      id: '/{-$lang}/notes_/{$slug}.md'
+      path: '/notes/{$slug}.md'
+      fullPath: '/{-$lang}/notes/{$slug}.md'
+      preLoaderRoute: typeof Char123LangChar125NotesChar123slugChar125DotmdRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
   }
 }
 
 interface Char123LangChar125RouteChildren {
+  Char123LangChar125AboutRoute: typeof Char123LangChar125AboutRoute
+  Char123LangChar125BlogRoute: typeof Char123LangChar125BlogRoute
+  Char123LangChar125BookmarksRoute: typeof Char123LangChar125BookmarksRoute
+  Char123LangChar125ExperiencesRoute: typeof Char123LangChar125ExperiencesRoute
+  Char123LangChar125FilmsRoute: typeof Char123LangChar125FilmsRoute
+  Char123LangChar125JourneyRoute: typeof Char123LangChar125JourneyRoute
+  Char123LangChar125LibraryRoute: typeof Char123LangChar125LibraryRoute
+  Char123LangChar125NotesRoute: typeof Char123LangChar125NotesRoute
+  Char123LangChar125ProjectsRoute: typeof Char123LangChar125ProjectsRoute
+  Char123LangChar125UsesRoute: typeof Char123LangChar125UsesRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
+  Char123LangChar125BlogSlugRoute: typeof Char123LangChar125BlogSlugRoute
+  Char123LangChar125BlogChar123slugChar125DotmdRoute: typeof Char123LangChar125BlogChar123slugChar125DotmdRoute
+  Char123LangChar125NotesSlugRoute: typeof Char123LangChar125NotesSlugRoute
+  Char123LangChar125NotesChar123slugChar125DotmdRoute: typeof Char123LangChar125NotesChar123slugChar125DotmdRoute
 }
 
 const Char123LangChar125RouteChildren: Char123LangChar125RouteChildren = {
+  Char123LangChar125AboutRoute: Char123LangChar125AboutRoute,
+  Char123LangChar125BlogRoute: Char123LangChar125BlogRoute,
+  Char123LangChar125BookmarksRoute: Char123LangChar125BookmarksRoute,
+  Char123LangChar125ExperiencesRoute: Char123LangChar125ExperiencesRoute,
+  Char123LangChar125FilmsRoute: Char123LangChar125FilmsRoute,
+  Char123LangChar125JourneyRoute: Char123LangChar125JourneyRoute,
+  Char123LangChar125LibraryRoute: Char123LangChar125LibraryRoute,
+  Char123LangChar125NotesRoute: Char123LangChar125NotesRoute,
+  Char123LangChar125ProjectsRoute: Char123LangChar125ProjectsRoute,
+  Char123LangChar125UsesRoute: Char123LangChar125UsesRoute,
   Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
+  Char123LangChar125BlogSlugRoute: Char123LangChar125BlogSlugRoute,
+  Char123LangChar125BlogChar123slugChar125DotmdRoute:
+    Char123LangChar125BlogChar123slugChar125DotmdRoute,
+  Char123LangChar125NotesSlugRoute: Char123LangChar125NotesSlugRoute,
+  Char123LangChar125NotesChar123slugChar125DotmdRoute:
+    Char123LangChar125NotesChar123slugChar125DotmdRoute,
 }
 
 const Char123LangChar125RouteWithChildren =
   Char123LangChar125Route._addFileChildren(Char123LangChar125RouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  FeedDotxmlRoute: FeedDotxmlRoute,
+  LlmsFullDottxtRoute: LlmsFullDottxtRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SiteDotwebmanifestRoute: SiteDotwebmanifestRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   Char123LangChar125Route: Char123LangChar125RouteWithChildren,
+  EnFeedDotxmlRoute: EnFeedDotxmlRoute,
+  NotesFeedDotxmlRoute: NotesFeedDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

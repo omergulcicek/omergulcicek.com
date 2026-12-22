@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 
+import { ICONS } from "@/constants/icons.constants"
 import { siteConfig } from "@/config/site.config"
 
 export const Route = createFileRoute("/site.webmanifest")({
@@ -12,15 +13,11 @@ export const Route = createFileRoute("/site.webmanifest")({
           description: siteConfig.description,
           start_url: "/",
           display: "standalone",
-          background_color: "#ffffff",
-          theme_color: "#ffffff",
-          // FIXME: add 192x192 and 512x512 icons to make the app installable.
+          background_color: "#0a0a0a",
+          theme_color: "#0a0a0a",
           icons: [
-            {
-              src: "/logo.webp",
-              sizes: "96x96",
-              type: "image/webp"
-            }
+            { src: ICONS.png192, sizes: "192x192", type: "image/png" },
+            { src: ICONS.png512, sizes: "512x512", type: "image/png" }
           ]
         }
 
