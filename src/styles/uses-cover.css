@@ -1,0 +1,134 @@
+/*
+ * The desk cover of the uses page, driven like the project covers: `--on` goes from 0 to 1 with
+ * `data-playing` and every value in between is a transition. `--level` is a tool's turn, or a
+ * column of the keyboard. With `prefers-reduced-motion` the finished desk shows from the start.
+ */
+@layer components {
+  .desk-cover {
+    --on: 0;
+    /* On the way back everything moves together. */
+    --backlight: 0ms;
+    --column: 0ms;
+    --screen: 0ms;
+    --first-key: 0ms;
+    --key: 0ms;
+    --landing: 0ms;
+    --typing: 1ms;
+    --light-time: 450ms;
+    --flight: 450ms;
+    --flight-across: cubic-bezier(0.65, 0, 0.35, 1);
+    --flight-up: cubic-bezier(0.65, 0, 0.35, 1);
+
+    &[data-playing="true"] {
+      --on: 1;
+      --backlight: 200ms;
+      --column: 18ms;
+      --screen: 550ms;
+      --first-key: 1100ms;
+      --key: 200ms;
+      --landing: 60ms;
+      --typing: 170ms;
+      --light-time: 400ms;
+      --flight: 560ms;
+      --flight-across: cubic-bezier(0.45, 0, 0.4, 1);
+      --flight-up: cubic-bezier(0.3, 1.25, 0.5, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --on: 1;
+    }
+  }
+
+  .desk-backlight,
+  .desk-screen,
+  .desk-accent,
+  .desk-key {
+    opacity: var(--on);
+  }
+
+  .desk-backlight {
+    fill-opacity: 0.62;
+  }
+
+  .desk-night {
+    opacity: calc(0.72 * (1 - var(--on)));
+  }
+
+  .desk-code {
+    fill: oklch(0.66 0.006 260);
+    font-family: var(--font-mono);
+  }
+
+  .desk-typing {
+    transform-box: fill-box;
+    transform-origin: right;
+    scale: calc(1 - var(--on)) 1;
+  }
+
+  .desk-logo-across {
+    translate: calc((1 - var(--on)) * var(--x)) 0;
+  }
+
+  .desk-logo-up {
+    transform-box: fill-box;
+    transform-origin: center;
+    translate: 0 calc((1 - var(--on)) * var(--y));
+    scale: calc(0.6 + 0.4 * var(--on));
+    opacity: var(--on);
+  }
+
+  /* The phone's cover is narrower, so the things at the sides come closer. */
+  @media (width < 40rem) {
+    .desk-center {
+      translate: 12px 0;
+    }
+
+    .desk-laptop {
+      transform-origin: 176px 320px;
+      translate: 38px 0;
+      scale: 0.86;
+    }
+
+    .desk-headset {
+      translate: -36px 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .desk-backlight {
+      transition: opacity 300ms ease-out calc(var(--backlight) + var(--level) * var(--column));
+    }
+
+    .desk-screen,
+    .desk-accent,
+    .desk-night {
+      transition: opacity var(--light-time) ease-out var(--screen);
+    }
+
+    .desk-key,
+    .desk-typing,
+    .desk-logo-across,
+    .desk-logo-up {
+      --press: calc(var(--first-key) + var(--level) * var(--key));
+    }
+
+    .desk-key {
+      transition: opacity 160ms ease-out var(--press);
+    }
+
+    .desk-typing {
+      transition: scale var(--typing) steps(8, end) var(--press);
+    }
+
+    .desk-logo-across {
+      transition: translate var(--flight) var(--flight-across) calc(var(--press) + var(--landing));
+    }
+
+    .desk-logo-up {
+      transition:
+        translate var(--flight) var(--flight-up) calc(var(--press) + var(--landing)),
+        scale var(--flight) var(--flight-across) calc(var(--press) + var(--landing)),
+        opacity 160ms ease-out calc(var(--press) + var(--landing));
+    }
+  }
+}
