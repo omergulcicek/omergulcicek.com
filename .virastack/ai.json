@@ -1,0 +1,25 @@
+{
+  "$schema": "https://unpkg.com/@virastack/ai@2/schema.json",
+  "version": 1,
+  "cliVersion": "2.3.0",
+  "framework": "tanstack",
+  "agents": [
+    "claude"
+  ],
+  "claudeImport": "created",
+  "files": {
+    ".claude/rules/virastack/api.md": "f4b13987e5bf8eefe9001d9752c5e87e31be535b9bbb4ca8dc42485a44e1056c",
+    ".claude/rules/virastack/architecture.md": "7d51fc365aa29d88639108aa1580360c7697fd8f1b23c66fb0f9ba4596338a2d",
+    ".claude/rules/virastack/client-state.md": "721b95b3e12efd21fbd898f9c2060485f6d0c994fed6f1d7f876c0814f8c4cd8",
+    ".claude/rules/virastack/core.md": "ef5487e4b974f580999c1bdc6ca6d2051c7aa55779561a285c890d64a2732dbd",
+    ".claude/rules/virastack/forms.md": "01ce0d7c2c3eff95ed186500927571f45108dce4cec639f803005e6f4c849d7f",
+    ".claude/rules/virastack/i18n.md": "71331d8fc447bce9a1f958b57a79363b64ae375e31d2a4ba3ca4a4e45258bdb6",
+    ".claude/rules/virastack/performance.md": "996e15aabde4bcea66bebcbc22a16eb0442bd1f1f7828549be7a0bc20c0c6194",
+    ".claude/rules/virastack/react.md": "a7e507191fa8f1aa3b7f6b22fc888512c2fdd858f5308266b2a55ba5483b3f41",
+    ".claude/rules/virastack/server-state.md": "f103fd7cb1605702d8c9c66723aab757441aec66f11d1a6079f78379b9358b15",
+    ".claude/rules/virastack/tanstack-start.md": "fcf670a9fd1566fdd3aa476273d3011cc2763f449b7d70c45dd4021182e2e410",
+    ".claude/rules/virastack/testing.md": "e4607e3295cd83383787acb11ea08439d5a0c6b8cfdddc550c6df617a57b14d4",
+    ".claude/rules/virastack/typescript.md": "d5ce4f8b311952e95aff24fb73b1621e808d0cdf9beacc0c6bcd006ca297da0f",
+    ".claude/rules/virastack/ui.md": "7bde9df4a476877b55d3e3423bff400f78b0c9d5c5a42801c9054e9865ff84a2"
+  }
+}
