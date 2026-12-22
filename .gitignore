@@ -24,6 +24,10 @@ __unconfig*
 # production
 /build
 
+# unpublished posts (pnpm drafts:pull)
+/content-drafts
+/content-drafts-media
+
 # misc
 .DS_Store
 *.pem
