@@ -1,0 +1,340 @@
+/*
+ * The low strips at the top of the blog and the notes. Both are one 28 second loop that rests most
+ * of the time. The styles outside the keyframes are the resting picture, which is also the first
+ * frame and the one that stays with `prefers-reduced-motion`.
+ */
+@layer components {
+  .post-strip {
+    --ground: oklch(0.205 0.004 260);
+    background: var(--ground);
+
+    .items {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      justify-items: center;
+
+      @media (width >= 40rem) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (width < 40rem) {
+      .items > :nth-child(n + 5) {
+        display: none;
+      }
+    }
+  }
+
+  /* ---------- Blog: a caret that turns outlines into finished drawings ---------- */
+
+  .blog-strip {
+    /* The gaps the caret stops at, named after the wide strip's. The phone's has only four. */
+    --gap-2: 25%;
+    --gap-3: 25%;
+    --gap-4: 50%;
+    --gap-5: 75%;
+    --gap-6: 100%;
+
+    .line {
+      position: absolute;
+      inset: 0 0.625rem;
+    }
+
+    .items {
+      position: absolute;
+      inset: 0;
+      align-items: center;
+
+      > svg {
+        width: 4.375rem;
+      }
+    }
+
+    .draft * {
+      fill: none;
+      stroke: oklch(1 0 0 / 0.28);
+      stroke-width: 1.25px;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .draft .sheet {
+      fill: var(--ground);
+    }
+
+    .finished {
+      clip-path: inset(0 calc(100% - var(--gap-4)) 0 0);
+    }
+
+    /* As wide as the line, so its percentages are the same as the clip's. */
+    .caret {
+      position: absolute;
+      inset: 1.125rem 0;
+      transform: translateX(var(--gap-4));
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 -1px;
+        width: 2px;
+        border-radius: 1px;
+        background: var(--brand);
+      }
+    }
+
+    @media (width >= 40rem) {
+      --gap-2: calc(100% * 2 / 6);
+      --gap-3: 50%;
+      --gap-4: calc(100% * 4 / 6);
+      --gap-5: calc(100% * 5 / 6);
+
+      .line {
+        inset: 0 1.25rem;
+      }
+
+      .items > svg {
+        width: 5.25rem;
+      }
+
+      .caret {
+        inset-block: 1.5rem;
+      }
+    }
+  }
+
+  /* ---------- Notes: real objects in a row, moving one at a time ---------- */
+
+  .notes-strip {
+    .items {
+      position: absolute;
+      inset: 0 0.625rem;
+      align-items: center;
+
+      > svg {
+        width: 2.75rem;
+        overflow: visible;
+        filter: drop-shadow(1px 2px 1.5px oklch(0 0 0 / 0.4));
+      }
+    }
+
+    @media (width >= 40rem) {
+      .items {
+        inset-inline: 1.25rem;
+
+        > svg {
+          width: 3.5rem;
+        }
+      }
+    }
+
+    .strip-ticket {
+      transform-origin: 8px 32px;
+    }
+
+    .strip-ribbon {
+      transform-origin: 34.5px 48px;
+    }
+
+    .strip-queen {
+      transform-origin: 8px 52px;
+    }
+
+    .strip-sheet {
+      transform-origin: 28px 13px;
+    }
+
+    .strip-spoon {
+      transform-origin: 31px 30px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .blog-strip .finished,
+    .blog-strip .caret,
+    .notes-strip [class^="strip-"] {
+      animation: 28s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    }
+
+    .blog-strip .finished {
+      animation-name: blog-strip-finish;
+    }
+
+    .blog-strip .caret {
+      animation-name: blog-strip-caret;
+    }
+
+    .notes-strip .strip-ticket {
+      animation-name: notes-strip-ticket;
+    }
+
+    .notes-strip .strip-ribbon {
+      animation-name: notes-strip-ribbon;
+    }
+
+    .notes-strip .strip-queen {
+      animation-name: notes-strip-queen;
+    }
+
+    .notes-strip .strip-sheet {
+      animation-name: notes-strip-sheet;
+    }
+
+    .notes-strip .strip-balloon {
+      animation-name: notes-strip-balloon;
+    }
+
+    .notes-strip .strip-spoon {
+      animation-name: notes-strip-spoon;
+    }
+
+    /* Comes last: the rules above have the same specificity and would set it running again. */
+    .post-strip[data-offscreen="true"] * {
+      animation-play-state: paused;
+    }
+  }
+
+  /* The caret and the clip stop at the same gaps at the same time. */
+  @keyframes blog-strip-caret {
+    0%,
+    9%,
+    50%,
+    59%,
+    100% {
+      transform: translateX(var(--gap-4));
+    }
+    12.5%,
+    21.5%,
+    37.5%,
+    46.5% {
+      transform: translateX(var(--gap-5));
+    }
+    25%,
+    34% {
+      transform: translateX(var(--gap-6));
+    }
+    62.5%,
+    71.5%,
+    87.5%,
+    96.5% {
+      transform: translateX(var(--gap-3));
+    }
+    75%,
+    84% {
+      transform: translateX(var(--gap-2));
+    }
+  }
+
+  @keyframes blog-strip-finish {
+    0%,
+    9%,
+    50%,
+    59%,
+    100% {
+      clip-path: inset(0 calc(100% - var(--gap-4)) 0 0);
+    }
+    12.5%,
+    21.5%,
+    37.5%,
+    46.5% {
+      clip-path: inset(0 calc(100% - var(--gap-5)) 0 0);
+    }
+    25%,
+    34% {
+      clip-path: inset(0 calc(100% - var(--gap-6)) 0 0);
+    }
+    62.5%,
+    71.5%,
+    87.5%,
+    96.5% {
+      clip-path: inset(0 calc(100% - var(--gap-3)) 0 0);
+    }
+    75%,
+    84% {
+      clip-path: inset(0 calc(100% - var(--gap-2)) 0 0);
+    }
+  }
+
+  @keyframes notes-strip-ticket {
+    0%,
+    5%,
+    15%,
+    100% {
+      transform: rotate(0deg);
+    }
+    8%,
+    11% {
+      transform: rotate(-5deg);
+    }
+  }
+
+  @keyframes notes-strip-ribbon {
+    0%,
+    20%,
+    31%,
+    100% {
+      transform: skewX(0deg);
+    }
+    22.5% {
+      transform: skewX(14deg);
+    }
+    25.5% {
+      transform: skewX(-9deg);
+    }
+    28% {
+      transform: skewX(4deg);
+    }
+  }
+
+  @keyframes notes-strip-queen {
+    0%,
+    37%,
+    47%,
+    100% {
+      transform: rotate(0deg);
+    }
+    40%,
+    42.5% {
+      transform: rotate(-5deg);
+    }
+  }
+
+  @keyframes notes-strip-sheet {
+    0%,
+    53%,
+    63%,
+    100% {
+      transform: scaleY(1) skewX(0deg);
+    }
+    56% {
+      transform: scaleY(0.95) skewX(-3deg);
+    }
+    59% {
+      transform: scaleY(0.98) skewX(1deg);
+    }
+  }
+
+  @keyframes notes-strip-balloon {
+    0%,
+    68%,
+    82%,
+    100% {
+      transform: translate(0, 0);
+    }
+    75% {
+      transform: translate(1px, -3px);
+    }
+  }
+
+  /* The spoon leans away from the rim and comes back. */
+  @keyframes notes-strip-spoon {
+    0%,
+    86%,
+    97%,
+    100% {
+      transform: rotate(0deg);
+    }
+    89.5%,
+    93% {
+      transform: rotate(-9deg);
+    }
+  }
+}

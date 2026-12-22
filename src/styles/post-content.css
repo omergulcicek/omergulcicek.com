@@ -1,0 +1,404 @@
+/*
+ * The text of a post, which is HTML from its Markdown and so has no classes of its own. The rules
+ * have no specificity beyond one class, and leave the components (`.not-prose`) alone.
+ */
+@layer components {
+  .post-content {
+    --measure: 38rem;
+
+    /* The colors of the code, named by Shiki's CSS variables theme. */
+    --code-foreground: oklch(0.88 0 0);
+    --code-background: transparent;
+    --code-token-keyword: oklch(0.76 0.11 255);
+    --code-token-string: oklch(0.8 0.08 165);
+    --code-token-string-expression: oklch(0.8 0.08 165);
+    --code-token-constant: oklch(0.82 0.09 80);
+    --code-token-comment: oklch(0.65 0 0);
+    --code-token-function: oklch(0.985 0 0);
+    --code-token-parameter: oklch(0.88 0 0);
+    --code-token-punctuation: oklch(0.7 0 0);
+    --code-token-link: oklch(0.8 0.08 165);
+
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: color-mix(in oklab, var(--foreground) 82%, transparent);
+    overflow-wrap: break-word;
+  }
+
+  /* Space between the blocks. A component breathes more than a paragraph. */
+  .post-content > * + * {
+    margin-top: 1.25rem;
+  }
+
+  .post-content > .not-prose {
+    color: var(--foreground);
+  }
+
+  .post-content > * + .not-prose,
+  .post-content > .not-prose + * {
+    margin-top: 2rem;
+  }
+
+  .post-content > :is(p, ul, ol, blockquote, h2, h3, h4):not(.not-prose) {
+    max-width: var(--measure);
+  }
+
+  .post-content > :is(h2, h3, h4) {
+    font-weight: 500;
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+
+  .post-content > * + h2,
+  .post-content > .not-prose + h2 {
+    margin-top: 3rem;
+  }
+
+  .post-content > h2 {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .post-content > * + h3,
+  .post-content > .not-prose + h3 {
+    margin-top: 2.25rem;
+  }
+
+  .post-content > h3 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  .post-content > h4 {
+    margin-top: 1.75rem;
+    font-size: 1rem;
+  }
+
+  .post-content > :is(h2, h3, h4) + * {
+    margin-top: 0.875rem;
+  }
+
+  .post-content > :is(h2, h3) + .not-prose {
+    margin-top: 1.25rem;
+  }
+
+  .post-content > :first-child {
+    margin-top: 0;
+  }
+
+  .post-content :where(p, li):not(:where(.not-prose *)) {
+    text-wrap: pretty;
+  }
+
+  .post-content :where(strong, b):not(:where(.not-prose *)) {
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  /* The links of the text, and of the components that hold text. */
+  .post-content :where(a):not(:where(.not-prose *)),
+  .post-content .post-links a:not([data-footnote-ref]) {
+    border-radius: 2px;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 150ms ease-out;
+    outline: none;
+  }
+
+  .post-content :where(a):not(:where(.not-prose *)):hover,
+  .post-content .post-links a:not([data-footnote-ref]):hover {
+    text-decoration-color: var(--foreground);
+  }
+
+  .post-content :where(a):not(:where(.not-prose *)):focus-visible,
+  .post-content .post-links a:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  .post-content :where(ul, ol):not(:where(.not-prose, .not-prose *)) {
+    padding-left: 1.375rem;
+  }
+
+  .post-content :where(ul):not(:where(.not-prose, .not-prose *)) {
+    list-style: disc;
+  }
+
+  .post-content :where(ol):not(:where(.not-prose, .not-prose *)) {
+    list-style: decimal;
+  }
+
+  .post-content :where(li):not(:where(.not-prose *)) {
+    padding-left: 0.25rem;
+  }
+
+  .post-content :where(li):not(:where(.not-prose *)) + li,
+  .post-content :where(li > :is(ul, ol)):not(:where(.not-prose *)) {
+    margin-top: 0.5rem;
+  }
+
+  .post-content :where(li > * + :is(p, figure)) {
+    margin-top: 0.75rem;
+  }
+
+  .post-content :where(li):not(:where(.not-prose *))::marker {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+  }
+
+  .post-content > blockquote {
+    border-left: 1px solid color-mix(in oklab, var(--foreground) 35%, transparent);
+    padding-left: 1.25rem;
+    color: var(--foreground);
+  }
+
+  .post-content > blockquote > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .post-content :where(code):not(:where(pre *, .not-prose *)) {
+    border-radius: 0.3125rem;
+    background: var(--secondary);
+    padding: 0.125em 0.35em;
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    color: var(--foreground);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .post-content :where(kbd) {
+    border: 1px solid var(--input);
+    border-bottom-width: 2px;
+    border-radius: 0.3125rem;
+    padding: 0.0625em 0.4em;
+    font-family: var(--font-mono);
+    font-size: 0.8125em;
+    color: var(--foreground);
+    white-space: nowrap;
+  }
+
+  .post-content > hr {
+    margin-block: 3rem;
+    border-color: var(--border);
+  }
+
+  .post-content :where(img):not(:where(.not-prose *)) {
+    display: inline-block;
+    height: auto;
+    max-width: 100%;
+    border-radius: 0.5rem;
+  }
+
+  /* Tables, written in Markdown or with a component. */
+  .post-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .post-table :is(th, td) {
+    min-width: 7rem;
+    border-bottom: 1px solid var(--border);
+    padding: 0.625rem 1.25rem 0.625rem 0;
+    text-align: left;
+    vertical-align: top;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-table :is(th, td):last-child {
+    padding-right: 0;
+  }
+
+  .post-table th {
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+
+  .post-table td {
+    color: color-mix(in oklab, var(--foreground) 82%, transparent);
+  }
+
+  .post-table td:first-child,
+  .post-table td strong {
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  .post-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .post-table code {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--foreground);
+  }
+
+  /* The sources: the small numbers in the text and their list at the end. */
+  .post-content [data-footnote-ref] {
+    margin-left: 0.125em;
+    padding: 0.25em;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-decoration: none;
+    color: var(--muted-foreground);
+  }
+
+  .post-content sup {
+    line-height: 0;
+  }
+
+  .post-content [data-footnote-ref]:hover {
+    color: var(--foreground);
+  }
+
+  .post-content .footnotes {
+    margin-top: 3.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
+  .post-content .footnotes h2 {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  .post-content .footnotes [data-footnote-backref] {
+    padding-inline: 0.0625em;
+    font-size: 0.75rem;
+    text-decoration: none;
+    color: var(--muted-foreground);
+  }
+
+  .post-content .footnotes li:target {
+    color: var(--foreground);
+  }
+}
+
+/* The dots between the facts under a title; none at the start of a wrapped line would need script. */
+.post-meta > li:not(:last-child)::after {
+  content: "·";
+  margin-inline: 0.5rem;
+  font-family: var(--font-sans);
+}
+
+/* The line beside the outline that moves to the heading being read. */
+.post-outline a[aria-current] {
+  anchor-name: --post-outline-active;
+}
+
+@supports (anchor-name: --a) {
+  .post-outline::before {
+    content: "";
+    position: absolute;
+    position-anchor: --post-outline-active;
+    top: calc(anchor(top) + 0.375rem);
+    bottom: calc(anchor(bottom) + 0.375rem);
+    left: 0;
+    width: 1px;
+    background: var(--foreground);
+    transition:
+      top 250ms cubic-bezier(0.23, 1, 0.32, 1),
+      bottom 250ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+/* The short-value rows of a bar chart share the width of their longest label and value. */
+.chart-rows {
+  grid-template-columns: minmax(0, max-content) minmax(4rem, 1fr) max-content;
+}
+
+/* The bars grow with the scroll as the chart comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chart-bar {
+      transform-origin: left;
+      animation: chart-bar-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+
+@keyframes chart-bar-grow {
+  from {
+    transform: scaleX(0.3);
+  }
+}
+
+.lineup-player {
+  left: var(--x1);
+  top: var(--y1);
+  transition:
+    left 700ms cubic-bezier(0.65, 0, 0.35, 1),
+    top 700ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.lineup:has([data-shape="1"]:checked) .lineup-player {
+  left: var(--x2);
+  top: var(--y2);
+}
+
+/* Five cards overlap in a shallow arc; the hovered one straightens up out of it. */
+.card-fan {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+
+.card-fan-slot {
+  position: absolute;
+  top: 5%;
+  left: calc(50% + var(--offset) * 15%);
+  width: 32%;
+  transform: translateX(-50%) translateY(calc(var(--offset) * var(--offset) * 4%))
+    rotate(calc(var(--offset) * 6deg));
+}
+
+.card-fan-slot > img {
+  height: auto;
+  width: 100%;
+  border-radius: 9% / 6%;
+  box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.5);
+  transition: translate 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-fan-slot:hover > img {
+    translate: 0 -8%;
+  }
+}
+
+/* The preview of `sibling-index()`: each item rises after the one before it. */
+.sibling-demo-item {
+  animation: sibling-demo-rise 400ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+@keyframes sibling-demo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineup-player,
+  .card-fan-slot > img,
+  .post-outline::before {
+    transition: none;
+  }
+
+  .sibling-demo-item {
+    animation: none;
+  }
+}

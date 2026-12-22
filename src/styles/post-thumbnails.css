@@ -1,0 +1,1356 @@
+/*
+ * The small drawings beside the posts on the home and blog pages. At rest each one shows its finished
+ * picture; hovering or focusing the row plays one short movement that ends in the same picture.
+ * The frame (`PostThumbnail`) has `data-playing` until that movement ends, so it must be finite.
+ * The site version is the exception: its "v" stays for as long as the row is hovered or focused.
+ */
+@layer components {
+  /* The tempo every drawing shares: parts follow each other by `--level`, overlapping. */
+  .post-thumbnail {
+    --thumbnail-duration: 1100ms;
+    --thumbnail-stagger: 120ms;
+    /* Out of the resting picture, with no speed left at the turn. */
+    --thumbnail-ease-away: cubic-bezier(0.45, 0, 0.55, 1);
+    /* Back into it: a soft start and a long slowdown, no bounce. */
+    --thumbnail-ease-back: cubic-bezier(0.35, 0, 0.15, 1);
+  }
+
+  /* ---------- State of JS: frameworks on a podium of JavaScript yellow (#f7df1e) ---------- */
+
+  .state-of-js-thumbnail {
+    .first-top {
+      stop-color: #f7df1e;
+    }
+
+    .first-bottom {
+      stop-color: oklch(0.8 0.165 88);
+    }
+
+    .first-edge {
+      fill: oklch(0.96 0.12 102);
+    }
+
+    .other-top {
+      stop-color: oklch(0.74 0.15 90);
+    }
+
+    .other-bottom {
+      stop-color: oklch(0.6 0.125 82);
+    }
+
+    .other-edge {
+      fill: oklch(0.84 0.16 95);
+    }
+  }
+
+  /* ---------- Gitscout: a hand of cards in the colors of its tiers ---------- */
+
+  .gitscout-thumbnail {
+    color: #2e2100;
+
+    .bronze {
+      --light: #f7d6b5;
+      --middle: #cf915f;
+      --dark: #935529;
+    }
+
+    .silver {
+      --light: #f4f6f9;
+      --middle: #bcc4cf;
+      --dark: #808a98;
+    }
+
+    .gold {
+      --light: #fff1b3;
+      --middle: #f3cf5b;
+      --dark: #b98213;
+    }
+
+    .light {
+      stop-color: var(--light);
+    }
+
+    .middle {
+      stop-color: var(--middle);
+    }
+
+    .dark {
+      stop-color: var(--dark);
+    }
+
+    .face {
+      fill: oklch(0.86 0.135 88 / 0.75);
+    }
+
+    .shade {
+      fill: oklch(0.15 0 0 / 0.35);
+    }
+
+    .side {
+      transform-origin: 22px 43px;
+    }
+
+    .sheen-edge {
+      stop-color: oklch(1 0 0 / 0);
+    }
+
+    .sheen-middle {
+      stop-color: oklch(1 0 0 / 0.65);
+    }
+  }
+
+  /* ---------- ViraStack's new logo ---------- */
+
+  /* The foot of the V. */
+  .virastack-logo-thumbnail {
+    transform-origin: 22px 41px;
+  }
+
+  /* ---------- React Doctor's own mark ---------- */
+
+  .react-doctor-thumbnail {
+    /* The center of the mark's own 14 unit canvas. */
+    .orbits,
+    .core {
+      transform-origin: 7px 7px;
+    }
+  }
+
+  /* ---------- Skills: Claude Code and its file in a terminal ---------- */
+
+  .skill-thumbnail {
+    .terminal {
+      fill: oklch(0.13 0 0);
+      stroke: oklch(0.4 0 0);
+    }
+
+    .file {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    .caret {
+      fill: #d97757;
+    }
+  }
+
+  /* ---------- React state: the logos of three libraries ---------- */
+
+  .react-state-thumbnail {
+    .disc {
+      fill: #fff;
+    }
+  }
+
+  /* ---------- Design tokens: three layers that share one color ---------- */
+
+  .design-token-thumbnail {
+    .slab {
+      --hue: 345;
+      stroke-width: 2px;
+      stroke-linejoin: round;
+    }
+
+    .other {
+      --hue: 245;
+    }
+
+    .top {
+      fill: oklch(0.67 0.21 var(--hue));
+      stroke: oklch(0.67 0.21 var(--hue));
+    }
+
+    .left {
+      fill: oklch(0.54 0.19 var(--hue));
+      stroke: oklch(0.54 0.19 var(--hue));
+    }
+
+    .right {
+      fill: oklch(0.44 0.16 var(--hue));
+      stroke: oklch(0.44 0.16 var(--hue));
+    }
+
+    .gap {
+      fill: var(--card);
+      stroke: var(--card);
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+
+    .changed {
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Localization: letters of three alphabets ---------- */
+
+  .localization-thumbnail {
+    .latin {
+      --x: -5px;
+      --tilt: -5deg;
+      --tile: oklch(0.61 0.22 25);
+    }
+
+    .han {
+      --x: 5px;
+      --tilt: 5deg;
+      --tile: oklch(0.6 0.19 258);
+    }
+
+    .arabic {
+      --x: 5px;
+      --tilt: -5deg;
+      --tile: oklch(0.96 0 0);
+      --letter: oklch(0.2 0 0);
+    }
+
+    .tile {
+      fill: var(--tile);
+    }
+
+    .letter {
+      fill: var(--letter, oklch(0.97 0 0));
+    }
+  }
+
+  /* ---------- UI SDK: a select and the cursor that uses it ---------- */
+
+  .ui-sdk-thumbnail {
+    .surface {
+      fill: oklch(0.95 0 0);
+    }
+
+    .value {
+      fill: oklch(0.42 0 0);
+    }
+
+    .chevron {
+      stroke: oklch(0.42 0 0);
+      stroke-width: 1.8px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .option {
+      fill: oklch(0.72 0 0);
+    }
+
+    .selected {
+      fill: oklch(0.58 0.21 295);
+    }
+
+    .label,
+    .cursor {
+      fill: #fff;
+    }
+
+    .cursor {
+      stroke: var(--card);
+      stroke-width: 2.4px;
+      stroke-linejoin: round;
+      paint-order: stroke;
+    }
+
+    /* One option up. */
+    .part {
+      --y: -9.5px;
+    }
+  }
+
+  /* ---------- Output or foundation: a shop's bag on a wall ---------- */
+
+  .foundation-thumbnail {
+    .course {
+      --x: -4px;
+      fill: oklch(0.6 0 0);
+    }
+
+    .course + .course {
+      --x: 4px;
+      fill: oklch(0.72 0 0);
+    }
+
+    .bag {
+      --y: -7px;
+    }
+
+    .body {
+      fill: oklch(0.7 0.18 150);
+      stroke: oklch(0.7 0.18 150);
+      stroke-width: 1.6px;
+      stroke-linejoin: round;
+    }
+
+    .handle {
+      stroke: oklch(0.7 0.18 150);
+      stroke-width: 2.6px;
+      stroke-linecap: round;
+    }
+
+    .smile {
+      stroke: #fff;
+      stroke-width: 2.4px;
+      stroke-linecap: round;
+    }
+  }
+
+  /* ---------- Button hierarchy: one primary ---------- */
+
+  .button-hierarchy-thumbnail {
+    .primary {
+      fill: oklch(0.69 0.2 42);
+    }
+
+    .primary-label {
+      fill: #fff;
+    }
+
+    .secondary {
+      stroke: oklch(0.72 0 0);
+      stroke-width: 2px;
+    }
+
+    .label {
+      fill: oklch(0.72 0 0);
+    }
+
+    .part {
+      --y: 1px;
+      --scale: 0.9;
+    }
+  }
+
+  /* ---------- Five panels: one system, one leftover ---------- */
+
+  .five-panels-thumbnail {
+    .panel {
+      fill: oklch(0.6 0.18 252);
+    }
+
+    .odd {
+      fill: oklch(0.82 0.16 88);
+    }
+
+    .title {
+      fill: oklch(1 0 0 / 0.9);
+    }
+
+    .content {
+      fill: oklch(1 0 0 / 0.28);
+    }
+  }
+
+  /* ---------- Site version: a browser window in the site's own blue ---------- */
+
+  .site-version-thumbnail {
+    .window {
+      fill: var(--brand);
+    }
+
+    .bar {
+      fill: oklch(1 0 0 / 0.28);
+    }
+
+    .dot,
+    text {
+      fill: #fff;
+    }
+
+    text {
+      font: 700 26.4px var(--font-sans);
+      text-anchor: middle;
+    }
+
+    .letter {
+      font-size: 16px;
+    }
+
+    .space {
+      visibility: hidden;
+    }
+
+    /* 1 while the row is hovered or focused. */
+    --shown: 0;
+    /* Half of the "v"'s advance: what the number gives way so that "v11" is centered. */
+    --shift: 4.8px;
+
+    .number {
+      transform: translateX(calc(var(--shown) * var(--shift)));
+    }
+
+    /* Comes from beyond the window's edge into the room the number has made. */
+    .mark {
+      transform: translateX(calc((1 - var(--shown)) * -26px));
+    }
+  }
+
+  /*
+   * ---------- Shared tones ----------
+   * Fills (`tone-*`) and strokes (`trace-*`) of the drawings below. `accent` and `second` are the
+   * drawing's own colors; `card` cuts a shape out of the one behind it.
+   */
+
+  .post-thumbnail {
+    .tone-paper {
+      fill: oklch(0.95 0 0);
+    }
+
+    .tone-gray {
+      fill: oklch(0.72 0 0);
+    }
+
+    .tone-ink {
+      fill: oklch(0.42 0 0);
+    }
+
+    .tone-dark {
+      fill: oklch(0.24 0.02 230);
+    }
+
+    .tone-white {
+      fill: #fff;
+    }
+
+    .tone-card {
+      fill: var(--card);
+    }
+
+    .tone-accent {
+      fill: var(--accent);
+    }
+
+    .tone-second {
+      fill: var(--second);
+    }
+
+    .tone-deep {
+      fill: var(--deep);
+    }
+
+    [class*="trace-"] {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .trace-paper {
+      stroke: oklch(0.95 0 0);
+    }
+
+    .trace-gray {
+      stroke: oklch(0.72 0 0);
+    }
+
+    .trace-ink {
+      stroke: oklch(0.42 0 0);
+    }
+
+    .trace-white {
+      stroke: #fff;
+    }
+
+    .trace-card {
+      stroke: var(--card);
+    }
+
+    .trace-accent {
+      stroke: var(--accent);
+    }
+
+    .trace-second {
+      stroke: var(--second);
+    }
+
+    .trace-deep {
+      stroke: var(--deep);
+    }
+  }
+
+  /* ---------- ViraStack products, in their colors on virastack.com ---------- */
+
+  /* The form packages share one color there too. `--deep` is the side in shade. */
+  .virastack-address-thumbnail,
+  .virastack-password-thumbnail,
+  .virastack-mask-thumbnail {
+    --accent: oklch(0.62 0.21 277);
+    --deep: oklch(0.42 0.19 277);
+  }
+
+  .virastack-academy-thumbnail {
+    --accent: oklch(0.685 0.169 237);
+    --deep: oklch(0.46 0.125 245);
+  }
+
+  .virastack-start-thumbnail {
+    --accent: oklch(0.723 0.219 150);
+    --deep: oklch(0.46 0.13 153);
+  }
+
+  .virastack-ai-thumbnail {
+    --accent: oklch(0.7 0.27 322);
+    --deep: oklch(0.47 0.22 322);
+  }
+
+  .fold-accent {
+    stop-color: var(--accent);
+  }
+
+  .fold-deep {
+    stop-color: var(--deep);
+  }
+
+  .virastack-address-thumbnail .plate {
+    transform-origin: 22px 36px;
+  }
+
+  /* The corner of the cap it hangs from. */
+  .virastack-academy-thumbnail .tassel {
+    transform-origin: 46.5px 17px;
+  }
+
+  .virastack-password-thumbnail .line {
+    transform-origin: 22px 22px;
+  }
+
+  .virastack-mask-thumbnail .character {
+    fill: #fff;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .virastack-start-thumbnail .flame {
+    fill: oklch(0.83 0.16 80);
+    transform-origin: 22px 36px;
+  }
+
+  .ecosystem-thumbnail {
+    .tint-1 {
+      fill: oklch(0.685 0.169 237);
+    }
+
+    .tint-2 {
+      fill: oklch(0.723 0.219 150);
+    }
+
+    .tint-3 {
+      fill: oklch(0.667 0.295 322);
+    }
+
+    .tint-4 {
+      fill: oklch(0.585 0.233 277);
+    }
+  }
+
+  /* ---------- Other posts ---------- */
+
+  .claude-code-measure-thumbnail {
+    --accent: oklch(0.84 0.15 88);
+  }
+
+  .google-fonts-thumbnail {
+    --accent: oklch(0.68 0.16 152);
+
+    text {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      text-anchor: middle;
+    }
+
+    .fold {
+      fill: oklch(0 0 0 / 0.22);
+    }
+  }
+
+  .accessibility-badge-thumbnail {
+    --accent: oklch(0.55 0.2 262);
+    --second: oklch(0.8 0.14 85);
+  }
+
+  .barrel-file-thumbnail {
+    --accent: oklch(0.62 0.11 58);
+    --second: oklch(0.45 0.09 52);
+
+    .tint-1 {
+      fill: oklch(0.65 0.17 250);
+    }
+
+    .tint-2 {
+      fill: oklch(0.7 0.16 150);
+    }
+
+    .tint-3 {
+      fill: oklch(0.68 0.19 25);
+    }
+  }
+
+  .site-audit-thumbnail {
+    --accent: oklch(0.62 0.17 150);
+    --second: oklch(0.68 0.13 215);
+
+    .tint-1 {
+      fill: oklch(0.9 0.05 220);
+    }
+
+    .tint-2 {
+      fill: oklch(0.93 0.04 220);
+    }
+  }
+
+  .canonical-thumbnail {
+    --accent: oklch(0.64 0.21 25);
+    --second: oklch(0.7 0.17 152);
+  }
+
+  .start-vs-next-thumbnail {
+    /* The flat middle of the green gradient on tanstack.com/start. */
+    .tint-1 {
+      fill: #51b65e;
+    }
+
+    .card {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* One dash per line, waiting before its start: nothing shows until it runs along the line. */
+    .sparks {
+      stroke: oklch(0.9 0.15 95);
+      stroke-dasharray: 0.55 2;
+      stroke-dashoffset: 0.56;
+    }
+  }
+
+  .feature-folder-thumbnail {
+    --accent: oklch(0.83 0.15 82);
+    --second: oklch(0.7 0.15 70);
+
+    .tint-1 {
+      fill: oklch(0.66 0.22 10);
+    }
+
+    .tint-2 {
+      fill: oklch(0.6 0.18 255);
+    }
+
+    .tint-3 {
+      fill: oklch(0.7 0.17 152);
+    }
+  }
+
+  .router-query-thumbnail {
+    --accent: oklch(0.7 0.15 165);
+    --second: oklch(0.65 0.23 20);
+  }
+
+  .llms-txt-thumbnail {
+    --accent: oklch(0.78 0.12 200);
+    --second: oklch(0.75 0.18 55);
+  }
+
+  .head-scripts-bug-thumbnail {
+    --accent: oklch(0.64 0.23 25);
+  }
+
+  .react-ai-stack-thumbnail {
+    .tint-1 {
+      fill: oklch(0.95 0.01 80);
+    }
+
+    .cursor path {
+      fill: #14120b;
+    }
+
+    /* The far end of the orbit; the group around it turns the axis. */
+    .electron {
+      transform: translate(20.6px, 0);
+    }
+  }
+
+  .frontend-battery-thumbnail {
+    /* Low at rest. The charge slides in from the left, behind the battery's rounded inside. */
+    .charge {
+      fill: oklch(0.64 0.22 25);
+      transform: translateX(-28px);
+    }
+
+    .socket {
+      fill: #000;
+    }
+
+    .charger {
+      transform-origin: 35px 35.5px;
+    }
+  }
+
+  .broken-robot-thumbnail {
+    --accent: oklch(0.62 0.21 295);
+    --second: oklch(0.66 0.22 25);
+
+    .antenna {
+      transform-origin: 21px 10px;
+    }
+
+    .eye {
+      transform-origin: 29.5px 21.5px;
+    }
+  }
+
+  .cursor-extensions-thumbnail {
+    --accent: oklch(0.68 0.18 40);
+
+    .editor path {
+      fill: #14120b;
+    }
+  }
+
+  /* A part that leaves its place and returns, by its own `--x`, `--y`, `--tilt` and `--scale`. */
+  .post-thumbnail .part {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-playing] .state-of-js-thumbnail .step {
+      animation: state-of-js-rise var(--thumbnail-duration) backwards;
+      animation-delay: calc(var(--level) * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .gitscout-thumbnail .side {
+      animation: gitscout-fan var(--thumbnail-duration) backwards;
+      animation-delay: calc(var(--level) * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .gitscout-thumbnail .sheen {
+      animation: gitscout-sheen var(--thumbnail-duration) var(--thumbnail-ease-away);
+      animation-delay: calc(2 * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .virastack-logo-thumbnail {
+      animation: virastack-sway 1600ms;
+    }
+
+    [data-playing] .virastack-address-thumbnail .pin {
+      animation: virastack-land 1500ms;
+    }
+
+    [data-playing] .virastack-address-thumbnail .plate {
+      animation: virastack-narrow 800ms backwards;
+      animation-delay: calc(200ms + var(--level) * 200ms);
+    }
+
+    [data-playing] .virastack-academy-thumbnail .cap {
+      animation: virastack-toss var(--thumbnail-duration);
+    }
+
+    [data-playing] .virastack-academy-thumbnail .tassel {
+      animation: virastack-tassel var(--thumbnail-duration);
+    }
+
+    [data-playing] .virastack-password-thumbnail .line {
+      animation: virastack-press calc(var(--thumbnail-duration) - 2 * var(--thumbnail-stagger));
+      animation-delay: calc(var(--level) * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .virastack-mask-thumbnail .character {
+      --typed-at: calc(650ms + var(--level) * 170ms);
+
+      animation:
+        virastack-clear var(--typed-at),
+        virastack-type-character 500ms var(--typed-at) var(--thumbnail-ease-back);
+    }
+
+    [data-playing] .virastack-mask-thumbnail .caret {
+      animation: virastack-caret 1700ms;
+    }
+
+    [data-playing] .virastack-start-thumbnail .rocket {
+      animation: virastack-lift-off 1700ms;
+    }
+
+    [data-playing] .virastack-start-thumbnail .flame {
+      animation: virastack-thrust 1700ms;
+    }
+
+    [data-playing] .virastack-ai-thumbnail .arm {
+      animation: virastack-unfold 1100ms backwards;
+      animation-delay: calc(var(--level) * 130ms);
+    }
+
+    [data-playing] .start-vs-next-thumbnail .card {
+      animation: start-vs-next-hit 1200ms;
+    }
+
+    [data-playing] .start-vs-next-thumbnail .sparks {
+      animation: start-vs-next-spark 1200ms;
+    }
+
+    [data-playing] .react-ai-stack-thumbnail .electron {
+      animation: react-ai-stack-orbit 1800ms;
+    }
+
+    [data-playing] .broken-robot-thumbnail .head {
+      animation: broken-robot-shudder 1500ms;
+    }
+
+    [data-playing] .broken-robot-thumbnail .antenna {
+      animation: broken-robot-spring 1500ms;
+    }
+
+    [data-playing] .broken-robot-thumbnail .eye {
+      animation: broken-robot-blink 1500ms;
+    }
+
+    /* Transitions: the battery stays full as long as the row is hovered, then runs low again. */
+    .frontend-battery-thumbnail {
+      .charge {
+        transition:
+          transform 900ms var(--thumbnail-ease-back),
+          fill 600ms var(--thumbnail-ease-back);
+      }
+
+      .charger {
+        transition: transform 500ms var(--thumbnail-ease-back);
+      }
+    }
+
+    a:focus-visible .frontend-battery-thumbnail {
+      .charge {
+        fill: oklch(0.7 0.18 150);
+        transform: none;
+      }
+
+      .charger {
+        transform: scale(1.1);
+      }
+    }
+
+    [data-playing] .cursor-extensions-thumbnail .extension {
+      animation: cursor-extensions-snap 1300ms;
+    }
+
+    [data-playing] .cursor-extensions-thumbnail .editor {
+      animation: cursor-extensions-knock 1300ms;
+    }
+
+    [data-playing] .react-doctor-thumbnail .core {
+      animation: react-doctor-pulse calc(var(--thumbnail-duration) + var(--thumbnail-stagger));
+    }
+
+    [data-playing] .react-doctor-thumbnail .orbits {
+      --strong: 1.09;
+      --light: 1.04;
+      animation: react-doctor-pulse calc(var(--thumbnail-duration) + var(--thumbnail-stagger))
+        var(--thumbnail-stagger) backwards;
+    }
+
+    [data-playing] .design-token-thumbnail .changed {
+      animation: design-token-change var(--thumbnail-duration) backwards;
+      animation-delay: calc(var(--level) * var(--thumbnail-stagger));
+    }
+
+    /*
+     * Transitions, so leaving halfway turns back from where the parts are. The number makes room
+     * first and comes back last, so the "v" never touches it.
+     */
+    .site-version-thumbnail {
+      --number-wait: 200ms;
+      --mark-wait: 0ms;
+
+      .number {
+        transition: transform 400ms var(--thumbnail-ease-back) var(--number-wait);
+      }
+
+      .mark {
+        transition: transform 450ms var(--thumbnail-ease-back) var(--mark-wait);
+      }
+    }
+
+    a:focus-visible .site-version-thumbnail {
+      --shown: 1;
+      --number-wait: 0ms;
+      --mark-wait: 150ms;
+    }
+
+    [data-playing] .part {
+      animation: thumbnail-part var(--thumbnail-duration) backwards;
+      animation-delay: calc(var(--level, 0) * var(--thumbnail-stagger));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    a:hover .frontend-battery-thumbnail {
+      .charge {
+        fill: oklch(0.7 0.18 150);
+        transform: none;
+      }
+
+      .charger {
+        transform: scale(1.1);
+      }
+    }
+
+    a:hover .site-version-thumbnail {
+      --shown: 1;
+      --number-wait: 0ms;
+      --mark-wait: 150ms;
+    }
+  }
+}
+
+/* The steps sink a little from where they stand, then rise back in turn, from third to first. */
+@keyframes state-of-js-rise {
+  from {
+    transform: translateY(0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  30% {
+    transform: translateY(4px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* The side cards slip behind the gold one, then open out again, one after the other. */
+@keyframes gitscout-fan {
+  from {
+    transform: rotate(0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  30% {
+    transform: rotate(var(--fold));
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: rotate(0);
+  }
+}
+
+@keyframes gitscout-sheen {
+  to {
+    transform: translateX(62px);
+  }
+}
+
+/* A few degrees to one side, then the other. */
+@keyframes virastack-sway {
+  from {
+    transform: rotate(0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  25% {
+    transform: rotate(-3.5deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  58% {
+    transform: rotate(3.5deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  82% {
+    transform: rotate(-1.2deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: rotate(0);
+  }
+}
+
+/* The pin waits above the map until the place is narrowed down, then lands. */
+@keyframes virastack-land {
+  from {
+    transform: translateY(0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  25%,
+  62% {
+    transform: translateY(-7px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  82% {
+    transform: translateY(1px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* From the outer plate to the inner one. */
+@keyframes virastack-narrow {
+  from {
+    transform: scale(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  35% {
+    transform: scale(1.14);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* The leaf rises to the spine, shows its other side, and comes down on the left page. */
+@keyframes virastack-toss {
+  from {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  38% {
+    transform: translateY(-6px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+  }
+  70% {
+    transform: translateY(0.8px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes virastack-tassel {
+  from {
+    transform: rotate(0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  38% {
+    transform: rotate(16deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  72% {
+    transform: rotate(-9deg);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: rotate(0);
+  }
+}
+
+@keyframes virastack-press {
+  from {
+    transform: scale(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  35% {
+    transform: scale(0.6);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Out through the bottom of the field, until it is typed again. */
+@keyframes virastack-clear {
+  from {
+    transform: translateY(0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  40%,
+  to {
+    transform: translateY(24px);
+  }
+}
+
+@keyframes virastack-type-character {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+/* It goes to the start of the empty field and stays one step ahead of the characters. */
+@keyframes virastack-caret {
+  from,
+  14% {
+    transform: translateX(0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  34%,
+  37% {
+    transform: translateX(-38px);
+    animation-timing-function: linear;
+  }
+  72%,
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* A short dip, up, and slowly back. */
+@keyframes virastack-lift-off {
+  from {
+    transform: translateY(0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  16% {
+    transform: translateY(1.5px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  46%,
+  56% {
+    transform: translateY(-3.5px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* The flame grows with the climb. */
+@keyframes virastack-thrust {
+  from {
+    transform: scale(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  16% {
+    transform: scale(0.8, 0.7);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  40% {
+    transform: scale(1.1, 1.35);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  56% {
+    transform: scale(1, 1.2);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* An arm draws in, opens a little too far, and settles. */
+@keyframes virastack-unfold {
+  from {
+    transform: scale(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  38% {
+    transform: scale(0.72, 0.5);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  76% {
+    transform: scale(1.03, 1.07);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* The cards speed up into each other, bounce a little past their places, then settle. */
+@keyframes start-vs-next-hit {
+  from {
+    transform: translateX(0) rotate(0);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.75, 0.8);
+  }
+  35% {
+    transform: translateX(var(--x)) rotate(var(--tilt));
+    animation-timing-function: cubic-bezier(0.15, 0.6, 0.5, 1);
+  }
+  55% {
+    transform: translateX(calc(var(--x) * -1.6)) rotate(calc(var(--tilt) * -0.4));
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+/* Starts on the very frame of the hit above, and is over within 260ms. */
+@keyframes start-vs-next-spark {
+  from,
+  35% {
+    stroke-dashoffset: 0.56;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.6, 1);
+  }
+  56.5%,
+  to {
+    stroke-dashoffset: -1.01;
+  }
+}
+
+/* A short way along the ellipse to one side, then to the other. The logos stay upright. */
+@keyframes react-ai-stack-orbit {
+  from {
+    transform: translate(20.6px, 0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28% {
+    transform: translate(18.6px, 4px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  48% {
+    transform: translate(20.6px, 0);
+    animation-timing-function: cubic-bezier(0.2, 0.4, 0.5, 1);
+  }
+  68% {
+    transform: translate(18.6px, -4px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: translate(20.6px, 0);
+  }
+}
+
+/* A shudder that dies away. */
+@keyframes broken-robot-shudder {
+  from {
+    transform: translateX(0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  12% {
+    transform: translateX(-2.4px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  25% {
+    transform: translateX(2.2px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  38% {
+    transform: translateX(-1.6px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  50% {
+    transform: translateX(1px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  62%,
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* The loose antenna follows the head late, and wobbles on after it. */
+@keyframes broken-robot-spring {
+  from,
+  8% {
+    transform: rotate(0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  24% {
+    transform: rotate(16deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  42% {
+    transform: rotate(-14deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  60% {
+    transform: rotate(9deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  78% {
+    transform: rotate(-4deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: rotate(0);
+  }
+}
+
+/* The good eye blinks once the head is still. */
+@keyframes broken-robot-blink {
+  from,
+  62% {
+    transform: scaleY(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  74% {
+    transform: scaleY(0.15);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  88%,
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Off to the corner, then back in place. */
+@keyframes cursor-extensions-snap {
+  from {
+    transform: translate(0, 0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  38%,
+  46% {
+    transform: translate(4px, 4px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.7);
+  }
+  64%,
+  to {
+    transform: translate(0, 0);
+  }
+}
+
+/* The editor takes the knock when the piece arrives. */
+@keyframes cursor-extensions-knock {
+  from,
+  64% {
+    transform: translate(0, 0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  74% {
+    transform: translate(-2px, -2px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+
+/* Two heartbeats, a strong one and a light one. The orbits follow the core with smaller ones. */
+@keyframes react-doctor-pulse {
+  from {
+    transform: scale(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  20% {
+    transform: scale(var(--strong, 1.55));
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  42% {
+    transform: scale(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  58% {
+    transform: scale(var(--light, 1.25));
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* The new color starts at the bottom layer and climbs, then the first one follows it. */
+@keyframes design-token-change {
+  from {
+    opacity: 0;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  30%,
+  50% {
+    opacity: 1;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Out of the resting place, then back into it. */
+@keyframes thumbnail-part {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  35% {
+    transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--tilt, 0deg)) scale(var(--scale, 1));
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: none;
+  }
+}
