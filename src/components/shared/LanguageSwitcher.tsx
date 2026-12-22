@@ -1,38 +1,28 @@
+import { useLocation } from "@tanstack/react-router"
+
+import { alternateLocaleHref } from "@/helpers/localized-url"
+
 import * as m from "@/paraglide/messages.js"
-import { assertIsLocale, getLocale, setLocale } from "@/paraglide/runtime.js"
 
+/**
+ * Opens the same page in the other language. The URL alone holds the language, so a plain link is
+ * enough; it loads a new document, which keeps the server HTML and the URL in agreement.
+ */
 export function LanguageSwitcher() {
-  const currentLang = getLocale()
-
-  // setLocale loads the localized URL as a new document, so the server HTML and the URL agree.
-  const onChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    void setLocale(assertIsLocale(e.target.value))
-  }
+  const pathname = useLocation({ select: (location) => location.pathname })
+  const { locale, href } = alternateLocaleHref(pathname)
 
   return (
-    <div className="relative">
-      <select
-        aria-label={m.language()}
-        value={currentLang}
-        onChange={onChange}
-        className="h-8 cursor-pointer appearance-none rounded-md border border-input bg-background pr-8 pl-3 text-sm text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none disabled:opacity-50"
-      >
-        <option value="en">EN</option>
-        <option value="tr">TR</option>
-      </select>
-      <div className="pointer-events-none absolute top-2 right-2.5 h-4 w-4 text-muted-foreground">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </div>
-    </div>
+    <a
+      href={href}
+      hrefLang={locale}
+      lang={locale}
+      // In the language of the target page, for the people who look for it.
+      aria-label={m.language_switch_label({}, { locale })}
+      // The `after` box widens the touch area without moving the text off the column's edge.
+      className="relative shrink-0 rounded-sm py-1 font-mono text-mono-sm text-muted-foreground transition-colors duration-150 ease-out outline-none after:absolute after:top-1/2 after:left-1/2 after:size-10 after:-translate-1/2 hover:text-foreground focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+    >
+      {locale.toUpperCase()}
+    </a>
   )
 }

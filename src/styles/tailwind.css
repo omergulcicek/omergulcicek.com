@@ -1,6 +1,25 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./project-covers.css";
+@import "./archive-covers.css";
+@import "./footer-forest.css";
+@import "./forest-animals.css";
+@import "./not-found.css";
+@import "./uses-cover.css";
+@import "./experiences-cover.css";
+@import "./post-thumbnails.css";
+@import "./archive-thumbnails.css";
+@import "./note-thumbnails.css";
+@import "./milestones.css";
+@import "./post-strips.css";
+@import "./book-shelf.css";
+@import "./post-content.css";
+@import "./post-gitscout-cards.css";
+
+/* Posts are texts; a word in one must not create a class. */
+@source not "../../content";
+@source not "../../scripts";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -34,16 +53,20 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
+
+  /* The site's own color: change it here and in `.dark`. */
+  --brand: oklch(0.52 0.19 258);
+  --brand-foreground: var(--background);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
+  --background: oklch(0.182 0 0);
   --foreground: oklch(0.985 0 0);
 
-  --card: oklch(0.205 0 0);
+  --card: oklch(0.225 0 0);
   --card-foreground: oklch(0.985 0 0);
 
-  --popover: oklch(0.205 0 0);
+  --popover: oklch(0.225 0 0);
   --popover-foreground: oklch(0.985 0 0);
 
   --primary: oklch(0.922 0 0);
@@ -63,7 +86,11 @@
 
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 18%);
-  --ring: oklch(0.556 0 0);
+  /* Drawn at half strength, which still has a contrast of 3:1. */
+  --ring: oklch(0.8 0 0);
+
+  --brand: oklch(0.65 0.19 255);
+  --brand-foreground: var(--background);
 }
 
 @theme inline {
@@ -95,6 +122,22 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+
+  /* Icon tiles of the profile links. */
+  --color-brand-github: oklch(0.21 0.002 17);
+  --color-brand-linkedin: oklch(0.51 0.16 255);
+
+  /* A star that is given; dark enough for the light button. */
+  --color-star: oklch(0.72 0.17 70);
+  /* The letters of a tier list, in the colors such lists usually have. */
+  --color-tier-s: oklch(0.72 0.14 20);
+  --color-tier-a: oklch(0.78 0.13 60);
+  --color-tier-b: oklch(0.86 0.14 100);
+  --color-tier-c: oklch(0.8 0.14 145);
+  --color-tier-foreground: oklch(0.145 0 0);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -102,18 +145,98 @@
 
   --font-inter: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter);
+  --font-mono: "Geist Mono Variable", "Geist Mono Fallback", ui-monospace, monospace;
+
+  /* `text-sm` for dates and counts in mono, which runs wider than Inter at the same size. */
+  --text-mono-sm: 0.8125rem;
+  --text-mono-sm--line-height: 1.25rem;
+  --text-mono-sm--letter-spacing: -0.02em;
+}
+
+/*
+ * The header's bottom line, shown only after the page has scrolled a little. Tied to the page
+ * scroll, so the header needs no scroll listener; without support the line stays hidden.
+ */
+@utility animate-header-line {
+  @supports (animation-timeline: scroll()) {
+    animation: header-line linear both;
+    animation-timeline: scroll(root);
+    animation-range: 24px 64px;
+  }
+}
+
+/*
+ * A row of equal dashes along the bottom of the parent, for an `::after`. `round` fits a whole
+ * number of them, and the extra width at the right hides the last gap, so both ends are dashes.
+ */
+@utility dashed-underline {
+  --dash: 3.5px;
+  --gap: 2.5px;
+
+  position: absolute;
+  inset-inline: 0 calc(-1 * var(--gap));
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--muted-foreground) 60%, transparent) var(--dash),
+      transparent 0
+    )
+    0 0 / calc(var(--dash) + var(--gap)) 100% round;
+  /* The tiles bleed a hairline of the next dash past the last gap. */
+  clip-path: inset(0 1px 0 0);
+}
+
+/* The same dashes as `dashed-underline`, thinner and fainter, for a line between two blocks. */
+@utility dashed-divider {
+  --dash: 3.5px;
+  --gap: 2.5px;
+
+  height: 1px;
+  margin-right: calc(-1 * var(--gap));
+  background: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--muted-foreground) 40%, transparent) var(--dash),
+      transparent 0
+    )
+    0 0 / calc(var(--dash) + var(--gap)) 100% round;
+  clip-path: inset(0 var(--gap) 0 0);
+}
+
+@keyframes header-line {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @layer base {
+  ::selection {
+    @apply bg-brand text-brand-foreground;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
 
+  /* The rings are shadows, which Windows' high contrast mode drops. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px;
+    }
+  }
+
   html {
-    @apply scroll-smooth;
+    /* Keeps the sticky header off the section a link scrolls to. */
+    @apply scroll-pt-20 scroll-smooth motion-reduce:scroll-auto;
   }
 
   body {
+    /* A long word breaks instead of widening the page, as with very large text on a phone. */
+    overflow-wrap: break-word;
     @apply bg-background text-foreground;
   }
 
@@ -123,6 +246,29 @@
   }
 }
 
+/*
+ * Ğ, ğ, İ, Ş, ş and ₺ alone, cut from the Latin Extended files (85 and 15 KB) that Turkish pages would
+ * load for them. They are small enough to be part of this file. It has to come after the fonts' own
+ * CSS: of two faces, the later one wins.
+ */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/inter-turkish.woff2") format("woff2");
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
+}
+
+@font-face {
+  font-family: "Geist Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/geist-mono-turkish.woff2") format("woff2");
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
+}
+
 /* Arial sized to Inter's metrics (the values next/font generates), so the swap does not move text. */
 @font-face {
   font-family: "Inter Fallback";
@@ -130,5 +276,14 @@
   size-adjust: 107.12%;
   ascent-override: 90.44%;
   descent-override: 22.52%;
+  line-gap-override: 0%;
+}
+
+/* Every glyph of these fonts is as wide as Geist Mono's (0.6em), so only the height needs matching. */
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono");
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
   line-gap-override: 0%;
 }

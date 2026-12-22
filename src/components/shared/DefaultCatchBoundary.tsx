@@ -17,8 +17,10 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
 
   return (
     <div className="mx-auto flex flex-1 flex-col items-center justify-center gap-4 px-6 py-24 text-center">
-      <h1 className="text-2xl font-semibold tracking-tight">{m.error_title()}</h1>
-      <p className="max-w-md text-sm text-muted-foreground">{m.error_description()}</p>
+      <h1 className="text-2xl font-medium tracking-tighter text-balance">{m.error_title()}</h1>
+      <p className="max-w-md leading-relaxed text-balance text-muted-foreground">
+        {m.error_description()}
+      </p>
       <div className="flex gap-3">
         <Button onClick={() => router.invalidate()}>{m.error_retry()}</Button>
         {isRoot ? (
