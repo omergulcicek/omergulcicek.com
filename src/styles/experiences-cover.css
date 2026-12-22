@@ -1,0 +1,134 @@
+/*
+ * The badge cover of the experiences page. All badges hang in place from the first frame; a light
+ * draft moves them now and then, and the mouse pushes the one it reaches. Both turn a badge around
+ * its peg. With `prefers-reduced-motion` they hang still.
+ */
+@layer components {
+  .badge {
+    pointer-events: none;
+    translate: var(--x) 35px;
+  }
+
+  .badge-clip {
+    translate: 0 var(--y);
+  }
+
+  .badge-card {
+    rotate: var(--tilt);
+  }
+
+  .badge-logo {
+    translate: 0 59px;
+  }
+
+  .badge-year {
+    font-family: var(--font-mono);
+  }
+
+  /* On the phone only the logos are readable, so they grow and the years go. */
+  @media (width < 40rem) {
+    .badge {
+      translate: calc(320px + (var(--x) - 320px) * 0.85) 35px;
+    }
+
+    .badge-card {
+      scale: 0.92;
+    }
+
+    .badge-logo {
+      translate: 0 68px;
+      scale: 1.3;
+    }
+
+    .badge-logos {
+      scale: 1.14;
+    }
+
+    .badge-year {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .badge-breeze {
+      animation: badge-breeze 16s linear calc(3s + var(--level) * 140ms) infinite;
+    }
+
+    .badge-nudge[data-nudged="true"] {
+      animation: badge-swing 3200ms linear;
+    }
+
+    .badge-cover[data-paused="true"] :is(.badge-breeze, .badge-nudge) {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* Each half swing takes the same time and goes about two thirds as far as the one before. */
+@keyframes badge-swing {
+  0%,
+  to {
+    rotate: 0deg;
+    animation-timing-function: ease-out;
+  }
+
+  7% {
+    rotate: 3.5deg;
+    animation-timing-function: ease-in-out;
+  }
+
+  21% {
+    rotate: -2.38deg;
+    animation-timing-function: ease-in-out;
+  }
+
+  35% {
+    rotate: 1.61deg;
+    animation-timing-function: ease-in-out;
+  }
+
+  49% {
+    rotate: -1.08deg;
+    animation-timing-function: ease-in-out;
+  }
+
+  63% {
+    rotate: 0.7deg;
+    animation-timing-function: ease-in-out;
+  }
+
+  77% {
+    rotate: -0.39deg;
+    animation-timing-function: ease-in-out;
+  }
+
+  90% {
+    rotate: 0.14deg;
+    animation-timing-function: ease-in-out;
+  }
+}
+
+/* A light draft, then a long rest. */
+@keyframes badge-breeze {
+  0%,
+  34%,
+  to {
+    rotate: 0deg;
+    animation-timing-function: ease-in-out;
+  }
+
+  8% {
+    rotate: 0.9deg;
+    animation-timing-function: ease-in-out;
+  }
+
+  17% {
+    rotate: -0.5deg;
+    animation-timing-function: ease-in-out;
+  }
+
+  26% {
+    rotate: 0.25deg;
+    animation-timing-function: ease-in-out;
+  }
+}
