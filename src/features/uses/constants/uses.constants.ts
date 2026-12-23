@@ -47,7 +47,7 @@ export const USES_SECTIONS: readonly UsesSection[] = [
         name: "Logitech G513",
         icon: KeyboardIcon,
         note: m.uses_keyboard_note,
-        href: "https://www.logitechg.com/tr-tr/shop/p/g513-backlit-mechanical-gaming-keyboard.920-009322"
+        href: "https://www.logitechg.com/en-us/shop/p/g513-backlit-mechanical-gaming-keyboard"
       },
       {
         name: "Logitech G703 HERO",
