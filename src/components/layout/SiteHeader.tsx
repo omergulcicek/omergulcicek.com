@@ -1,3 +1,5 @@
+import type { ReactNode } from "react"
+
 import { Link } from "@tanstack/react-router"
 
 import { MAIN_CONTENT_ID } from "@/constants/site-nav.constants"
@@ -10,7 +12,12 @@ import { SiteNav } from "@/components/layout/SiteNav"
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher"
 import * as m from "@/paraglide/messages.js"
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  /** The search button. The root passes it in, since it reads every feature. */
+  search?: ReactNode
+}
+
+export function SiteHeader({ search }: SiteHeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-md">
       <a
@@ -39,6 +46,7 @@ export function SiteHeader() {
         {/* The narrow gaps let the whole row fit on a 375px screen. */}
         <div className="flex min-w-0 items-center gap-3 sm:gap-6">
           <SiteNav />
+          {search}
           <LanguageSwitcher />
         </div>
       </div>

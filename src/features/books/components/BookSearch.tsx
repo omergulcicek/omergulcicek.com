@@ -28,11 +28,12 @@ export function BookSearch({ count }: BookSearchProps) {
   // The URL follows a moment after each key, too late to hold the text being typed.
   const [text, setText] = useState(q)
 
-  // Back and forward change the URL without going through the input.
+  // Back, forward and the site search change the URL without going through the input, which only
+  // replaces it.
   useEffect(
     () =>
       router.history.subscribe(({ location, action }) => {
-        if (action.type === "PUSH" || action.type === "REPLACE") return
+        if (action.type === "REPLACE") return
         const value = router.options.parseSearch(location.search)["q"]
         setText(value === undefined ? "" : String(value))
       }),

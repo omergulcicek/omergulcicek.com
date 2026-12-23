@@ -16,6 +16,7 @@ import { GoogleAnalytics } from "@/components/shared/GoogleAnalytics"
 import { NotFound } from "@/components/shared/NotFound"
 import { RouteAnnouncer } from "@/components/shared/RouteAnnouncer"
 import { getLocale } from "@/paraglide/runtime.js"
+import { SiteSearch } from "@/routes/-SiteSearch"
 
 interface RouterContext {
   queryClient: QueryClient
@@ -64,7 +65,7 @@ function RootComponent() {
     <>
       <GoogleAnalytics />
       <RouteAnnouncer />
-      <SiteHeader />
+      <SiteHeader search={<SiteSearch />} />
       <Outlet />
       <SiteFooter />
     </>
