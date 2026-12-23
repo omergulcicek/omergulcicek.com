@@ -1,6 +1,7 @@
+import { toSearchText } from "@/helpers/to-search-text"
+
 import { BOOK_GENRES } from "@/features/books/constants/book-genres.constants"
 import { BOOK_SHELVES } from "@/features/books/constants/book-shelves.constants"
-import { toSearchText } from "@/features/books/helpers/to-search-text"
 import type { Book } from "@/features/books/schemas/book.schema"
 
 type BookFilter = {
