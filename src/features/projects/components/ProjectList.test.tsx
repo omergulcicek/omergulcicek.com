@@ -2,7 +2,7 @@ import { act, fireEvent, screen, within } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { ProjectList } from "@/features/projects/components/ProjectList"
-import { ALL_PROJECTS } from "@/features/projects/constants/projects.constants"
+import { ALL_PROJECTS, FEATURED_PROJECTS } from "@/features/projects/constants/projects.constants"
 import { renderWithProviders } from "@/test/render"
 
 let scrollIntoView: (indexes: number[]) => void
@@ -167,23 +167,23 @@ describe("ProjectList", () => {
 })
 
 describe("ProjectList with every project", () => {
-  it("adds the newer projects after the featured projects", () => {
+  it("leaves out the projects that are not public yet", () => {
     renderWithProviders(<ProjectList projects={ALL_PROJECTS} titleAs="h2" />)
 
     const titles = screen.getAllByRole("heading", { level: 2 }).map((title) => title.textContent)
     expect(titles).toEqual([
       expect.stringMatching(/^Gitscout/),
       expect.stringMatching(/^ViraStack/),
-      expect.stringMatching(/^Takvim/),
-      expect.stringMatching(/^Pokémon/),
-      expect.stringMatching(/^Arasta/),
-      expect.stringMatching(/^Readme Manual/)
+      expect.stringMatching(/^Takvim/)
     ])
   })
 
   it("gives every third card the full width, and a last one that would stand alone in its row", () => {
-    const wideCards = (projects: typeof ALL_PROJECTS) => {
-      const { unmount } = renderWithProviders(<ProjectList projects={projects} />)
+    const six = ["1", "2"].flatMap((round) =>
+      FEATURED_PROJECTS.map((project) => ({ ...project, id: `${project.id}-${round}` }))
+    )
+    const wideCards = (count: number) => {
+      const { unmount } = renderWithProviders(<ProjectList projects={six.slice(0, count)} />)
       const wide = screen
         .getAllByRole("listitem")
         .flatMap((item, index) => (item.className.includes("col-span-2") ? [index] : []))
@@ -191,42 +191,8 @@ describe("ProjectList with every project", () => {
       return wide
     }
 
-    expect(wideCards(ALL_PROJECTS.slice(0, 6))).toEqual([0, 3])
-    expect(wideCards(ALL_PROJECTS.slice(0, 5))).toEqual([0, 3, 4])
-    expect(wideCards(ALL_PROJECTS.slice(0, 3))).toEqual([0])
-  })
-
-  it("links the new projects to their repositories", () => {
-    renderWithProviders(<ProjectList projects={ALL_PROJECTS} />)
-
-    expect(
-      cards()
-        .slice(3)
-        .map((link) => link.getAttribute("href"))
-    ).toEqual([
-      "https://github.com/omergulcicek/pokemon",
-      "https://github.com/omergulcicek/arasta",
-      "https://github.com/omergulcicek/readme-manual"
-    ])
-  })
-
-  it("plays the new covers in turn and starts them over on hover", () => {
-    renderWithProviders(<ProjectList projects={ALL_PROJECTS} />)
-    wait(OPENING_DELAY_MS)
-    scrollIntoView([4, 5])
-    const arasta = screen.getByRole("link", { name: /^Arasta/ })
-    const manual = screen.getByRole("link", { name: /^Readme Manual/ })
-    expect(arasta).toHaveAttribute("data-playing", "true")
-
-    // Arasta takes 2300 ms, then half a second passes.
-    wait(2799)
-    expect(manual).toHaveAttribute("data-playing", "false")
-    wait(1)
-    expect(manual).toHaveAttribute("data-playing", "true")
-
-    fireEvent.pointerEnter(arasta, { pointerType: "mouse" })
-    expect(arasta).toHaveAttribute("data-playing", "false")
-    wait(850)
-    expect(arasta).toHaveAttribute("data-playing", "true")
+    expect(wideCards(6)).toEqual([0, 3])
+    expect(wideCards(5)).toEqual([0, 3, 4])
+    expect(wideCards(3)).toEqual([0])
   })
 })
