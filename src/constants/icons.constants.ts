@@ -1,5 +1,9 @@
-/** Browsers keep favicons for a long time: raise the version whenever the image changes. */
-const VERSION = 2
+/**
+ * The portrait `a012114270105500023002` of Portre: only the face in the small icons and the header,
+ * with the shoulders in the big ones. Browsers keep favicons for a long time: raise the version
+ * whenever the image changes.
+ */
+const VERSION = 3
 
 export const ICONS = {
   ico: `/favicon.ico?v=${VERSION}`,

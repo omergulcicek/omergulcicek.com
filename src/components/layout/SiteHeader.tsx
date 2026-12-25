@@ -5,7 +5,7 @@ import { Link } from "@tanstack/react-router"
 import { MAIN_CONTENT_ID } from "@/constants/site-nav.constants"
 import { siteConfig } from "@/config/site.config"
 
-import avatar from "@/assets/avatar.webp"
+import avatar from "@/assets/avatar.svg"
 import { getLangParam } from "@/helpers/localized-url"
 
 import { SiteNav } from "@/components/layout/SiteNav"
