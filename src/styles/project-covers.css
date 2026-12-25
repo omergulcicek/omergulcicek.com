@@ -24,6 +24,22 @@
   initial-value: 0;
 }
 
+/* Gitscout's typeface, with only the letters that its cover needs. */
+@font-face {
+  font-family: "Oxanium Cover";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/oxanium-cover.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Oxanium Cover";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/oxanium-cover-ext.woff2") format("woff2");
+  unicode-range: U+0130, U+015F;
+}
+
 @layer components {
   .project-card {
     --on: 0;
@@ -65,10 +81,10 @@
     overflow: hidden;
   }
 
-  /* ---------- Gitscout: contributions fly up and build the card (`use-gitscout-scene.ts`) ---------- */
+  /* ---------- Gitscout: the mascot builds a card and climbs its tiers (`use-gitscout-scene.ts`) ---------- */
 
   .gitscout-cover {
-    background: oklch(0.165 0.006 85);
+    background: #121110;
     color: oklch(0.95 0.01 85);
     font-size: 2.5cqh;
     perspective: 63em;
@@ -76,17 +92,125 @@
     > canvas {
       position: absolute;
       inset: 0;
-      z-index: 2;
       width: 100%;
       height: 100%;
     }
   }
 
+  /* One pixel of the picture is half an `em`, so it stands on the same grid as the mascot. */
+  .gitscout-sky {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 88em;
+    max-width: none;
+    height: 40em;
+    margin-left: -44em;
+    image-rendering: pixelated;
+  }
+
+  .gitscout-words,
+  .gitscout-versus,
+  .gitscout-step {
+    font-family: "Oxanium Cover", var(--font-sans);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .gitscout-words {
+    position: absolute;
+    top: 0.85em;
+    left: 0;
+    width: 100%;
+    font-size: 4.4em;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  .gitscout-versus {
+    position: absolute;
+    top: 3.55em;
+    left: 50%;
+    width: 2em;
+    margin-left: -1em;
+    color: #edc04a;
+    font-size: 4.4em;
+    opacity: 0;
+    text-align: center;
+  }
+
+  .gitscout-mascot {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 6em;
+    height: 6em;
+    margin-left: -3em;
+    transform: translateY(-4em);
+    transform-origin: 50% 100%;
+  }
+
+  .gitscout-step {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6em;
+    width: 6.1em;
+    padding-top: 1.4em;
+    border-top: 0.5em solid var(--step-edge);
+    background: #1f1d1a;
+    color: var(--step-fill);
+    transform: translateY(101%);
+
+    > span {
+      font-size: 1.65em;
+    }
+
+    > small {
+      font-size: 1.35em;
+      opacity: 0.75;
+    }
+
+    &[data-lit="true"] {
+      background: var(--step-fill);
+      color: var(--step-ink);
+    }
+
+    &[data-tier="bronze"] {
+      --step-fill: #e6b48a;
+      --step-edge: #ffe6d0;
+      --step-ink: #2b1406;
+    }
+
+    &[data-tier="silver"] {
+      --step-fill: #cfd5dc;
+      --step-edge: #fff;
+      --step-ink: #161b22;
+    }
+
+    &[data-tier="gold"] {
+      --step-fill: #edc04a;
+      --step-edge: #ffeaa0;
+      --step-ink: #241900;
+    }
+
+    /* Black and gold, like Gitscout's icon cards. */
+    &[data-tier="icon"] {
+      --step-fill: #f3d27a;
+      --step-edge: #f3d27a;
+      background: #141416;
+      box-shadow: inset 0 0 0 0.16em #f3d27a;
+    }
+  }
+
   .gitscout-search {
     position: absolute;
-    top: 9em;
+    /* Its own `em` is 1.6 of the cover's. */
+    bottom: 12.625em;
     left: 50%;
-    z-index: 3;
     display: flex;
     align-items: center;
     gap: 0.7em;
@@ -94,10 +218,10 @@
     height: 3.6em;
     margin-left: -11em;
     padding: 0 0.6em 0 1em;
-    border-radius: 1em;
+    border-radius: 0.8em;
     background: oklch(0.225 0.006 85);
     box-shadow:
-      0 0 0 0.07em oklch(1 0 0 / 0.12),
+      0 0 0 0.07em oklch(1 0 0 / 0.14),
       0 0.8em 2em oklch(0 0 0 / 0.3);
     font-size: 1.6em;
     font-weight: 500;
@@ -114,56 +238,74 @@
     background: oklch(0.86 0.13 90);
   }
 
+  /* Gitscout's pixel button: one block is missing at each corner. */
   .gitscout-submit {
+    --block: 0.2em;
     display: grid;
     place-items: center;
-    width: 2.4em;
+    width: 2.6em;
     height: 2.4em;
     margin-left: auto;
-    border-radius: 0.65em;
-    background: linear-gradient(#fde68a, #e6b843);
-    color: #2e2100;
+    background: linear-gradient(
+      #ffeaa0 0.14em,
+      #edc04a 0.14em calc(100% - 0.22em),
+      #96690d calc(100% - 0.22em)
+    );
+    clip-path: polygon(
+      var(--block) 0,
+      calc(100% - var(--block)) 0,
+      calc(100% - var(--block)) var(--block),
+      100% var(--block),
+      100% calc(100% - var(--block)),
+      calc(100% - var(--block)) calc(100% - var(--block)),
+      calc(100% - var(--block)) 100%,
+      var(--block) 100%,
+      var(--block) calc(100% - var(--block)),
+      0 calc(100% - var(--block)),
+      0 var(--block),
+      var(--block) var(--block)
+    );
+    color: #241900;
   }
 
   .gitscout-card {
     position: absolute;
     top: 50%;
     left: 50%;
-    z-index: 1;
     width: 18em;
     height: 27em;
     margin: -13.5em 0 0 -9em;
+    border-radius: 1.575em;
+    box-shadow: 0 1.5em 3em oklch(0 0 0 / 0.5);
     opacity: 0;
   }
 
-  .gitscout-card-front {
-    --ink: #2b1406;
-
+  .gitscout-card-photo {
     position: absolute;
-    inset: 0;
-    overflow: hidden;
-    border-radius: 1.46em;
-    box-shadow: 0 1.5em 3em oklch(0 0 0 / 0.5);
+    inset: 0 0 auto;
+    width: 100%;
+    border-radius: 1.575em 1.575em 0 0;
+  }
 
-    > img,
-    > svg {
+  /* As large as the faces: the plate and the skyline reach 10 of the card's 320 pixels past it. */
+  .gitscout-card-art {
+    position: absolute;
+    inset: -0.5625em;
+
+    > *,
+    img,
+    svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
     }
-
-    > svg {
-      fill: var(--ink);
-    }
   }
 
-  .gitscout-cover[data-tier="silver"] .gitscout-card-front {
-    --ink: #161b22;
-  }
-
-  .gitscout-cover[data-tier="gold"] .gitscout-card-front {
-    --ink: #2e2100;
+  /* The light stays on the card itself. */
+  .gitscout-card-light {
+    overflow: hidden;
+    clip-path: inset(0.5625em round 1.575em);
   }
 
   /* The bright line that turns bronze into silver, and silver into gold. */
@@ -185,49 +327,16 @@
     transform: translateX(-100%);
   }
 
-  .gitscout-tier {
+  /* As large as the card with its plate and skyline. */
+  .gitscout-rival {
     position: absolute;
     top: 50%;
-    width: calc((100% - 18em) / 2);
-    font-size: 1em;
+    left: 50%;
+    width: 19.125em;
+    max-width: none;
+    height: 28.125em;
+    margin: -14.0625em 0 0 -9.5625em;
     opacity: 0;
-    translate: 0 -50%;
-
-    > span {
-      display: block;
-      background: linear-gradient(var(--tier-light), var(--tier-dark));
-      background-clip: text;
-      color: transparent;
-      font-size: 4em;
-      font-weight: 700;
-      letter-spacing: -0.045em;
-      line-height: 1.3;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    &[data-side="start"] {
-      left: 0;
-    }
-
-    &[data-side="end"] {
-      right: 0;
-    }
-
-    &[data-tier="bronze"] {
-      --tier-light: #f7d6b5;
-      --tier-dark: #b87443;
-    }
-
-    &[data-tier="silver"] {
-      --tier-light: #f4f6f9;
-      --tier-dark: #98a2b0;
-    }
-
-    &[data-tier="gold"] {
-      --tier-light: #fff1b3;
-      --tier-dark: #d9a92f;
-    }
   }
 
   /* ---------- ViraStack: the mark, and the products behind it ---------- */

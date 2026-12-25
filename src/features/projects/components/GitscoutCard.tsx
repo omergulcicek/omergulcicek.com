@@ -2,38 +2,66 @@ import bronzeEn from "@/assets/gitscout-bronze-en.webp"
 import bronzeTr from "@/assets/gitscout-bronze-tr.webp"
 import goldEn from "@/assets/gitscout-gold-en.webp"
 import goldTr from "@/assets/gitscout-gold-tr.webp"
+import photo from "@/assets/gitscout-photo.webp"
 import silverEn from "@/assets/gitscout-silver-en.webp"
 import silverTr from "@/assets/gitscout-silver-tr.webp"
 
+import {
+  CARD_VIEW_BOX,
+  MASCOT,
+  TIER_COLORS
+} from "@/features/projects/constants/gitscout-card.constants"
+import type { CardTier } from "@/features/projects/helpers/gitscout-timeline"
 import { getLocale } from "@/paraglide/runtime.js"
 import type { Locale } from "@/paraglide/runtime.js"
 
-/** The owner's card in each tier, drawn by Gitscout's own card renderer with the numbers left out. */
-const FACES: Record<Locale, { bronze: string; silver: string; gold: string }> = {
+/**
+ * The owner's 2027 card in each tier, drawn by Gitscout's own card renderer. The photo, the numbers and the
+ * skyline are left out: the first is the same in every tier, and the others move.
+ */
+const FACES: Record<Locale, Record<CardTier, string>> = {
   tr: { bronze: bronzeTr, silver: silverTr, gold: goldTr },
   en: { bronze: bronzeEn, silver: silverEn, gold: goldEn }
 }
 
-const IMAGE = { alt: "", width: 480, height: 720 }
+const TIERS: readonly CardTier[] = ["bronze", "silver", "gold"]
 const DIGITS = [0, 1]
 const STATS = [0, 1, 2, 3, 4, 5]
+/** Strokes of these widths add up to the soft shadow on the photo. */
+const SHADOW = [9, 6, 3]
 
-/** The numbers sit on the card's own 320 × 480 grid. `useGitscoutScene` moves the card and counts them up. */
+/** The parts lie on the card's own 320 × 480 grid. `useGitscoutScene` moves the card, its year and its numbers. */
 export function GitscoutCard() {
   const faces = FACES[getLocale()]
 
   return (
     <div data-part="card" className="gitscout-card">
-      <div className="gitscout-card-front">
-        <img src={faces.bronze} {...IMAGE} />
-        <img src={faces.silver} {...IMAGE} data-part="silver" />
-        <img src={faces.gold} {...IMAGE} data-part="gold" />
-        <svg viewBox="0 0 320 480">
+      <img src={photo} alt="" width={460} height={460} className="gitscout-card-photo" />
+      <div className="gitscout-card-art">
+        <svg viewBox={CARD_VIEW_BOX} fill="none" stroke="#000" strokeOpacity={0.12}>
+          {SHADOW.map((width) => (
+            <path key={width} data-part="relief" strokeWidth={width} />
+          ))}
+        </svg>
+        {TIERS.map((tier) => (
+          <div key={tier} data-part={tier}>
+            <img src={faces[tier]} alt="" width={680} height={1000} />
+            <svg viewBox={CARD_VIEW_BOX} fill={TIER_COLORS[tier].edge}>
+              <path data-part="ground" fill={TIER_COLORS[tier].ground} />
+              <path data-part="edges" />
+              <g data-part="mascot">
+                <path d={MASCOT.halo} />
+                <path d={MASCOT.body} fill={TIER_COLORS[tier].ink} />
+              </g>
+            </svg>
+          </div>
+        ))}
+        <svg viewBox={CARD_VIEW_BOX} data-part="numbers">
           {DIGITS.map((digit) => (
             <path
               key={digit}
               data-part="rating"
-              transform={`translate(${28 + digit * 34} 24.3) scale(0.6)`}
+              transform={`translate(${12 + digit * 23.67} 42.9) scale(0.44)`}
             />
           ))}
           {STATS.map((stat) =>
@@ -41,13 +69,15 @@ export function GitscoutCard() {
               <path
                 key={`${stat}-${digit}`}
                 data-part="stat"
-                transform={`translate(${28 + stat * 48.24 + digit * 11.4} 393.5) scale(0.19)`}
+                transform={`translate(${22 + stat * 50.16 + digit * 12.14} 402) scale(0.21)`}
               />
             ))
           )}
         </svg>
-        <span data-part="wipe" className="gitscout-card-wipe" />
-        <span data-part="sheen" className="gitscout-card-sheen" />
+        <span className="gitscout-card-light">
+          <span data-part="wipe" className="gitscout-card-wipe" />
+          <span data-part="sheen" className="gitscout-card-sheen" />
+        </span>
       </div>
     </div>
   )

@@ -128,8 +128,8 @@ describe("ProjectList", () => {
 
     wait(800)
     expect(virastack).toHaveAttribute("data-resting", "true")
-    // Gitscout takes 4600 ms, then half a second passes: it is Takvim's turn.
-    wait(4299)
+    // Gitscout takes 6200 ms, then half a second passes: it is Takvim's turn.
+    wait(5899)
     expect(playing()).toEqual([true, true, false])
     wait(1)
     expect(playing()).toEqual([true, true, true])
@@ -154,7 +154,7 @@ describe("ProjectList", () => {
     expect(playing()[0]).toBe(true)
 
     expect(gitscout).toHaveAttribute("data-resting", "false")
-    wait(4600)
+    wait(6200)
     expect(gitscout).toHaveAttribute("data-resting", "true")
     fireEvent.pointerEnter(gitscout, { pointerType: "touch" })
     expect(playing()[0]).toBe(true)
