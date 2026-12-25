@@ -591,6 +591,65 @@ html:not([data-entered]) main[data-enter] > :first-child > :has([data-page-rail]
   }
 }
 
+/* GitscoutFlow plays once on load: the username types, the card rises, then the features. */
+@media (prefers-reduced-motion: no-preference) {
+  .gs-flow-typed {
+    animation: gs-flow-type 1100ms steps(12, end) 300ms backwards;
+  }
+
+  .gs-flow-caret {
+    animation: gs-flow-blink 1s step-end infinite;
+  }
+
+  .gs-flow-card {
+    animation: gs-flow-rise 500ms cubic-bezier(0.23, 1, 0.32, 1) 1600ms backwards;
+  }
+
+  /* The card's light sweeps once it has risen, not while it is still hidden. */
+  .gs-flow .gs-card-glare {
+    animation-delay: 2000ms;
+  }
+
+  .gs-flow-feature {
+    animation: gs-flow-rise 400ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+
+  .gs-flow-feature:nth-child(1) {
+    animation-delay: 2300ms;
+  }
+
+  .gs-flow-feature:nth-child(2) {
+    animation-delay: 2450ms;
+  }
+
+  .gs-flow-feature:nth-child(3) {
+    animation-delay: 2600ms;
+  }
+}
+
+@keyframes gs-flow-type {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 12ch;
+  }
+}
+
+@keyframes gs-flow-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes gs-flow-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
 @keyframes gs-glare-sweep {
   0% {
     --card-mx: -20%;

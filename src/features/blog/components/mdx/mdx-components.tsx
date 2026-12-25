@@ -16,6 +16,7 @@ import { MdxChatGroup } from "@/features/blog/components/mdx/MdxChatGroup"
 import { MdxChatMessage } from "@/features/blog/components/mdx/MdxChatMessage"
 import { MdxChatSystem } from "@/features/blog/components/mdx/MdxChatSystem"
 import { MdxEqualColumns } from "@/features/blog/components/mdx/MdxEqualColumns"
+import { MdxGitscoutFlow } from "@/features/blog/components/mdx/MdxGitscoutFlow"
 import { MdxHeadingIcon } from "@/features/blog/components/mdx/MdxHeadingIcon"
 import { MdxImageStrip } from "@/features/blog/components/mdx/MdxImageStrip"
 import { MdxIsland } from "@/features/blog/components/mdx/MdxIsland"
@@ -75,6 +76,7 @@ export function getMdxComponents(locale: Locale, getImageSize: GetImageSize) {
     ChatMessage: MdxChatMessage,
     ChatSystem: MdxChatSystem,
     SeasonCard: () => <MdxSeasonCard locale={locale} />,
+    GitscoutFlow: () => <MdxGitscoutFlow locale={locale} />,
     Lineup: (props: Omit<ComponentProps<typeof MdxLineup>, "hasImage">) => (
       <MdxLineup {...props} hasImage={(src) => getImageSize(src) !== null} />
     ),
