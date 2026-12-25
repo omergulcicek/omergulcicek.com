@@ -14,7 +14,7 @@ import * as m from "@/paraglide/messages.js"
 import { getLocale } from "@/paraglide/runtime.js"
 
 const TIER_LABELS: Record<(typeof STEPS)[number]["tier"], { name: () => string; range: string }> = {
-  bronze: { name: () => m.project_gitscout_bronze(), range: "0-64" },
+  bronze: { name: () => m.project_gitscout_bronze(), range: "30-64" },
   silver: { name: () => m.project_gitscout_silver(), range: "65-74" },
   gold: { name: () => m.project_gitscout_gold(), range: "75-89" },
   icon: { name: () => m.project_gitscout_icon(), range: "90+" }

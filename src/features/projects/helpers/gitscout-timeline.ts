@@ -26,6 +26,8 @@ export type CardTier = "bronze" | "silver" | "gold"
 const RATING = 80
 const STATS = [89, 78, 70, 70, 83, 85]
 
+/** Where bronze begins: no card is rated lower. */
+const LOWEST_RATING = 30
 /** The rating at which silver and gold begin. */
 const TIER_STARTS = [65, 75]
 const WIPE = 0.32
@@ -36,7 +38,7 @@ const COUNT_END = 3.4
 const ratingAt = (time: number) =>
   Math.round(
     keyframes(time, [
-      [COUNT_START, 0],
+      [COUNT_START, LOWEST_RATING],
       [2, 64, linear],
       [2.8, 74, linear],
       [COUNT_END, RATING, easeOut]
