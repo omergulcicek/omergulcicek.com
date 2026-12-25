@@ -77,6 +77,8 @@ export default [
     }
   },
   {
+    // tanstackConfig registers its plugins for these files only; a global block cannot use them.
+    files: ["**/*.{js,ts,tsx}"],
     rules: {
       "import/no-cycle": "off",
       "import/order": "off",
@@ -99,7 +101,8 @@ export default [
       "src/paraglide/**",
       "dist/**",
       ".tanstack/**",
-      ".output/**"
+      ".output/**",
+      "docs/**"
     ]
   }
 ]
