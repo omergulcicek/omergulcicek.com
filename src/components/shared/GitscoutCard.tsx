@@ -9,6 +9,8 @@ type GitscoutCardProps = {
   locale: Locale
   /** For a card above the fold: its photo loads right away. */
   priority?: boolean
+  /** Shows the tier label in the top right corner. */
+  showTier?: boolean
 }
 
 /**
@@ -16,7 +18,7 @@ type GitscoutCardProps = {
  * the pointer and its light follows. One sweep of light runs when it mounts, so touch screens,
  * which have no hover, see the finish too.
  */
-export function GitscoutCard({ locale, priority = false }: GitscoutCardProps) {
+export function GitscoutCard({ locale, priority = false, showTier = true }: GitscoutCardProps) {
   const tiltRef = useCardTilt<HTMLDivElement>()
 
   return (
@@ -27,6 +29,7 @@ export function GitscoutCard({ locale, priority = false }: GitscoutCardProps) {
             locale={locale}
             variant="new"
             priority={priority}
+            chip={showTier ? undefined : null}
             identity={
               <>
                 <p className="flex items-center gap-1.5 text-xl leading-tight font-semibold">

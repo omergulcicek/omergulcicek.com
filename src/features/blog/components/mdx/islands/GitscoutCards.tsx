@@ -62,7 +62,7 @@ export function GitscoutCards({ locale }: GitscoutCardsProps) {
         </figure>
 
         <figure className="gs-card-size flex flex-col items-center gap-3">
-          <GitscoutCard locale={locale} />
+          <GitscoutCard locale={locale} showTier={false} />
           <figcaption className="text-sm text-muted-foreground">
             {m.gitscout_after({}, { locale })}
           </figcaption>

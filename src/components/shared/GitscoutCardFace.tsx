@@ -8,7 +8,7 @@ type GitscoutCardFaceProps = {
   variant: "old" | "new" | "new-year"
   /** For a card above the fold: its photo loads right away. */
   priority?: boolean
-  /** The label in the top right corner; the tier by default. */
+  /** The label in the top right corner; the tier when left out, none when `null`. */
   chip?: ReactNode
   /** Drawn behind the text, over the dotted texture. */
   decorations?: ReactNode
@@ -80,9 +80,11 @@ export function GitscoutCardFace({
             </span>
             <TurkishFlag />
           </div>
-          <span className="gs-card-chip inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase">
-            {chip ?? m.gitscout_gold({}, { locale })}
-          </span>
+          {chip === null ? null : (
+            <span className="gs-card-chip inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase">
+              {chip ?? m.gitscout_gold({}, { locale })}
+            </span>
+          )}
         </div>
 
         <div className="relative mt-3 flex h-38.5 shrink-0 justify-center">
