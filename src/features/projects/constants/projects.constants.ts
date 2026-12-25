@@ -10,12 +10,13 @@ import type { Project } from "@/features/projects/types/project.types"
 import * as m from "@/paraglide/messages.js"
 
 /**
- * Projects that are not public yet. Each one stays off the whole site, its search and llms.txt
- * until its switch is `true`; its card then links to its `href` below, so check that first.
+ * Projects that are not public yet: only `pnpm dev` shows them, and every build leaves them out of
+ * the pages, the search and llms.txt. Set one to `true` to publish it; its card links to its `href`
+ * below, so check that first.
  */
-const SHOW_POKEMON = false as boolean
-const SHOW_ARASTA = false as boolean
-const SHOW_README_MANUAL = false as boolean
+const SHOW_POKEMON = import.meta.env.DEV
+const SHOW_ARASTA = import.meta.env.DEV
+const SHOW_README_MANUAL = import.meta.env.DEV
 
 /** The projects on the home page. The first one gets the full width, as every third one does. */
 export const FEATURED_PROJECTS: readonly Project[] = [

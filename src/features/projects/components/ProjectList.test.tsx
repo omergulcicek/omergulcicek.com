@@ -2,7 +2,7 @@ import { act, fireEvent, screen, within } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { ProjectList } from "@/features/projects/components/ProjectList"
-import { ALL_PROJECTS, FEATURED_PROJECTS } from "@/features/projects/constants/projects.constants"
+import { FEATURED_PROJECTS } from "@/features/projects/constants/projects.constants"
 import { renderWithProviders } from "@/test/render"
 
 let scrollIntoView: (indexes: number[]) => void
@@ -52,6 +52,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers()
   vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
   vi.restoreAllMocks()
 })
 
@@ -167,15 +168,17 @@ describe("ProjectList", () => {
 })
 
 describe("ProjectList with every project", () => {
-  it("leaves out the projects that are not public yet", () => {
-    renderWithProviders(<ProjectList projects={ALL_PROJECTS} titleAs="h2" />)
+  it.each([
+    ["shows the projects that are not public yet in development", true, 6],
+    ["leaves them out of a build", false, 3]
+  ])("%s", async (_, isDev, count) => {
+    vi.stubEnv("DEV", isDev)
+    vi.resetModules()
+    const { ALL_PROJECTS } = await import("@/features/projects/constants/projects.constants")
 
-    const titles = screen.getAllByRole("heading", { level: 2 }).map((title) => title.textContent)
-    expect(titles).toEqual([
-      expect.stringMatching(/^Gitscout/),
-      expect.stringMatching(/^ViraStack/),
-      expect.stringMatching(/^Takvim/)
-    ])
+    expect(ALL_PROJECTS.map(({ id }) => id)).toEqual(
+      ["gitscout", "virastack", "calendar", "pokemon", "arasta", "readme-manual"].slice(0, count)
+    )
   })
 
   it("gives every third card the full width, and a last one that would stand alone in its row", () => {
