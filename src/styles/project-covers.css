@@ -961,6 +961,12 @@
 
   /* ---------- Motion ---------- */
 
+  /* ---------- Portre: a wall of portraits (`use-portre-scene.ts`) ---------- */
+
+  .portre-cover {
+    background: #211a27;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .calendar-subscribe-before,
     .calendar-subscribe-after {

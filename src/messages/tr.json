@@ -68,6 +68,7 @@
   "projects_opens_new_tab": "yeni sekmede açılır",
   "project_gitscout_description": "GitHub profilini geliştirici kartına çeviren açık kaynak uygulama.",
   "project_virastack_description": "Frontend geliştiriciler için açık kaynak araçlar ve ücretsiz rehberler.",
+  "project_portre_description": "Göz kırpan, imleci izleyen kendi avatarını oluşturduğun ücretsiz site.",
   "project_arasta_description": "Herkesin 25 türden birini seçip kendi dükkânını açtığı küçük bir şehir.",
   "project_arasta_empty_lot": "Boş dükkân",
   "project_readme_manual_description": "Kurulum komutlarını yazısız bir montaj kılavuzuna çeviren ücretsiz araç.",

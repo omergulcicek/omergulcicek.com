@@ -2,10 +2,12 @@ import { ArastaCover } from "@/features/projects/components/ArastaCover"
 import { CalendarCover } from "@/features/projects/components/CalendarCover"
 import { GitscoutCover } from "@/features/projects/components/GitscoutCover"
 import { PokemonCover } from "@/features/projects/components/PokemonCover"
+import { PortreCover } from "@/features/projects/components/PortreCover"
 import { ReadmeManualCover } from "@/features/projects/components/ReadmeManualCover"
 import { ViraStackCover } from "@/features/projects/components/ViraStackCover"
 import { SCENE } from "@/features/projects/helpers/gitscout-timeline"
 import { POKEMON_SCENE } from "@/features/projects/helpers/pokemon-timeline"
+import { PORTRE_SCENE } from "@/features/projects/helpers/portre-timeline"
 import type { Project } from "@/features/projects/types/project.types"
 import * as m from "@/paraglide/messages.js"
 
@@ -14,11 +16,12 @@ import * as m from "@/paraglide/messages.js"
  * the pages, the search and llms.txt. Set one to `true` to publish it; its card links to its `href`
  * below, so check that first.
  */
-const SHOW_POKEMON = import.meta.env.DEV
 const SHOW_ARASTA = import.meta.env.DEV
+const SHOW_PORTRE = import.meta.env.DEV
+const SHOW_POKEMON = import.meta.env.DEV
 const SHOW_README_MANUAL = import.meta.env.DEV
 
-/** The projects on the home page. The first one gets the full width, as every third one does. */
+/** The projects on the home page. The first one gets the full width. */
 export const FEATURED_PROJECTS: readonly Project[] = [
   {
     id: "gitscout",
@@ -46,21 +49,12 @@ export const FEATURED_PROJECTS: readonly Project[] = [
   }
 ]
 
-/** The projects page: the featured ones, then the newer ones. */
+/**
+ * The projects page: the featured ones, then the newer ones. Each pair shares a row: Arasta and Portre,
+ * then Pokémon and Readme Manual.
+ */
 export const ALL_PROJECTS: readonly Project[] = [
   ...FEATURED_PROJECTS,
-  ...(SHOW_POKEMON
-    ? [
-        {
-          id: "pokemon",
-          title: () => "Pokémon",
-          description: () => m.project_pokemon_description(),
-          href: "https://github.com/omergulcicek/pokemon",
-          cover: PokemonCover,
-          duration: POKEMON_SCENE.end * 1000
-        }
-      ]
-    : []),
   ...(SHOW_ARASTA
     ? [
         {
@@ -70,6 +64,30 @@ export const ALL_PROJECTS: readonly Project[] = [
           href: "https://github.com/omergulcicek/arasta",
           cover: ArastaCover,
           duration: 2300
+        }
+      ]
+    : []),
+  ...(SHOW_PORTRE
+    ? [
+        {
+          id: "portre",
+          title: () => "Portre",
+          description: () => m.project_portre_description(),
+          href: "https://github.com/omergulcicek/portre",
+          cover: PortreCover,
+          duration: PORTRE_SCENE.end * 1000
+        }
+      ]
+    : []),
+  ...(SHOW_POKEMON
+    ? [
+        {
+          id: "pokemon",
+          title: () => "Pokémon",
+          description: () => m.project_pokemon_description(),
+          href: "https://github.com/omergulcicek/pokemon",
+          cover: PokemonCover,
+          duration: POKEMON_SCENE.end * 1000
         }
       ]
     : []),

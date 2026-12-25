@@ -169,7 +169,7 @@ describe("ProjectList", () => {
 
 describe("ProjectList with every project", () => {
   it.each([
-    ["shows the projects that are not public yet in development", true, 6],
+    ["shows the projects that are not public yet in development", true, 7],
     ["leaves them out of a build", false, 3]
   ])("%s", async (_, isDev, count) => {
     vi.stubEnv("DEV", isDev)
@@ -177,11 +177,14 @@ describe("ProjectList with every project", () => {
     const { ALL_PROJECTS } = await import("@/features/projects/constants/projects.constants")
 
     expect(ALL_PROJECTS.map(({ id }) => id)).toEqual(
-      ["gitscout", "virastack", "calendar", "pokemon", "arasta", "readme-manual"].slice(0, count)
+      ["gitscout", "virastack", "calendar", "arasta", "portre", "pokemon", "readme-manual"].slice(
+        0,
+        count
+      )
     )
   })
 
-  it("gives every third card the full width, and a last one that would stand alone in its row", () => {
+  it("gives only the first card the full width", () => {
     const six = ["1", "2"].flatMap((round) =>
       FEATURED_PROJECTS.map((project) => ({ ...project, id: `${project.id}-${round}` }))
     )
@@ -194,8 +197,8 @@ describe("ProjectList with every project", () => {
       return wide
     }
 
-    expect(wideCards(6)).toEqual([0, 3])
-    expect(wideCards(5)).toEqual([0, 3, 4])
+    expect(wideCards(6)).toEqual([0])
+    expect(wideCards(5)).toEqual([0])
     expect(wideCards(3)).toEqual([0])
   })
 })
