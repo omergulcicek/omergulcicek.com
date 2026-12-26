@@ -20,6 +20,7 @@ export const DEMO_LOADERS: Record<DemoName, () => Promise<Demo>> = {
   password: async () =>
     (await import("@/features/blog/components/demos/PasswordDemo")).PasswordDemo,
   "picker-icon": async () => (await loadCssDemos()).PickerIconDemo,
+  portre: async () => (await import("@/features/blog/components/demos/PortreDemo")).PortreDemo,
   "sibling-index": async () => (await loadCssDemos()).SiblingIndexDemo,
   stretch: async () => (await loadCssDemos()).StretchDemo,
   "text-box": async () => (await loadCssDemos()).TextBoxDemo,

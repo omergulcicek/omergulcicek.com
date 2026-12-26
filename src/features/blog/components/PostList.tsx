@@ -5,6 +5,7 @@ import { PencilIcon } from "lucide-react"
 import { cn } from "cn"
 
 import { PostThumbnail } from "@/features/blog/components/PostThumbnail"
+import { AVATAR_THUMBNAILS } from "@/features/blog/constants/avatar-thumbnails.constants"
 import { formatPostDate } from "@/features/blog/helpers/format-post-date"
 import type { Post, PostCategory } from "@/features/blog/schemas/post.schema"
 import * as m from "@/paraglide/messages.js"
@@ -26,6 +27,7 @@ export function PostList({ posts, category = "blog", thumbnails }: PostListProps
   return (
     <ul className="mt-3">
       {posts.map(({ slug, title, summary, publishedAt, isDraft }) => {
+        const avatar = AVATAR_THUMBNAILS[slug]
         const thumbnail =
           thumbnails?.[slug] ??
           (isDraft && (
@@ -41,10 +43,14 @@ export function PostList({ posts, category = "blog", thumbnails }: PostListProps
               reloadDocument={urlLocale !== locale}
               className={cn(
                 "group grid gap-x-6 gap-y-1 rounded-sm py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline",
-                thumbnail && "relative min-h-18 pl-16"
+                (avatar ?? thumbnail) && "relative min-h-18 pl-16"
               )}
             >
-              {thumbnail ? (
+              {avatar ? (
+                <span aria-hidden className="post-thumbnail absolute top-3 left-0 size-12">
+                  {avatar}
+                </span>
+              ) : thumbnail ? (
                 <PostThumbnail className="absolute top-3 left-0">{thumbnail}</PostThumbnail>
               ) : null}
               <span

@@ -49,6 +49,11 @@
     "description": "The old menu had run out of room for new pages.",
     "hash": "20cfd6d47f84"
   },
+  "en/blog/portre-live-avatar": {
+    "title": "Portre: Create Your Own Live Avatar",
+    "description": "Make an avatar that blinks and follows your pointer.",
+    "hash": "d48e5cd12dae"
+  },
   "en/blog/react-doctor-findings-are-hypotheses": {
     "title": "React Doctor scored my site 52: every finding is a hypothesis",
     "description": "Why I left almost half the findings unfixed.",
@@ -118,6 +123,11 @@
     "title": "Bookmarks",
     "description": "Blogs I follow, packages I use and sites I come back to.",
     "hash": "e9ff20c2fe18"
+  },
+  "en/brand": {
+    "title": "Brand",
+    "description": "I drew the character in my logo with Portre. It lets you make your own avatar that blinks, follows the pointer and reacts to clicks. It is free and open source.",
+    "hash": "bfb9abc6bda7"
   },
   "en/experiences": {
     "title": "Experience",
@@ -409,6 +419,11 @@
     "description": "Photoshop kurulu olmayan bilgisayarda PSD açmak.",
     "hash": "d5d1b6bb9434"
   },
+  "tr/blog/portre": {
+    "title": "Portre: Canlı Avatarını Oluştur",
+    "description": "Göz kırpan, imleci izleyen avatarını oluştur, sitene ekle.",
+    "hash": "d3602403f5d3"
+  },
   "tr/blog/position-sticky": {
     "title": "Position: Sticky",
     "description": "Scroll sırasında menüyü verilen top değerinde sabitlemek.",
@@ -573,6 +588,11 @@
     "title": "Yer imleri",
     "description": "Takip ettiğim bloglar, kullandığım paketler ve dönüp baktığım siteler.",
     "hash": "ca17fb55329b"
+  },
+  "tr/brand": {
+    "title": "Marka",
+    "description": "Logomdaki karakteri Portre ile çizdim. Portre'de göz kırpan, imleci izleyen ve tıklayınca tepki veren kendi avatarını oluşturuyorsun. Ücretsiz ve açık kaynak.",
+    "hash": "04be41108dbb"
   },
   "tr/experiences": {
     "title": "Deneyimler",

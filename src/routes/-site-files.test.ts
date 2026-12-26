@@ -109,7 +109,11 @@ describe("drafts", () => {
       const text = await read(route)
 
       expect(
-        drafts.filter(({ slug, title }) => text.includes(slug) || text.includes(title))
+        // The whole address, because a slug alone can also be the name of a project.
+        drafts.filter(
+          ({ category, slug, title }) =>
+            new RegExp(`/${category}/${slug}(?![\\w-])`).test(text) || text.includes(title)
+        )
       ).toEqual([])
     },
     ALL_POSTS_TIMEOUT

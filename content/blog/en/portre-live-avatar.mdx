@@ -1,0 +1,63 @@
+---
+title: "Portre: Create Your Own Live Avatar"
+description: "Create an avatar that blinks, follows the pointer and reacts to clicks, then add it to your site. A short look at Portre, my open source project."
+summary: "Make an avatar that blinks and follows your pointer."
+tags: ["Proje","React"]
+published_at: "2026-12-26T18:28:43+00:00"
+updated_at: "2026-12-26T18:28:43+00:00"
+featured_rank: null
+series: null
+series_order: null
+translation_slug: "portre"
+project: "portre"
+---
+
+**[Portre](https://portre.io)**, Turkish for portrait, is my free and open source project for making your own cartoon avatar. You pick the face, hair and clothes, and get a character that blinks, follows the pointer and reacts to you. No account needed.
+
+![A wall of illustrated portraits. The one in the middle winks and laughs, and the others look at it and smile](/blog/2026/12-26/portre-hero.webp)
+
+## This one is mine
+
+<PortreAvatar />
+
+It's not a picture, it's live. **Come closer** and it smiles. **Click** and it winks; keep clicking fast and it gets dizzy. **Press and hold** and it blows a gum bubble. It also sits in the top left corner of this site.
+
+## Make your own portrait
+
+One photo is enough. Copy the ready-made prompt on [portre.io](https://portre.io) and give it to **ChatGPT**, **Claude** or **Gemini** together with your photo. It gives you a link; open it and meet your **live avatar**.
+
+You can also pick the face, hair and clothes yourself on the site. [Here is my portrait](https://portre.io/?p=a111214180106500023012006).
+
+## Add it to your site
+
+Copy the ID of your portrait and install the package:
+
+```bash
+npm install portre
+```
+
+In React it is a single component:
+
+```tsx
+import { Portre } from "portre/react"
+
+export function Logo() {
+  return <Portre id="a111214180106500023012006" />
+}
+```
+
+For Vue there is `portre/vue`. Plain HTML needs no install at all:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/portre@1"></script>
+
+<portre-avatar code="a111214180106500023012006"></portre-avatar>
+```
+
+A few more options in React and Vue:
+
+- `fullBody` shows the character from head to toe. You can see my portrait like that on [my brand page](/brand).
+- `random` brings up someone else on every page load. With a value like `random="1"`, everyone always sees the same person. Pass the user's ID as the value and each user gets a face of their own that never changes.
+- `animated={false}` turns the movement off and leaves a still drawing.
+
+All the options are on [the npm page](https://www.npmjs.com/package/portre), and the source code is on [GitHub](https://github.com/omergulcicek/portre). If you make a portrait, send me the link too.

@@ -69,7 +69,7 @@ const READ_CARDS = String.raw`
           id: locale + row.getAttribute("href").replace(/^\/en(?=\/)/, ""),
           title: title.innerHTML,
           description: summary?.innerHTML ?? "",
-          drawing: row.querySelector(".post-thumbnail > svg")?.outerHTML ?? "",
+          drawing: row.querySelector(".post-thumbnail svg")?.outerHTML ?? "",
           address
         })
       }

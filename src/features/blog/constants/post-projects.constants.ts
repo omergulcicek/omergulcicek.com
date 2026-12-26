@@ -10,6 +10,7 @@ export const POST_PROJECT_IDS = [
   "gitscout",
   "mask",
   "password",
+  "portre",
   "reading-time",
   "start",
   "turkuaz",
@@ -77,6 +78,12 @@ export const POST_PROJECTS: Record<PostProjectId, PostProject> = {
     description: m.post_project_password,
     site: virastackPage("/password"),
     github: VIRASTACK_FORM
+  },
+  portre: {
+    name: () => "Portre",
+    description: m.project_portre_description,
+    site: { tr: "https://portre.io/tr", en: "https://portre.io" },
+    github: "https://github.com/omergulcicek/portre"
   },
   "reading-time": {
     name: () => "Reading Time",

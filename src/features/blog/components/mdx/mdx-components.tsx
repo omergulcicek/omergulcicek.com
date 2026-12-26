@@ -13,6 +13,7 @@ import {
 import { GitscoutCardsDemo } from "@/features/blog/components/demos/GitscoutCardsDemo"
 import { MaskDemo } from "@/features/blog/components/demos/MaskDemo"
 import { PasswordDemo } from "@/features/blog/components/demos/PasswordDemo"
+import { PortreDemo } from "@/features/blog/components/demos/PortreDemo"
 import { TokenDemo } from "@/features/blog/components/demos/TokenDemo"
 import { BarChart } from "@/features/blog/components/mdx/BarChart"
 import { BookInfo } from "@/features/blog/components/mdx/BookInfo"
@@ -47,6 +48,7 @@ const DEMOS: [component: string, name: DemoName, Demo: ComponentType<{ locale: L
   ["CornerShape", "corner-shape", CornerShapeDemo],
   ["GitscoutCards", "gitscout-cards", GitscoutCardsDemo],
   ["PickerIcon", "picker-icon", PickerIconDemo],
+  ["PortreAvatar", "portre", PortreDemo],
   ["SiblingIndex", "sibling-index", SiblingIndexDemo],
   ["Stretch", "stretch", StretchDemo],
   ["TextBox", "text-box", TextBoxDemo],

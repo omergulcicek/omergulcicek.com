@@ -8,6 +8,7 @@ export const DEMO_NAMES = [
   "mask",
   "password",
   "picker-icon",
+  "portre",
   "sibling-index",
   "stretch",
   "text-box",

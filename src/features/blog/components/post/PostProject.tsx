@@ -6,6 +6,7 @@ import { cn } from "cn"
 import { buttonVariants } from "@/components/ui/button"
 import { GitscoutThumbnail } from "@/features/blog/components/GitscoutThumbnail"
 import { NoteCalendarSubscribeThumbnail } from "@/features/blog/components/NoteCalendarSubscribeThumbnail"
+import { PortreThumbnail } from "@/features/blog/components/PortreThumbnail"
 import { PostThumbnail } from "@/features/blog/components/PostThumbnail"
 import { ReadingTimeThumbnail } from "@/features/blog/components/ReadingTimeThumbnail"
 import { TurkuazThumbnail } from "@/features/blog/components/TurkuazThumbnail"
@@ -24,6 +25,7 @@ const THUMBNAILS: Record<PostProjectId, ReactNode> = {
   gitscout: <GitscoutThumbnail />,
   mask: <ViraStackLogoThumbnail />,
   password: <ViraStackLogoThumbnail />,
+  portre: <PortreThumbnail />,
   "reading-time": <ReadingTimeThumbnail />,
   start: <ViraStackLogoThumbnail />,
   turkuaz: <TurkuazThumbnail />,
