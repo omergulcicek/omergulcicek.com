@@ -2,6 +2,8 @@ import { createHash } from "node:crypto"
 import { existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 
+import { portreSvg } from "portre/svg"
+
 import { withChromePage } from "./headless-chrome.ts"
 import type { ChromePage } from "./headless-chrome.ts"
 import { getPagePaths } from "./prerender-routes.ts"
@@ -20,6 +22,8 @@ type Card = {
   description: string
   /** The drawing of a post. */
   drawing: string
+  /** The id of the post's avatar, when it has one in place of a drawing. */
+  avatar?: string | null
   /** The address under the texts. A post shows its list's, because its own can be very long. */
   address: string
 }
@@ -70,6 +74,7 @@ const READ_CARDS = String.raw`
           title: title.innerHTML,
           description: summary?.innerHTML ?? "",
           drawing: row.querySelector(".post-thumbnail svg")?.outerHTML ?? "",
+          avatar: row.querySelector(".post-thumbnail portre-avatar")?.getAttribute("code"),
           address
         })
       }
@@ -206,6 +211,8 @@ async function readCards({ run }: ChromePage) {
   const archive = await run<Partial<Record<string, string>>>(READ_ARCHIVE_DRAWINGS)
 
   return cards.map((card) => {
+    // In the list its head rises out of a lower background. Here the background fills the frame.
+    if (card.avatar) return { ...card, drawing: portreSvg(card.avatar) }
     const drawing = archive[card.id.split("/").at(-1) ?? ""]
     return drawing && card.drawing.includes("<g></g>")
       ? { ...card, drawing: card.drawing.replace("<g></g>", `<g>${drawing}</g>`) }

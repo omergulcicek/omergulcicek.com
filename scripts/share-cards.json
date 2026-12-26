@@ -52,7 +52,7 @@
   "en/blog/portre-live-avatar": {
     "title": "Portre: Create Your Own Live Avatar",
     "description": "Make an avatar that blinks and follows your pointer.",
-    "hash": "b7772b434b7c"
+    "hash": "9bd0ed0983b4"
   },
   "en/blog/react-doctor-findings-are-hypotheses": {
     "title": "React Doctor scored my site 52: every finding is a hypothesis",
@@ -422,7 +422,7 @@
   "tr/blog/portre": {
     "title": "Portre: Canlı Avatarını Oluştur",
     "description": "Göz kırpan, imleci izleyen avatarını oluştur, sitene ekle.",
-    "hash": "469825980667"
+    "hash": "8503381426f8"
   },
   "tr/blog/position-sticky": {
     "title": "Position: Sticky",
