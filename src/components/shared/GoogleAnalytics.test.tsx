@@ -17,9 +17,9 @@ it("queues real arguments objects, because Google skips arrays", async () => {
   await waitFor(() => expect(getScript()).toBeInTheDocument(), { timeout: 3000 })
   const queue = window.dataLayer ?? []
   expect(queue.map((entry) => Object.prototype.toString.call(entry))).toEqual(
-    Array(3).fill("[object Arguments]")
+    Array(2).fill("[object Arguments]")
   )
-  expect(queue.map((entry) => (entry as unknown[])[0])).toEqual(["js", "config", "event"])
+  expect(queue.map((entry) => (entry as unknown[])[0])).toEqual(["js", "config"])
 })
 
 it("loads nothing without an id", async () => {

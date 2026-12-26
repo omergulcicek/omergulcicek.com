@@ -1,7 +1,5 @@
 import { useEffect } from "react"
 
-import { useRouterState } from "@tanstack/react-router"
-
 import { env } from "@/env"
 
 const SCRIPT_ID = "google-analytics"
@@ -12,20 +10,11 @@ const gtag: (...args: unknown[]) => void = function () {
   window.dataLayer.push(arguments)
 }
 
-function sendPageView() {
-  gtag("event", "page_view", {
-    page_location: window.location.href,
-    page_title: document.title
-  })
-}
-
 function load(gaId: string) {
   if (document.getElementById(SCRIPT_ID)) return
 
   gtag("js", new Date())
-  // Page views are sent by hand: this first one, then one for each page opened in the app.
-  gtag("config", gaId, { send_page_view: false })
-  sendPageView()
+  gtag("config", gaId)
 
   const script = document.createElement("script")
   script.id = SCRIPT_ID
@@ -34,14 +23,15 @@ function load(gaId: string) {
   document.head.append(script)
 }
 
-/** Google Analytics 4, in the live build only. The script waits until the browser is idle. */
+/**
+ * Google Analytics 4, in the live build only. The script waits until the browser is idle. Google
+ * counts the pages opened in the app by itself, so sending them here would count them twice.
+ */
 export function GoogleAnalytics({
   gaId = import.meta.env.PROD ? env.VITE_GA_ID : undefined
 }: {
   gaId?: string
 }) {
-  const pathname = useRouterState({ select: (state) => state.resolvedLocation?.pathname })
-
   useEffect(() => {
     if (!gaId) return
 
@@ -53,11 +43,6 @@ export function GoogleAnalytics({
     const idle = window.requestIdleCallback(() => load(gaId), { timeout: 3000 })
     return () => window.cancelIdleCallback(idle)
   }, [gaId])
-
-  // Before the script is there, `load` sends the view itself.
-  useEffect(() => {
-    if (gaId && pathname && document.getElementById(SCRIPT_ID)) sendPageView()
-  }, [gaId, pathname])
 
   return null
 }
