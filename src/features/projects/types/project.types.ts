@@ -15,4 +15,8 @@ export type Project = {
   cover: ComponentType<ProjectCoverProps>
   /** How long the cover's animation takes, in ms. */
   duration: number
+  /** The card takes the full width; the others share their rows in pairs. */
+  isWide?: boolean
+  /** Not public yet: only development shows it, in black and white. */
+  isLocal?: boolean
 }

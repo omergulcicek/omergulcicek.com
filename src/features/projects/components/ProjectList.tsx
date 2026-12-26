@@ -17,21 +17,16 @@ export function ProjectList({ projects = FEATURED_PROJECTS, titleAs = "h3" }: Pr
 
   return (
     <ul ref={listRef} className="mt-5 grid gap-x-5 gap-y-10 sm:grid-cols-2">
-      {projects.map((project, index) => {
-        // The first card takes the full width, the others share their rows in pairs.
-        const isWide = index === 0
-        return (
-          <li key={project.id} className={cn(isWide && "sm:col-span-2")}>
-            <ProjectCard
-              project={project}
-              featured={isWide}
-              played={played.has(index)}
-              onPlay={() => play(index)}
-              titleAs={titleAs}
-            />
-          </li>
-        )
-      })}
+      {projects.map((project, index) => (
+        <li key={project.id} className={cn(project.isWide && "sm:col-span-2")}>
+          <ProjectCard
+            project={project}
+            played={played.has(index)}
+            onPlay={() => play(index)}
+            titleAs={titleAs}
+          />
+        </li>
+      ))}
     </ul>
   )
 }

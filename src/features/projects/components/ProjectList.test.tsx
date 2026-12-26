@@ -2,7 +2,7 @@ import { act, fireEvent, screen, within } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { ProjectList } from "@/features/projects/components/ProjectList"
-import { FEATURED_PROJECTS } from "@/features/projects/constants/projects.constants"
+import { ALL_PROJECTS } from "@/features/projects/constants/projects.constants"
 import { renderWithProviders } from "@/test/render"
 
 let scrollIntoView: (indexes: number[]) => void
@@ -169,36 +169,35 @@ describe("ProjectList", () => {
 
 describe("ProjectList with every project", () => {
   it.each([
-    ["shows the projects that are not public yet in development", true, 7],
-    ["leaves them out of a build", false, 3]
-  ])("%s", async (_, isDev, count) => {
+    [
+      "shows the projects that are not public yet in development",
+      true,
+      ["gitscout", "virastack", "calendar", "portre", "arasta", "pokemon", "readme-manual"]
+    ],
+    ["leaves them out of a build", false, ["gitscout", "virastack", "calendar", "portre"]]
+  ])("%s", async (_, isDev, ids) => {
     vi.stubEnv("DEV", isDev)
     vi.resetModules()
-    const { ALL_PROJECTS } = await import("@/features/projects/constants/projects.constants")
+    const { ALL_PROJECTS: projects } =
+      await import("@/features/projects/constants/projects.constants")
 
-    expect(ALL_PROJECTS.map(({ id }) => id)).toEqual(
-      ["gitscout", "virastack", "calendar", "arasta", "portre", "pokemon", "readme-manual"].slice(
-        0,
-        count
-      )
-    )
+    expect(projects.map(({ id }) => id)).toEqual(ids)
   })
 
-  it("gives only the first card the full width", () => {
-    const six = ["1", "2"].flatMap((round) =>
-      FEATURED_PROJECTS.map((project) => ({ ...project, id: `${project.id}-${round}` }))
-    )
-    const wideCards = (count: number) => {
-      const { unmount } = renderWithProviders(<ProjectList projects={six.slice(0, count)} />)
-      const wide = screen
-        .getAllByRole("listitem")
-        .flatMap((item, index) => (item.className.includes("col-span-2") ? [index] : []))
-      unmount()
-      return wide
-    }
+  it("gives Gitscout and Portre the full width and shows the local projects in black and white", () => {
+    renderWithProviders(<ProjectList projects={ALL_PROJECTS} />)
+    const items = screen.getAllByRole("listitem")
+    const idsWhere = (test: (item: HTMLElement) => boolean) =>
+      items.flatMap((item, index) => (test(item) ? [ALL_PROJECTS[index]?.id] : []))
 
-    expect(wideCards(6)).toEqual([0])
-    expect(wideCards(5)).toEqual([0])
-    expect(wideCards(3)).toEqual([0])
+    expect(idsWhere((item) => item.className.includes("col-span-2"))).toEqual([
+      "gitscout",
+      "portre"
+    ])
+    expect(idsWhere((item) => item.querySelector(".grayscale") !== null)).toEqual([
+      "arasta",
+      "pokemon",
+      "readme-manual"
+    ])
   })
 })

@@ -12,18 +12,11 @@ type ProjectCardProps = {
   played: boolean
   /** Plays the cover now, before its turn. */
   onPlay: () => void
-  featured?: boolean
   titleAs?: "h2" | "h3"
 }
 
-export function ProjectCard({
-  project,
-  played,
-  onPlay,
-  featured = false,
-  titleAs: Title = "h3"
-}: ProjectCardProps) {
-  const { title, description, href, cover: Cover, duration } = project
+export function ProjectCard({ project, played, onPlay, titleAs: Title = "h3" }: ProjectCardProps) {
+  const { title, description, href, cover: Cover, duration, isWide, isLocal } = project
   const { playing, resting, onPointerEnter } = useCoverReplay({ played, duration, onPlay })
 
   return (
@@ -40,7 +33,9 @@ export function ProjectCard({
         aria-hidden
         className={cn(
           "relative overflow-hidden rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:ring-1 after:ring-foreground/10 after:ring-inset",
-          featured ? "aspect-4/3 sm:aspect-video" : "aspect-4/3"
+          "aspect-4/3",
+          isWide && "sm:aspect-video",
+          isLocal && "grayscale"
         )}
       >
         <Cover playing={playing} />
