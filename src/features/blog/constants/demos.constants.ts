@@ -9,6 +9,7 @@ export const DEMO_NAMES = [
   "password",
   "picker-icon",
   "portre",
+  "portre-people",
   "sibling-index",
   "stretch",
   "text-box",

@@ -1,6 +1,6 @@
 ---
 title: "Portre: Canlı Avatarını Oluştur"
-description: "Göz kırpan, imleci izleyen ve tıklayınca tepki veren avatarını oluştur, sitene ekle. Portre'yi ve nasıl kullanıldığını kısaca anlattım."
+description: "Göz kırpan, imleci izleyen ve tıklayınca tepki veren avatarını oluştur, sitene ekle. Hazır portreleri de yazıda canlı görebilirsin."
 summary: "Göz kırpan, imleci izleyen avatarını oluştur, sitene ekle."
 tags: ["Proje","React"]
 published_at: "2026-12-26T18:28:43+00:00"
@@ -28,36 +28,18 @@ Bir fotoğrafın yeterli. [portre.io](https://portre.io/tr) adresindeki hazır p
 
 İstersen yüzünü, saçını ve kıyafetini sitede kendin de seçebilirsin. [Benim portrem burada](https://portre.io/tr?p=a111214120106500023012006).
 
+## Hazır Portreler
+
+Kendininkini yapmadan önce hazır portrelere de bakabilirsin. Müzikten, sanattan, bilimden ve filmlerden tanıdığın yüzler var. Onu şöyle:
+
+<PortrePeople />
+
+Bazılarının kendine özel bir hareketi var, görmek için **basılı tut**. Van Gogh ile başla.
+
+Altlarında yazan, portrelerin ID'si. Kendi portreni oluşturunca senin de bir ID'n oluyor.
+
 ## Sitene Ekle
 
-Oluşturduğun portrenin ID'sini kopyala, paketi kur:
+Portreni **React**, **Vue**, **Angular**, **Svelte** ya da düz **HTML** ile yazdığın siteye bu ID ile ekleyebilirsin. Kurulum ve bütün seçenekler [GitHub'da](https://github.com/omergulcicek/portre).
 
-```bash
-npm install portre
-```
-
-React'te tek bir bileşen:
-
-```tsx
-import { Portre } from "portre/react"
-
-export function Logo() {
-  return <Portre id="a111214120106500023012006" />
-}
-```
-
-Vue için `portre/vue` var. Düz HTML'de kurulum da gerekmiyor:
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/portre@1"></script>
-
-<portre-avatar code="a111214120106500023012006"></portre-avatar>
-```
-
-React ve Vue'da birkaç seçenek daha:
-
-- `fullBody` karakteri baştan ayağa gösteriyor. [Marka sayfamda](/brand) benim portremi böyle görebilirsin.
-- `random` her açılışta başka birini getiriyor. `random="1"` gibi bir değer verirsen herkes hep aynı kişiyi görüyor. Değer olarak kullanıcının ID'sini verirsen her kullanıcının kendine ait, değişmeyen bir yüzü oluyor.
-- `animated={false}` hareketleri kapatıyor, geriye sabit bir çizim kalıyor.
-
-Bütün seçenekler [npm sayfasında](https://www.npmjs.com/package/portre), kaynak kod [GitHub'da](https://github.com/omergulcicek/portre). Portreni oluşturursan bağlantısını bana da gönder.
+Portreni oluşturursan bağlantısını bana da gönder.

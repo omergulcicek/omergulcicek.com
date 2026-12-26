@@ -14,6 +14,7 @@ import { GitscoutCardsDemo } from "@/features/blog/components/demos/GitscoutCard
 import { MaskDemo } from "@/features/blog/components/demos/MaskDemo"
 import { PasswordDemo } from "@/features/blog/components/demos/PasswordDemo"
 import { PortreDemo } from "@/features/blog/components/demos/PortreDemo"
+import { PortrePeopleDemo } from "@/features/blog/components/demos/PortrePeopleDemo"
 import { TokenDemo } from "@/features/blog/components/demos/TokenDemo"
 import { BarChart } from "@/features/blog/components/mdx/BarChart"
 import { BookInfo } from "@/features/blog/components/mdx/BookInfo"
@@ -49,6 +50,7 @@ const DEMOS: [component: string, name: DemoName, Demo: ComponentType<{ locale: L
   ["GitscoutCards", "gitscout-cards", GitscoutCardsDemo],
   ["PickerIcon", "picker-icon", PickerIconDemo],
   ["PortreAvatar", "portre", PortreDemo],
+  ["PortrePeople", "portre-people", PortrePeopleDemo],
   ["SiblingIndex", "sibling-index", SiblingIndexDemo],
   ["Stretch", "stretch", StretchDemo],
   ["TextBox", "text-box", TextBoxDemo],

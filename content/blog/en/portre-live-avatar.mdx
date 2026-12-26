@@ -28,36 +28,18 @@ One photo is enough. Copy the ready-made prompt on [portre.io](https://portre.io
 
 You can also pick the face, hair and clothes yourself on the site. [Here is my portrait](https://portre.io/?p=a111214120106500023012006).
 
+## Ready-made portraits
+
+Before you make your own, have a look at the ready-made ones. There are faces you know from music, art, science and film. Here are ten:
+
+<PortrePeople />
+
+Some have a move of their own; **press and hold** to see it. Start with Van Gogh.
+
+The text under each one is its ID. Your own portrait gets an ID too.
+
 ## Add it to your site
 
-Copy the ID of your portrait and install the package:
+With that ID you can add your portrait to a site built with **React**, **Vue**, **Angular**, **Svelte** or plain **HTML**. Setup and all the options are on [GitHub](https://github.com/omergulcicek/portre).
 
-```bash
-npm install portre
-```
-
-In React it is a single component:
-
-```tsx
-import { Portre } from "portre/react"
-
-export function Logo() {
-  return <Portre id="a111214120106500023012006" />
-}
-```
-
-For Vue there is `portre/vue`. Plain HTML needs no install at all:
-
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/portre@1"></script>
-
-<portre-avatar code="a111214120106500023012006"></portre-avatar>
-```
-
-A few more options in React and Vue:
-
-- `fullBody` shows the character from head to toe. You can see my portrait like that on [my brand page](/brand).
-- `random` brings up someone else on every page load. With a value like `random="1"`, everyone always sees the same person. Pass the user's ID as the value and each user gets a face of their own that never changes.
-- `animated={false}` turns the movement off and leaves a still drawing.
-
-All the options are on [the npm page](https://www.npmjs.com/package/portre), and the source code is on [GitHub](https://github.com/omergulcicek/portre). If you make a portrait, send me the link too.
+If you make a portrait, send me the link too.
