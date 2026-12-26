@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { feedResponse } from "@/features/blog/api/feed-response"
+import { feedResponse } from "@/features/blog/server/feed.server"
 
-/** The English blog's RSS feed: only the posts written in English. */
+/** The English posts. */
 export const Route = createFileRoute("/en/feed.xml")({
-  server: { handlers: { GET: () => feedResponse("technical", "en") } }
+  server: { handlers: { GET: () => feedResponse("blog", "en") } }
 })

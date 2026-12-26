@@ -1,59 +1,51 @@
-import type { FeedPost } from "@/features/blog/schemas/blog-post.schema"
+import { escapeXml } from "@/helpers/escape-xml"
 
-type RssChannel = {
+type FeedItem = {
   title: string
+  url: string
   description: string
-  /** Absolute URL of the list page, such as https://omergulcicek.com/blog. */
-  link: string
-  /** Absolute URL of the feed itself. */
-  feedUrl: string
-  /** A post's absolute URL; its slug has a leading slash. */
-  postUrl: (post: FeedPost) => string
-  author: string
-  /** The feed's language code, such as `tr`. */
-  language: string
+  tags: string[]
+  publishedAt: string
 }
 
-const escapeXml = (value: string) =>
-  value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;")
+type FeedChannel = {
+  title: string
+  description: string
+  /** The address of the list page. */
+  url: string
+  feedUrl: string
+  language: string
+  author: string
+}
 
-/**
- * An RSS 2.0 feed of a post list, newest first. Items carry the description, not the body:
- * rendering every post's MDX on each request would cost more than a feed is worth.
- */
-export function buildRssFeed(posts: FeedPost[], channel: RssChannel, now = new Date()) {
-  const items = posts.map((post) => {
-    const url = escapeXml(channel.postUrl(post))
-    const date = post.published_at ? new Date(post.published_at).toUTCString() : null
-
-    return [
-      "    <item>",
-      `      <title>${escapeXml(post.title)}</title>`,
-      `      <link>${url}</link>`,
-      `      <guid isPermaLink="true">${url}</guid>`,
-      `      <description>${escapeXml(post.description)}</description>`,
-      ...post.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`),
-      ...(date ? [`      <pubDate>${date}</pubDate>`] : []),
-      "    </item>"
-    ].join("\n")
-  })
+/** An RSS 2.0 feed. The items come newest first and carry the description, not the whole post. */
+export function buildRssFeed(channel: FeedChannel, items: readonly FeedItem[]) {
+  const [newest] = items
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${escapeXml(channel.title)}</title>
-    <link>${escapeXml(channel.link)}</link>
-    <description>${escapeXml(channel.description)}</description>
-    <language>${escapeXml(channel.language)}</language>
-    <managingEditor>${escapeXml(channel.author)}</managingEditor>
-    <lastBuildDate>${now.toUTCString()}</lastBuildDate>
-    <atom:link href="${escapeXml(channel.feedUrl)}" rel="self" type="application/rss+xml"/>
-${items.join("\n")}
+${[
+  `    <title>${escapeXml(channel.title)}</title>`,
+  `    <link>${escapeXml(channel.url)}</link>`,
+  `    <description>${escapeXml(channel.description)}</description>`,
+  `    <language>${channel.language}</language>`,
+  `    <managingEditor>${escapeXml(channel.author)}</managingEditor>`,
+  ...(newest
+    ? [`    <lastBuildDate>${new Date(newest.publishedAt).toUTCString()}</lastBuildDate>`]
+    : []),
+  `    <atom:link href="${escapeXml(channel.feedUrl)}" rel="self" type="application/rss+xml"/>`,
+  ...items.flatMap((item) => [
+    "    <item>",
+    `      <title>${escapeXml(item.title)}</title>`,
+    `      <link>${escapeXml(item.url)}</link>`,
+    `      <guid isPermaLink="true">${escapeXml(item.url)}</guid>`,
+    `      <description>${escapeXml(item.description)}</description>`,
+    ...item.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`),
+    `      <pubDate>${new Date(item.publishedAt).toUTCString()}</pubDate>`,
+    "    </item>"
+  ])
+].join("\n")}
   </channel>
 </rss>
 `

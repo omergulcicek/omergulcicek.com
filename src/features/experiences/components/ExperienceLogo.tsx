@@ -1,89 +1,51 @@
 import { cn } from "cn"
 
-import type { Me } from "@/schemas/me.schema"
+import type { Experience } from "@/features/experiences/types/experience.types"
 
-import { surfaceDoubleFrameSmClass } from "@/components/shared/surface.styles"
-
-type ExperienceLogoProps = {
-  logo: Me["experiences"][number]["logo"]
-  size: "md" | "sm"
-  alt?: string
-  title?: string
-  className?: string
-}
-
-const SIZES = {
-  md: {
-    box: "size-10",
-    pixels: 40,
-    pair: "size-8",
-    pairPixels: 32,
-    first: "top-0 -left-1.5",
-    second: "-right-1.5 bottom-0"
-  },
-  sm: {
-    box: "size-8",
-    pixels: 32,
-    pair: "size-6",
-    pairPixels: 24,
-    first: "top-0 -left-1",
-    second: "-right-1 bottom-0"
-  }
-} as const
+type ExperienceLogoProps = { logos: Experience["logos"] }
 
 /**
- * A company logo. Work spread across two projects gets both logos, tilted away from each other
- * and overlapping around the same box (spilling a little past its sides), so the timeline and
- * rows keep their alignment.
+ * Two thin rings around the logo with the page showing between them, 4px in all. The gap is
+ * painted in the page color, so of two overlapping logos the front one cuts out the back one.
  */
-export function ExperienceLogo({ logo, size, alt = "", title, className }: ExperienceLogoProps) {
-  const sizes = SIZES[size]
+const RINGS_CLASS =
+  "bg-card outline-1 outline-foreground/30 ring-1 ring-border ring-offset-3 ring-offset-background"
 
-  if (typeof logo === "string") {
+/**
+ * A company logo, decorative because the name stands beside it. Two logos lean away from each
+ * other and overlap around the same box, so every entry keeps its place on the line.
+ */
+export function ExperienceLogo({ logos }: ExperienceLogoProps) {
+  const [first, second] = logos
+
+  if (!second) {
     return (
       <img
-        src={logo}
-        alt={alt}
-        title={title}
-        width={sizes.pixels}
-        height={sizes.pixels}
-        loading="lazy"
-        decoding="async"
-        className={cn(
-          "relative shrink-0 bg-background object-cover",
-          sizes.box,
-          surfaceDoubleFrameSmClass,
-          className
-        )}
+        src={first}
+        alt=""
+        width={32}
+        height={32}
+        className={cn("m-1 size-8 rounded-md", RINGS_CLASS)}
       />
     )
   }
 
   return (
-    <span
-      role={alt ? "img" : undefined}
-      aria-label={alt || undefined}
-      aria-hidden={alt ? undefined : true}
-      title={title}
-      className={cn("relative block shrink-0", sizes.box, className)}
-    >
-      {logo.map((src, index) => (
-        <img
-          key={src}
-          src={src}
-          alt=""
-          width={sizes.pairPixels}
-          height={sizes.pairPixels}
-          loading="lazy"
-          decoding="async"
-          className={cn(
-            "absolute bg-background object-cover",
-            sizes.pair,
-            surfaceDoubleFrameSmClass,
-            index === 0 ? cn(sizes.first, "-rotate-8") : cn(sizes.second, "rotate-8")
-          )}
-        />
-      ))}
-    </span>
+    <div className="relative size-10">
+      <img
+        src={first}
+        alt=""
+        width={22}
+        height={22}
+        className={cn("absolute top-1 -left-0.5 size-5.5 -rotate-8 rounded-sm", RINGS_CLASS)}
+      />
+      <img
+        src={second}
+        alt=""
+        width={22}
+        height={22}
+        className={cn("absolute -right-0.5 bottom-1 size-5.5 rotate-8 rounded-sm", RINGS_CLASS)}
+      />
+    </div>
   )
 }

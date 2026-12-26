@@ -1,23 +1,28 @@
-import { Button } from "@/components/ui/button"
-import * as m from "@/paraglide/messages.js"
-import { getLocale, locales, setLocale } from "@/paraglide/runtime.js"
+import { useLocation } from "@tanstack/react-router"
 
+import { alternateLocaleHref } from "@/helpers/localized-url"
+
+import * as m from "@/paraglide/messages.js"
+
+/**
+ * Opens the same page in the other language. The URL alone holds the language, so a plain link is
+ * enough; it loads a new document, which keeps the server HTML and the URL in agreement.
+ */
 export function LanguageSwitcher() {
-  const currentLang = getLocale()
-  const nextLang = locales[(locales.indexOf(currentLang) + 1) % locales.length] ?? currentLang
+  const pathname = useLocation({ select: (location) => location.pathname })
+  const { locale, href } = alternateLocaleHref(pathname)
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      className="size-8 text-xs font-medium"
-      // setLocale loads the localized URL as a new document, so the server HTML and the URL agree.
-      onClick={() => void setLocale(nextLang)}
+    <a
+      href={href}
+      hrefLang={locale}
+      lang={locale}
+      // In the language of the target page, for the people who look for it.
+      aria-label={m.language_switch_label({}, { locale })}
+      // The `after` box widens the touch area without moving the text off the column's edge.
+      className="relative shrink-0 rounded-sm py-1 font-mono text-mono-sm text-muted-foreground transition-colors duration-150 ease-out outline-none after:absolute after:top-1/2 after:left-1/2 after:size-10 after:-translate-1/2 hover:text-foreground focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
-      {/* It shows the target language, so a visitor on the wrong language finds their own. */}
-      {nextLang.toLocaleUpperCase(nextLang)}
-      {/* The name starts with the visible code, so voice control users can say what they see. */}
-      <span className="sr-only">: {m.language_switch()}</span>
-    </Button>
+      {locale.toUpperCase()}
+    </a>
   )
 }

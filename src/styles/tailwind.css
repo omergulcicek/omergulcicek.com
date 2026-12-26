@@ -1,127 +1,97 @@
 @import "tailwindcss";
-/* Font faces in this file, not in their own stylesheets: one render-blocking request instead of three. */
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
 @import "tw-animate-css";
-@plugin "@tailwindcss/typography";
+@import "shadcn/tailwind.css";
+@import "./project-covers.css";
+@import "./archive-covers.css";
+@import "./footer-forest.css";
+@import "./forest-animals.css";
+@import "./not-found.css";
+@import "./uses-cover.css";
+@import "./experiences-cover.css";
+@import "./post-thumbnails.css";
+@import "./archive-thumbnails.css";
+@import "./note-thumbnails.css";
+@import "./milestones.css";
+@import "./post-strips.css";
+@import "./book-shelf.css";
+@import "./post-content.css";
+@import "./post-gitscout-cards.css";
+
+/* Posts are texts; a word in one must not create a class. */
+@source not "../../content";
+@source not "../../scripts";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
   --radius: 0.625rem;
 
-  /*
-   * Color: five tokens, nothing else. Every other name below is an alias, kept so the shadcn
-   * primitives in components/ui keep working.
-   *
-   * 1. background        the page and every surface on it
-   * 2. foreground        text, icons, the solid (inverted) fill
-   * 3. muted-foreground  secondary text: descriptions, meta, inactive nav (4.7:1 on background)
-   * 4. border            hairlines; mixed half and half with the background it is the one quiet fill
-   * 5. brand             turquoise (Ömer's favorite color), a few percent of the page: link
-   *                      underlines, the current nav item, focus rings, selection, the main call
-   *                      to action. Tailwind teal-700: white text on it reads at 5.5:1 (WCAG AA).
-   */
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+
+  --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
-  --border: oklch(0.922 0 0);
-  --brand: oklch(0.511 0.096 186.391);
-}
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  /* Opaque (it was white at 12%), so the fill mixed from it is the same on every surface. */
-  --border: oklch(0.275 0 0);
-  /* Tailwind teal-500, as on ViraStack: 8.2:1 against the background. */
-  --brand: oklch(0.704 0.14 182.503);
-}
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
 
-/*
- * Content colors, outside the five UI tokens: they draw things a post shows, never the
- * interface. pitch: the grass of a lineup in a post (MdxLineup); pitch-line: its markings.
- * position-*: a player's position in a squad (MdxSquad), always beside its written label.
- * tier-*: the lettered rows of a tier list (MdxTierList), always beside the letter itself;
- * tier-foreground is the letter on them.
- */
-:root {
-  --pitch: oklch(0.6 0.12 150);
-  --pitch-line: oklch(1 0 0 / 0.35);
-  --position-goalkeeper: oklch(0.8 0.16 85);
-  --position-defender: oklch(0.58 0.16 255);
-  --position-midfielder: oklch(0.62 0.15 150);
-  --position-forward: oklch(0.6 0.21 25);
-  --tier-s: oklch(0.78 0.13 20);
-  --tier-a: oklch(0.83 0.12 60);
-  --tier-b: oklch(0.9 0.13 100);
-  --tier-c: oklch(0.85 0.13 145);
-  --tier-foreground: oklch(0.145 0 0);
-
-  /*
-   * destructive: the fill of a button whose action cannot be undone, like deleting. Tailwind
-   * red-600 in both themes: white text on it reads at 4.8:1 (WCAG AA). Errors in forms stay in
-   * the foreground color, told by text and an icon.
-   */
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
-}
+  --destructive-foreground: oklch(0.985 0 0);
 
-.dark {
-  --pitch: oklch(0.38 0.08 150);
-  --pitch-line: oklch(1 0 0 / 0.2);
-  --position-goalkeeper: oklch(0.82 0.15 85);
-  --position-defender: oklch(0.68 0.14 255);
-  --position-midfielder: oklch(0.7 0.14 150);
-  --position-forward: oklch(0.68 0.19 25);
-  --tier-s: oklch(0.72 0.14 20);
-  --tier-a: oklch(0.78 0.13 60);
-  --tier-b: oklch(0.86 0.14 100);
-  --tier-c: oklch(0.8 0.14 145);
-}
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
 
-/* Aliases of the five tokens. Do not give any of these a value of its own. */
-:root,
-.dark {
-  --muted: color-mix(in oklab, var(--border) 50%, var(--background));
-
-  --card: var(--background);
-  --card-foreground: var(--foreground);
-  --popover: var(--background);
-  --popover-foreground: var(--foreground);
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --secondary: var(--muted);
-  --secondary-foreground: var(--foreground);
-  --accent: var(--muted);
-  --accent-foreground: var(--foreground);
-  --input: var(--border);
+  /* The site's own color: change it here and in `.dark`. */
+  --brand: oklch(0.52 0.19 258);
   --brand-foreground: var(--background);
-  --ring: var(--brand);
 }
 
-/*
- * Spacing: eight steps for padding, margin and gap. Nothing in between.
- *
- *   1  4px   a title and its meta line
- *   2  8px   an icon and its label, inline items
- *   3  12px  inside controls and compact rows
- *   4  16px  between list items, card padding, the page gutter on phones
- *   6  24px  between blocks of one section
- *   8  32px  a page header and its content, the page gutter from md
- *   12 48px  between sections
- *   16 64px  between the bands of a page, page top and bottom
- *
- * Type: five sizes, each with its line height built in (no leading-* utilities), in three
- * weights (400, 500, 600). Mono is for code and keys only; numbers use tabular-nums.
- *
- *   text-3xl  30/36  600  the page title, once per page
- *   text-xl   20/28  600  section headings
- *   text-base 16/28  400  reading text; 500 for item titles
- *   text-sm   14/20  400  interface text, descriptions; 500 for labels
- *   text-xs   12/16  400  meta: dates, counts, captions
- */
+.dark {
+  --background: oklch(0.182 0 0);
+  --foreground: oklch(0.985 0 0);
+
+  --card: oklch(0.225 0 0);
+  --card-foreground: oklch(0.985 0 0);
+
+  --popover: oklch(0.225 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  /* Drawn at half strength, which still has a contrast of 3:1. */
+  --ring: oklch(0.8 0 0);
+
+  --brand: oklch(0.65 0.19 255);
+  --brand-foreground: var(--background);
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -155,116 +125,119 @@
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
 
-  --color-pitch: var(--pitch);
-  --color-pitch-line: var(--pitch-line);
-  --color-position-goalkeeper: var(--position-goalkeeper);
-  --color-position-defender: var(--position-defender);
-  --color-position-midfielder: var(--position-midfielder);
-  --color-position-forward: var(--position-forward);
-  --color-tier-s: var(--tier-s);
-  --color-tier-a: var(--tier-a);
-  --color-tier-b: var(--tier-b);
-  --color-tier-c: var(--tier-c);
-  --color-tier-foreground: var(--tier-foreground);
+  /* Icon tiles of the profile links. */
+  --color-brand-github: oklch(0.21 0.002 17);
+  --color-brand-linkedin: oklch(0.51 0.16 255);
+
+  /* A star that is given; dark enough for the light button. */
+  --color-star: oklch(0.72 0.17 70);
+  /* The letters of a tier list, in the colors such lists usually have. */
+  --color-tier-s: oklch(0.72 0.14 20);
+  --color-tier-a: oklch(0.78 0.13 60);
+  --color-tier-b: oklch(0.86 0.14 100);
+  --color-tier-c: oklch(0.8 0.14 145);
+  --color-tier-foreground: oklch(0.145 0 0);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --font-geist: "Geist Variable", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-geist);
-  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-inter: "Inter Variable", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter);
+  --font-mono: "Geist Mono Variable", "Geist Mono Fallback", ui-monospace, monospace;
 
-  --text-xs: 0.75rem;
-  --text-xs--line-height: 1rem;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.25rem;
-  --text-base: 1rem;
-  --text-base--line-height: 1.75rem;
-  --text-xl: 1.25rem;
-  --text-xl--line-height: 1.75rem;
-  --text-3xl: 1.875rem;
-  --text-3xl--line-height: 2.25rem;
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(calc(-100% - var(--gap)));
-    }
+  /* `text-sm` for dates and counts in mono, which runs wider than Inter at the same size. */
+  --text-mono-sm: 0.8125rem;
+  --text-mono-sm--line-height: 1.25rem;
+  --text-mono-sm--letter-spacing: -0.02em;
+}
+
+/*
+ * The header's bottom line, shown only after the page has scrolled a little. Tied to the page
+ * scroll, so the header needs no scroll listener; without support the line stays hidden.
+ */
+@utility animate-header-line {
+  @supports (animation-timeline: scroll()) {
+    animation: header-line linear both;
+    animation-timeline: scroll(root);
+    animation-range: 24px 64px;
   }
-  @keyframes marquee-vertical {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(calc(-100% - var(--gap)));
-    }
+}
+
+/*
+ * A row of equal dashes along the bottom of the parent, for an `::after`. `round` fits a whole
+ * number of them, and the extra width at the right hides the last gap, so both ends are dashes.
+ */
+@utility dashed-underline {
+  --dash: 3.5px;
+  --gap: 2.5px;
+
+  position: absolute;
+  inset-inline: 0 calc(-1 * var(--gap));
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--muted-foreground) 60%, transparent) var(--dash),
+      transparent 0
+    )
+    0 0 / calc(var(--dash) + var(--gap)) 100% round;
+  /* The tiles bleed a hairline of the next dash past the last gap. */
+  clip-path: inset(0 1px 0 0);
+}
+
+/* The same dashes as `dashed-underline`, thinner and fainter, for a line between two blocks. */
+@utility dashed-divider {
+  --dash: 3.5px;
+  --gap: 2.5px;
+
+  height: 1px;
+  margin-right: calc(-1 * var(--gap));
+  background: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--muted-foreground) 40%, transparent) var(--dash),
+      transparent 0
+    )
+    0 0 / calc(var(--dash) + var(--gap)) 100% round;
+  clip-path: inset(0 var(--gap) 0 0);
+}
+
+@keyframes header-line {
+  from {
+    opacity: 0;
   }
-  /* A lineup moving between two shapes; each player sets its own --x1/--y1 and --x2/--y2. */
-  --animate-lineup-shift: lineup-shift 8s ease-in-out infinite;
-  --animate-lineup-label-first: lineup-label-first 8s ease-in-out infinite;
-  --animate-lineup-label-second: lineup-label-second 8s ease-in-out infinite;
-  @keyframes lineup-shift {
-    0%,
-    35%,
-    100% {
-      left: var(--x1);
-      top: var(--y1);
-    }
-    50%,
-    85% {
-      left: var(--x2);
-      top: var(--y2);
-    }
-  }
-  @keyframes lineup-label-first {
-    0%,
-    35%,
-    100% {
-      opacity: 1;
-    }
-    50%,
-    85% {
-      opacity: 0;
-    }
-  }
-  @keyframes lineup-label-second {
-    0%,
-    35%,
-    100% {
-      opacity: 0;
-    }
-    50%,
-    85% {
-      opacity: 1;
-    }
+  to {
+    opacity: 1;
   }
 }
 
 @layer base {
+  ::selection {
+    @apply bg-brand text-brand-foreground;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
 
-  html {
-    @apply scroll-smooth;
+  /* The rings are shadows, which Windows' high contrast mode drops. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px;
+    }
   }
 
-  /* Anchor jumps (TOC, footnotes) land below the sticky header: 65px header + 16px gap, rounded to 80px. */
-  [id] {
-    @apply scroll-mt-20;
+  html {
+    /* Keeps the sticky header off the section a link scrolls to. */
+    @apply scroll-pt-20 scroll-smooth motion-reduce:scroll-auto;
   }
 
   body {
+    /* A long word breaks instead of widening the page, as with very large text on a phone. */
+    overflow-wrap: break-word;
     @apply bg-background text-foreground;
-  }
-
-  ::selection {
-    @apply bg-brand/25 text-foreground;
   }
 
   button:not(:disabled),
@@ -273,496 +246,44 @@
   }
 }
 
-/* Arial sized to Geist's metrics (computed from Capsize data the way next/font does), so the swap does not move text. */
+/*
+ * Ğ, ğ, İ, Ş, ş and ₺ alone, cut from the Latin Extended files (85 and 15 KB) that Turkish pages would
+ * load for them. They are small enough to be part of this file. It has to come after the fonts' own
+ * CSS: of two faces, the later one wins.
+ */
 @font-face {
-  font-family: "Geist Fallback";
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/inter-turkish.woff2") format("woff2");
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
+}
+
+@font-face {
+  font-family: "Geist Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/geist-mono-turkish.woff2") format("woff2");
+  unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
+}
+
+/* Arial sized to Inter's metrics (the values next/font generates), so the swap does not move text. */
+@font-face {
+  font-family: "Inter Fallback";
   src: local("Arial");
-  size-adjust: 104.76%;
-  ascent-override: 95.94%;
-  descent-override: 28.16%;
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
   line-gap-override: 0%;
 }
-/*
- * Shiki writes both themes as CSS variables (defaultColor: false); this picks one per theme.
- * github-light-high-contrast by default, one-dark-pro under .dark.
- */
-.shiki,
-.shiki span {
-  color: var(--shiki-light);
-}
 
-.dark .shiki,
-.dark .shiki span {
-  color: var(--shiki-dark);
-}
-
-/* medium-zoom: above the sticky header (z-40) and dialogs (z-50), so a zoomed image covers the page. */
-.medium-zoom-overlay,
-.medium-zoom-image--opened {
-  z-index: 60;
-}
-
-/* The sibling-index demo in the new-CSS post: each item pops in after the one before it. */
-@keyframes sibling-pop {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem) scale(0.9);
-  }
-}
-
-/*
- * Motion. Values follow the better-ui and Emil Kowalski rules: entrances 300ms ease-out with a
- * 12px rise and 4px blur, 100ms apart; reduced motion keeps only the opacity.
- */
-
-/* Page entrance, on the first load only: the root marks <html data-entered> once it has played,
-   so client-side navigation (frequent) shows pages at once. The first block (the home hero, a
-   page's header) is the LCP candidate and shows on the first frame: Chrome does not count an
-   element while its opacity is 0, so animating it pushed mobile LCP past 2.5s. The next block
-   follows, then the rest of the page. */
-@keyframes enter {
-  from {
-    opacity: 0;
-    translate: 0 12px;
-    filter: blur(4px);
-  }
-}
-
-@keyframes enter-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-html:not([data-entered]) main[data-enter] > :first-child > :nth-child(n + 2) {
-  animation: enter 300ms cubic-bezier(0.2, 0, 0, 1) both;
-}
-
-html:not([data-entered]) main[data-enter] > :first-child > :nth-child(n + 3) {
-  animation-delay: 100ms;
-}
-
-/* A translate or filter on an ancestor turns it into the containing block of a fixed element,
-   so the right rail would ride along in the middle of the page until the animation ended. Blocks
-   that hold it only fade. */
-html:not([data-entered]) main[data-enter] > :first-child > :has([data-page-rail]) {
-  animation-name: enter-fade;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-entered]) main[data-enter] > :first-child > :nth-child(n + 2) {
-    animation-name: enter-fade;
-  }
-}
-
-/* Photos open from the bottom as they scroll into view, once (see useRevealOnScroll). The
-   inset reaches past the edges so the double frame's ring is never cut. */
-[data-reveal] {
-  clip-path: inset(-12px);
-  transition:
-    clip-path 600ms cubic-bezier(0.77, 0, 0.175, 1),
-    opacity 300ms ease-out;
-}
-
-[data-reveal="hidden"] {
-  clip-path: inset(-12px -12px 100% -12px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    clip-path: none;
-  }
-
-  [data-reveal="hidden"] {
-    opacity: 0;
-  }
-}
-
-/* The Gitscout card in the hero rises and tips a little on hover, the same lift gitscout.io
-   gives its cards. Only on a real pointer, and not with reduced motion. */
-.card-lift {
-  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .card-lift:hover {
-    transform: translateY(-6px) rotate(-0.6deg);
-  }
-}
-
-/* The Gitscout cards in the hero and in a post (GitscoutCard, MdxSeasonCard), copied from gitscout.io: its colors belong to
-   the card, so they stay the same in both themes. --card-mx and --card-my are where the light
-   falls; the pointer moves them on the new card, the old card ignores them. */
-@property --card-mx {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 35%;
-}
-
-@property --card-my {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 25%;
-}
-
-.gs-card {
-  --gs-frame-1: #fff1b3;
-  --gs-frame-2: #b0820f;
-  --gs-bg-1: #fde68a;
-  --gs-bg-2: #e6b843;
-  --gs-ink: #2e2100;
-  --gs-muted: rgb(46 33 0 / 0.74);
-  --gs-line: #9a6f0a;
-  --gs-flag: #e30a17;
-  --gs-verified: #0089d0;
-  --gs-sheen: 0.55;
-  --gs-accent: var(--gs-ink);
-  color: var(--gs-ink);
-  background-color: var(--gs-frame-2);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in oklab, var(--gs-frame-1) 70%, transparent),
-    0 24px 48px -16px color-mix(in oklab, var(--gs-frame-2) 30%, transparent);
-}
-
-.gs-card[data-variant="new-year"] {
-  --gs-frame-1: #fffaf0;
-  --gs-frame-2: #c9a24f;
-  --gs-bg-1: #ffffff;
-  --gs-bg-2: #f2f6fb;
-  --gs-ink: #13233f;
-  --gs-accent: #1b3466;
-  --gs-muted: rgb(19 35 63 / 0.72);
-  --gs-line: #c9a24f;
-  --gs-sheen: 0.35;
-  --gs-snow: #8fabcf;
-  --gs-firework: #3cbbf9;
-  --gs-carrot: #bf7c24;
-  --gs-scarf: oklch(0.704 0.191 22.216);
-  background-image: linear-gradient(
-    135deg,
-    var(--gs-frame-1),
-    var(--gs-frame-2) 35%,
-    var(--gs-frame-1) 60%,
-    var(--gs-frame-2)
-  );
-}
-
-.gs-card-accent {
-  color: var(--gs-accent);
-}
-
-.gs-card-inner {
-  background-color: var(--gs-bg-1);
-  background-image:
-    linear-gradient(
-      120deg,
-      transparent 22%,
-      rgb(255 255 255 / var(--gs-sheen)) 40%,
-      transparent 58%
-    ),
-    linear-gradient(170deg, var(--gs-bg-1), var(--gs-bg-2));
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gs-frame-1) 30%, transparent);
-}
-
-.gs-card[data-variant="new"] .gs-card-inner {
-  background-size:
-    250% 100%,
-    auto;
-  background-position:
-    calc(100% - var(--card-mx)) 0,
-    0 0;
-}
-
-.gs-card-texture {
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--gs-line) 22%, transparent) 1px,
-    transparent 1.5px
-  );
-  background-size: 12px 12px;
-  mask-image: linear-gradient(180deg, black, transparent 70%);
-}
-
-.gs-card-muted {
-  color: var(--gs-muted);
-}
-
-.gs-card-chip {
-  background-color: color-mix(in oklab, var(--gs-line) 16%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gs-line) 35%, transparent);
-}
-
-.gs-card-rule {
-  border-color: color-mix(in oklab, var(--gs-line) 30%, transparent);
-}
-
-.gs-card[data-variant="old"] .gs-card-portrait {
-  box-shadow:
-    0 0 0 3px var(--gs-bg-1),
-    0 0 0 5px var(--gs-line);
-}
-
-.gs-card:not([data-variant="old"]) .gs-card-portrait {
-  padding: 3px;
-  border: 2px solid transparent;
-  background:
-    linear-gradient(var(--gs-bg-1), var(--gs-bg-1)) padding-box,
-    linear-gradient(145deg, var(--gs-frame-1), var(--gs-frame-2)) border-box;
-}
-
-.gs-card [data-tier="poor"] {
-  color: #7f1d1d;
-}
-
-.gs-card [data-tier="good"] {
-  color: #713f12;
-}
-
-.gs-card [data-tier="great"] {
-  color: #365314;
-}
-
-.gs-card-badge {
-  --gs-hue: 240;
-  color: oklch(0.4 0.14 var(--gs-hue));
-  background-color: oklch(0.4 0.14 var(--gs-hue) / 0.12);
-  box-shadow: inset 0 0 0 1px oklch(0.4 0.14 var(--gs-hue) / 0.28);
-}
-
-.gs-card-badge[data-hue="star"] {
-  --gs-hue: 85;
-}
-
-.gs-card-badge[data-hue="earth"] {
-  --gs-hue: 175;
-}
-
-.gs-card-badge[data-hue="commit"] {
-  --gs-hue: 15;
-}
-
-.gs-card-tilt {
-  perspective: 900px;
-}
-
-.gs-card-tilt-inner {
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 500ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
-}
-
-.gs-card-tilt[data-tilting] .gs-card-tilt-inner {
-  scale: 1.02;
-  transition:
-    transform 80ms linear,
-    scale 300ms cubic-bezier(0.23, 1, 0.32, 1);
-  will-change: transform;
-}
-
-/* The tilt already moves the card; the hover lift keeps its rise but drops its small turn. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .card-lift:has(.gs-card-tilt):hover {
-    transform: translateY(-6px);
-  }
-}
-
-.gs-card-glare {
-  opacity: 0;
-  background: radial-gradient(
-    farthest-corner circle at var(--card-mx) var(--card-my),
-    rgb(255 255 255 / 0.55) 0%,
-    rgb(255 255 255 / 0.15) 30%,
-    transparent 65%
-  );
-  mix-blend-mode: overlay;
-  transition: opacity 300ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.gs-card-tilt[data-tilting] .gs-card-glare {
-  opacity: 0.6;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .gs-card-glare {
-    animation: gs-glare-sweep 1100ms cubic-bezier(0.23, 1, 0.32, 1) 250ms backwards;
-  }
-
-  /* A card that tilts sweeps once it is in view (useCardTilt sets data-sweep), not on load. */
-  .gs-card-tilt:not([data-sweep]) .gs-card-glare {
-    animation: none;
-  }
-}
-
-/* GitscoutFlow plays once on load: the username types, the card rises, then the features. */
-@media (prefers-reduced-motion: no-preference) {
-  .gs-flow-typed {
-    animation: gs-flow-type 1100ms steps(12, end) 300ms backwards;
-  }
-
-  .gs-flow-caret {
-    animation: gs-flow-blink 1s step-end infinite;
-  }
-
-  .gs-flow-card {
-    animation: gs-flow-rise 500ms cubic-bezier(0.23, 1, 0.32, 1) 1600ms backwards;
-  }
-
-  /* The card's light sweeps once it has risen, not while it is still hidden. */
-  .gs-flow .gs-card-glare {
-    animation-delay: 2000ms;
-  }
-
-  .gs-flow-feature {
-    animation: gs-flow-rise 400ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
-  }
-
-  .gs-flow-feature:nth-child(1) {
-    animation-delay: 2300ms;
-  }
-
-  .gs-flow-feature:nth-child(2) {
-    animation-delay: 2450ms;
-  }
-
-  .gs-flow-feature:nth-child(3) {
-    animation-delay: 2600ms;
-  }
-}
-
-@keyframes gs-flow-type {
-  from {
-    width: 0;
-  }
-
-  to {
-    width: 12ch;
-  }
-}
-
-@keyframes gs-flow-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes gs-flow-rise {
-  from {
-    opacity: 0;
-    translate: 0 8px;
-  }
-}
-
-@keyframes gs-glare-sweep {
-  0% {
-    --card-mx: -20%;
-    --card-my: 10%;
-    opacity: 0;
-  }
-
-  40% {
-    opacity: 0.6;
-  }
-
-  100% {
-    --card-mx: 120%;
-    --card-my: 60%;
-    opacity: 0;
-  }
-}
-
-/* Two 320px cards and their gap need a 672px column; a narrower one shrinks or stacks them. */
-@container (width < 42rem) {
-  .gs-card-size {
-    zoom: 0.76;
-  }
-}
-
-@container (width < 32rem) {
-  .gs-card-size {
-    zoom: 1;
-  }
-}
-
-@container (width < 20rem) {
-  .gs-card-size {
-    zoom: 0.88;
-  }
-}
-
-/* Cards held like a hand (MdxCardFan). --fan-i is a card's place from the middle, -2 to 2 with
-   five cards. The slot keeps its spot and the card inside it moves, so a card rising away from
-   the pointer does not flicker. */
-.card-fan {
-  --fan-step: 14%;
-}
-
-.card-fan-slot {
-  position: absolute;
-  top: 12%;
-  left: calc(50% + var(--fan-i) * var(--fan-step));
-  z-index: var(--fan-z);
-  width: 32%;
-  transform: translateX(-50%) translateY(calc(var(--fan-i) * var(--fan-i) * 4%))
-    rotate(calc(var(--fan-i) * 6deg));
-  transition: left 400ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.card-fan-card {
-  border-radius: 9% / 6%;
-  box-shadow: 0 12px 24px -12px rgb(0 0 0 / 0.5);
-  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .card-fan:hover {
-    --fan-step: 16%;
-  }
-
-  .card-fan-slot:hover {
-    z-index: 10;
-  }
-
-  .card-fan-slot:hover .card-fan-card {
-    transform: rotate(calc(var(--fan-i) * -6deg)) translateY(-5%) scale(1.15);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-fan-slot,
-  .card-fan-card {
-    transition: none;
-  }
-}
-
-/* Two icons in one spot, cross-faded on a state change: copy to copied, moon to sun. The first
-   child shows by default; [data-copied] on the button or the dark theme shows the second. */
-.icon-swap {
-  display: grid;
-}
-
-.icon-swap > * {
-  grid-area: 1 / 1;
-  transition-property: opacity, scale, filter;
-  transition-duration: 300ms;
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
-}
-
-.icon-swap > :last-child,
-[data-copied] .icon-swap > :first-child,
-.dark [data-theme-swap] .icon-swap > :first-child {
-  opacity: 0;
-  scale: 0.25;
-  filter: blur(4px);
-}
-
-[data-copied] .icon-swap > :last-child,
-.dark [data-theme-swap] .icon-swap > :last-child {
-  opacity: 1;
-  scale: 1;
-  filter: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .icon-swap > * {
-    scale: 1 !important;
-    filter: none !important;
-  }
+/* Every glyph of these fonts is as wide as Geist Mono's (0.6em), so only the height needs matching. */
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono");
+  ascent-override: 100.5%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
 }

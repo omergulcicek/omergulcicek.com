@@ -56,9 +56,21 @@ function readJpeg(bytes: Uint8Array): ImageSize | null {
   return null
 }
 
+/** The size an SVG gives itself, or that of its view box. */
+function readSvg(bytes: Uint8Array): ImageSize | null {
+  const tag = /<svg\b[^>]*>/.exec(new TextDecoder().decode(bytes))?.[0]
+  if (!tag) return null
+
+  const [, , boxWidth, boxHeight] = /viewBox="([^"]+)"/.exec(tag)?.[1]?.split(/[\s,]+/) ?? []
+  const width = Number(/\swidth="(\d+(?:\.\d+)?)(?:px)?"/.exec(tag)?.[1] ?? boxWidth)
+  const height = Number(/\sheight="(\d+(?:\.\d+)?)(?:px)?"/.exec(tag)?.[1] ?? boxHeight)
+
+  return width > 0 && height > 0 ? { width, height } : null
+}
+
 /**
- * The pixel size of a PNG, JPEG, WebP or GIF from its header bytes, or null for anything
- * else. Enough for the post images; written out because no image library is a dependency.
+ * The pixel size of an image from the first bytes of its file, or null for a format the posts do
+ * not use. Written out, because no image library is among the dependencies.
  */
 export function readImageSize(bytes: Uint8Array): ImageSize | null {
   if (bytes.length < 30) return null
@@ -66,5 +78,5 @@ export function readImageSize(bytes: Uint8Array): ImageSize | null {
   if (ascii(bytes, 0, 3) === "GIF") return readGif(bytes)
   if (ascii(bytes, 0, 4) === "RIFF" && ascii(bytes, 8, 4) === "WEBP") return readWebp(bytes)
   if (bytes[0] === 0xff && bytes[1] === 0xd8) return readJpeg(bytes)
-  return null
+  return readSvg(bytes)
 }

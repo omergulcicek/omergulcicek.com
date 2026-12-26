@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { feedResponse } from "@/features/blog/api/feed-response"
+import { feedResponse } from "@/features/blog/server/feed.server"
 
-/** The blog's RSS feed, at v10's address so existing subscriptions keep working. */
+/** The Turkish posts. */
 export const Route = createFileRoute("/feed.xml")({
-  server: { handlers: { GET: () => feedResponse("technical") } }
+  server: { handlers: { GET: () => feedResponse("blog", "tr") } }
 })

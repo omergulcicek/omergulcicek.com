@@ -1,0 +1,171 @@
+---
+title: "React Parola Inputları İçin Göster/Gizle Hooku"
+description: "Parola alanlarına göster/gizle işlevi eklemek için geliştirdiğim @virastack/password-toggle hook'unun kullanım rehberi."
+summary: "Paketin eski sürümü, bugünkü adıyla @virastack/password."
+tags: ["React"]
+published_at: "2025-06-19T12:00:00+00:00"
+updated_at: "2026-10-19T11:16:46.337122+00:00"
+featured_rank: null
+series: null
+series_order: null
+translation_slug: null
+project: "password"
+---
+
+<BlogNotice title="Paket taşındı" variant="warning">
+	Bu makaledeki <strong>@omergulcicek/password-input</strong> paketi artık{" "}
+	<a href="https://www.npmjs.com/package/@virastack/password" target="_blank" rel="noopener noreferrer">@virastack/password</a>{" "}
+	olarak <a href="https://www.virastack.com/password" target="_blank" rel="noopener noreferrer">ViraStack</a> altında yayınlanıyor. Yazıdaki <em>password-toggle</em> adı ve örnekler o dönemin sürümüne aittir.
+
+	Güncel kurulum ve kullanım için <a href="/blog/virastack-password">ViraStack Password makalesine</a> bakın.
+</BlogNotice>
+
+## @virastack/password-toggle (eski adı @omergulcicek/password-input)
+
+React projelerinde parola inputları için göster/gizle işlevselliği eklemek için birçok şey yapmamız gerekiyor. State tanımlamak, onClick eventleri yazmak, ikonları yönetmek gibi işlemler zaman alıcı ve tekrarlayıcı olabilir. Özellikle TypeScript ile çalışırken, bu işlemleri daha da karmaşık hale getirebilir.
+
+Bu ihtiyacı karşılamak için geliştirdiğim **@virastack/password-toggle** (eski adı @omergulcicek/password-input) paketi ile, TypeScript desteğiyle birlikte kolayca parola alanlarını yönetebilirsin.
+
+### 🚀 Canlı Önizleme
+
+Paketi canlı olarak denemek için: [virastack.com/password](https://www.virastack.com/password)
+
+![npm package @virastack/password-toggle](/blog/2025/06-19/password-input.webp)
+
+### Özellikler
+
+- **Parola Maskesi**: Parola alanlarında otomatik maskeleme
+- **Gizle/Göster Butonu**: Parola alanlarını göster/gizle butonu ile kontrol etme
+- **Özel İkonlar**: Herhangi bir ikon paketi ya da farklı içerikler ile uyumlu
+- **TypeScript Desteği**: Tam tip güvenliği ile geliştirme
+- **Esneklik**: Herhangi bir CSS framework veya özel stillerle çalışma
+
+### Kurulum
+
+```bash
+npm install @virastack/password-toggle
+```
+
+### Kullanım
+
+Aşağıdaki gibi kolayca entegre edebilirsin:
+
+```javascript
+import { usePasswordInput } from "@virastack/password-toggle"
+
+const { inputProps, InputWrapper, wrapperProps } = usePasswordInput({
+	password: true
+})
+
+return (
+	<InputWrapper {...wrapperProps}>
+		<input {...inputProps} />
+	</InputWrapper>
+)
+```
+
+### Özelleştirme
+
+Parola inputunu özelleştirmek için `usePasswordInput` fonksiyonuna çeşitli parametreler geçebilirsin:
+
+Varsayılan ikon Lucide React ikonlarıdır. İstersen kendi ikonlarını veya metinleri kullanabilirsin.
+
+#### Özelleştirilmiş Metinler
+
+```javascript
+import { usePasswordInput } from "@virastack/password-toggle"
+
+const { inputProps, InputWrapper, wrapperProps } = usePasswordInput({
+	password: {
+		icons: {
+			show: <span className="text-xs">Show</span>,
+			hide: <span className="text-xs">Hide</span>
+		}
+	}
+})
+
+return (
+	<InputWrapper {...wrapperProps}>
+		<input {...inputProps} />
+	</InputWrapper>
+)
+```
+
+#### Özelleştirilmiş İkon
+
+```javascript
+import { usePasswordInput } from "@virastack/password-toggle"
+import { House, Star } from "lucide-react"
+
+const { inputProps, InputWrapper, wrapperProps } = usePasswordInput({
+	password: {
+		icons: {
+			show: <House className="size-4" />,
+			hide: <Star className="size-4" />
+		}
+	}
+})
+
+return (
+	<InputWrapper {...wrapperProps}>
+		<input {...inputProps} />
+	</InputWrapper>
+)
+```
+
+#### Özelleştirilmiş sınıf isimleri
+
+```javascript
+import { usePasswordInput } from "@virastack/password-toggle"
+
+const { inputProps, InputWrapper, wrapperProps } = usePasswordInput({
+	password: true,
+	classNames: {
+		wrapper: "my-custom-wrapper", // outer container div
+		suffix: "my-custom-suffix", // right-side icon container
+		button: "my-custom-button" // toggle button element
+	}
+})
+
+return (
+	<InputWrapper {...wrapperProps}>
+		<input {...inputProps} />
+	</InputWrapper>
+)
+```
+
+#### cn() fonksiyonu
+
+Bu fonksiyon, sınıf isimlerini birleştirmek için kullanılır. Opsiyonel bir alandır. Projenizde var olan bir cn() fonksiyonunu kullanmak isterseniz, bu şekilde entegre edebilirsiniz:
+
+```javascript
+import { usePasswordInput } from "@virastack/password-toggle"
+
+import { cn } from "@/lib/utils" // your class name utility
+
+const { inputProps, InputWrapper, wrapperProps } = usePasswordInput({
+	password: true,
+	classNames: {
+		wrapper: "my-custom-wrapper",
+		suffix: "my-custom-suffix",
+		button: "my-custom-button"
+	},
+	cn // optional
+})
+
+return (
+	<InputWrapper {...wrapperProps} className="border rounded-md">
+		<input {...inputProps} className="px-3 py-2 w-full" />
+	</InputWrapper>
+)
+```
+
+### Neden @virastack/password-toggle?
+
+Bu paket, React projelerinde parola inputları için göster/gizle işlevselliğini kolayca eklemek amacıyla tasarlandı. TypeScript desteği ile birlikte, esnek ve özelleştirilebilir bir çözüm sunuyor. Ayrıca, farklı ikon setleri ve stillerle uyumlu çalışabilmesi sayesinde projelerinizde rahatlıkla kullanabilirsiniz.
+
+---
+
+### Katkıda Bulun
+
+GitHub üzerinden açık kaynak olarak geliştirmekteyim. Herhangi bir sorunla karşılaştığınızda issue açabilir veya PR gönderebilirsiniz.

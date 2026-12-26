@@ -1,4 +1,6 @@
 .next
+content
+content-drafts
 .output
 dist
 node_modules

@@ -2,44 +2,46 @@ import { useEffect } from "react"
 
 import { env } from "@/env"
 
-const SCRIPT_ID = "google-analytics-gtag"
+const SCRIPT_ID = "google-analytics"
 
-function loadGoogleAnalytics(gaId: string) {
+/** Google reads only real `arguments` objects from the queue and silently skips arrays. */
+const gtag: (...args: unknown[]) => void = function () {
+  window.dataLayer = window.dataLayer ?? []
+  window.dataLayer.push(arguments)
+}
+
+function load(gaId: string) {
   if (document.getElementById(SCRIPT_ID)) return
 
-  window.dataLayer = window.dataLayer ?? []
-  // gtag.js reads only `arguments` objects from the queue, and skips an array.
-  window.gtag = function (..._args: unknown[]) {
-    window.dataLayer?.push(arguments)
-  }
-  window.gtag("js", new Date())
-  window.gtag("config", gaId)
+  gtag("js", new Date())
+  gtag("config", gaId)
 
   const script = document.createElement("script")
   script.id = SCRIPT_ID
   script.async = true
   script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`
-  document.head.appendChild(script)
+  document.head.append(script)
 }
 
 /**
- * Google Analytics 4 in production builds only. The script loads when the browser is idle, so it
- * never competes with the page. Google counts each client-side navigation by itself (enhanced
- * measurement, page changes from browser history), so sending them here would count them twice.
+ * Google Analytics 4, in the live build only. The script waits until the browser is idle. Google
+ * counts the pages opened in the app by itself, so sending them here would count them twice.
  */
-export function GoogleAnalytics() {
-  const gaId = import.meta.env.PROD ? env.VITE_GA_ID : undefined
-
+export function GoogleAnalytics({
+  gaId = import.meta.env.PROD ? env.VITE_GA_ID : undefined
+}: {
+  gaId?: string
+}) {
   useEffect(() => {
     if (!gaId) return
 
-    if ("requestIdleCallback" in window) {
-      const idleId = window.requestIdleCallback(() => loadGoogleAnalytics(gaId), { timeout: 3000 })
-      return () => window.cancelIdleCallback(idleId)
+    // Safari has no requestIdleCallback.
+    if (!("requestIdleCallback" in window)) {
+      const timer = globalThis.setTimeout(() => load(gaId), 2000)
+      return () => globalThis.clearTimeout(timer)
     }
-
-    const timeoutId = globalThis.setTimeout(() => loadGoogleAnalytics(gaId), 2000)
-    return () => globalThis.clearTimeout(timeoutId)
+    const idle = window.requestIdleCallback(() => load(gaId), { timeout: 3000 })
+    return () => window.cancelIdleCallback(idle)
   }, [gaId])
 
   return null

@@ -1,24 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { cn } from "cn"
 
+import { MAIN_CONTENT_ID } from "@/constants/site-nav.constants"
+import { SITE_PAGES } from "@/constants/site-pages.constants"
 import { pageHead } from "@/config/seo.config"
 
-import { PageHeader } from "@/components/shared/PageHeader"
-import { readingWidthClass } from "@/components/shared/surface.styles"
-import { JourneyTimeline } from "@/features/journey/components/JourneyTimeline"
-import * as m from "@/paraglide/messages.js"
+import { AllMilestones } from "@/features/milestones/components/AllMilestones"
 
 export const Route = createFileRoute("/{-$lang}/journey")({
-  head: () =>
-    pageHead({ path: "/journey", title: m.journey_title(), description: m.journey_description() }),
-  component: JourneyPage
+  head: () => pageHead(SITE_PAGES.journey),
+  component: Journey
 })
 
-function JourneyPage() {
+function Journey() {
   return (
-    <div className={cn("flex flex-col gap-8", readingWidthClass)}>
-      <PageHeader title={m.journey_title()} description={m.journey_description()} />
-      <JourneyTimeline />
-    </div>
+    <main
+      id={MAIN_CONTENT_ID}
+      className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 py-12 sm:px-6 md:px-0"
+    >
+      <AllMilestones />
+    </main>
   )
 }

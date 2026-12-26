@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 
+import { ICONS } from "@/constants/icons.constants"
 import { siteConfig } from "@/config/site.config"
 
 export const Route = createFileRoute("/site.webmanifest")({
@@ -12,14 +13,12 @@ export const Route = createFileRoute("/site.webmanifest")({
           description: siteConfig.description,
           start_url: "/",
           display: "standalone",
-          background_color: "#ffffff",
-          theme_color: "#ffffff",
-          // Drawn from the çintemani tile by `pnpm favicon`.
-          icons: [192, 512].map((size) => ({
-            src: `/icon-${size}.png`,
-            sizes: `${size}x${size}`,
-            type: "image/png"
-          }))
+          background_color: "#0a0a0a",
+          theme_color: "#0a0a0a",
+          icons: [
+            { src: ICONS.png192, sizes: "192x192", type: "image/png" },
+            { src: ICONS.png512, sizes: "512x512", type: "image/png" }
+          ]
         }
 
         return Response.json(manifest, {

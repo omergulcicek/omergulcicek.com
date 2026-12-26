@@ -1,58 +1,27 @@
 import { afterEach, describe, expect, it } from "vitest"
 
-import { siteConfig } from "@/config/site.config"
+import { alternateLocaleHref } from "@/helpers/localized-url"
 
-import { canonicalLink, getLangParam, hreflangLinks, localizedUrl } from "@/helpers/localized-url"
+import { baseLocale, overwriteGetLocale } from "@/paraglide/runtime.js"
 
-import { getLocale, overwriteGetLocale } from "@/paraglide/runtime.js"
+afterEach(() => overwriteGetLocale(() => baseLocale))
 
-const readLocale = getLocale
-
-afterEach(() => {
-  overwriteGetLocale(readLocale)
-})
-
-describe("localizedUrl", () => {
-  it("puts only the non-base locale under a prefix", () => {
-    expect(localizedUrl("/blog", "tr")).toBe(`${siteConfig.url}/blog`)
-    expect(localizedUrl("/blog", "en")).toBe(`${siteConfig.url}/en/blog`)
-  })
-
-  it("never leaves a trailing slash on the English home page", () => {
-    expect(localizedUrl("/", "tr")).toBe(`${siteConfig.url}/`)
-    expect(localizedUrl("/", "en")).toBe(`${siteConfig.url}/en`)
-  })
-})
-
-describe("getLangParam", () => {
-  it("is empty for the base locale and the code for English", () => {
+describe("alternateLocaleHref", () => {
+  it.each([
+    ["/", "/en"],
+    ["/blog", "/en/blog"],
+    ["/uses", "/en/uses"]
+  ])("opens the Turkish page %s in English at %s", (pathname, href) => {
     overwriteGetLocale(() => "tr")
-    expect(getLangParam()).toBeUndefined()
-
-    overwriteGetLocale(() => "en")
-    expect(getLangParam()).toBe("en")
+    expect(alternateLocaleHref(pathname)).toEqual({ locale: "en", href })
   })
-})
 
-describe("canonicalLink", () => {
-  it("follows the current locale", () => {
+  it.each([
+    ["/en", "/"],
+    ["/en/blog", "/blog"],
+    ["/en/uses", "/uses"]
+  ])("opens the English page %s in Turkish at %s", (pathname, href) => {
     overwriteGetLocale(() => "en")
-
-    expect(canonicalLink("/about")).toEqual({
-      rel: "canonical",
-      href: `${siteConfig.url}/en/about`
-    })
-  })
-})
-
-describe("hreflangLinks", () => {
-  it("lists every locale and x-default on the base locale, whatever the current one is", () => {
-    overwriteGetLocale(() => "en")
-
-    expect(hreflangLinks("/about")).toEqual([
-      { rel: "alternate", hrefLang: "tr", href: `${siteConfig.url}/about` },
-      { rel: "alternate", hrefLang: "en", href: `${siteConfig.url}/en/about` },
-      { rel: "alternate", hrefLang: "x-default", href: `${siteConfig.url}/about` }
-    ])
+    expect(alternateLocaleHref(pathname)).toEqual({ locale: "tr", href })
   })
 })

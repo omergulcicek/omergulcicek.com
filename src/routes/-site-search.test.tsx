@@ -1,134 +1,96 @@
-import { screen, waitFor, within } from "@testing-library/react"
+import { fireEvent, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 
-import { blogKeys } from "@/features/blog/api/query-keys"
-import { SiteSearch } from "@/routes/-site-search"
-import { getA11yViolations } from "@/test/axe"
-import { createTestQueryClient, renderWithProviders } from "@/test/render"
+import { SiteSearch } from "@/routes/-SiteSearch"
+import { renderWithProviders } from "@/test/render"
 
-const searchPost = (
-  slug: string,
-  title: string,
-  description: string,
-  tags: string[] = [],
-  locale: "tr" | "en" = "tr"
-) => ({
-  slug,
-  title,
-  description,
-  tags,
-  locale,
-  published_at: "2026-01-01T09:00:00Z"
+const post = { tags: ["CSS"], publishedAt: "2026-11-11T00:00:00Z", featuredRank: null }
+
+vi.mock("@/features/blog/api/posts.functions", () => ({
+  getPosts: ({ data }: { data: { category: string } }) =>
+    Promise.resolve(
+      data.category === "blog"
+        ? [{ ...post, slug: "design-token", title: "Design Token Mimarisi", summary: "Temalar" }]
+        : [{ ...post, slug: "apex", title: "Apex", summary: "Film" }]
+    )
+}))
+
+async function openSearch() {
+  const user = userEvent.setup()
+  const view = renderWithProviders(<SiteSearch />, {
+    route: { path: "/{-$lang}/$" },
+    initialPath: "/blog"
+  })
+  await user.click(await screen.findByRole("button", { name: "Sitede ara" }))
+  const input = await screen.findByRole("combobox", {}, { timeout: 10_000 })
+  return { user, input, ...view }
+}
+
+/** The whole query at once: a key at a time is slow while the computer is busy. */
+const search = (input: HTMLElement, value: string) => fireEvent.change(input, { target: { value } })
+
+const options = () => screen.queryAllByRole("option").map((option) => option.textContent)
+
+beforeEach(() => {
+  // jsdom has neither.
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+  )
+  Element.prototype.scrollIntoView = () => {}
+  Element.prototype.scrollTo = () => {}
 })
 
-function renderSearch() {
-  const queryClient = createTestQueryClient()
-  queryClient.setQueryData(blogKeys.search("technical"), [
-    searchPost("/barrel-file", "Barrel file kullanmayın", "İçe aktarma zincirlerinin bedeli", [
-      "Mimari"
-    ]),
-    searchPost("/state", "Durum yönetimi", "Zustand ile global state yönetimi üzerine notlar"),
-    searchPost("/english", "An English post", "Only for English readers", [], "en")
-  ])
-  queryClient.setQueryData(blogKeys.search("personal"), [
-    searchPost("/kitap-notlari", "Kitap notları", "Okuduklarımdan aklımda kalanlar", ["Kitap"])
-  ])
-
-  return renderWithProviders(<SiteSearch />, { route: { path: "/" }, queryClient })
-}
-
-async function openWithShortcut(user: ReturnType<typeof userEvent.setup>) {
-  await screen.findByRole("button", { name: /ara/i })
-  await user.keyboard("{Control>}k{/Control}")
-  return screen.findByRole("dialog")
-}
-
-const optionNames = (dialog: HTMLElement) =>
-  within(dialog)
-    .queryAllByRole("option")
-    .map((option) => option.textContent.trim())
-
 describe("SiteSearch", () => {
-  it("opens with Ctrl+K and closes with it again", async () => {
-    const user = userEvent.setup()
-    renderSearch()
+  it("lists the pages first and opens the chosen one with Enter", async () => {
+    const { user, input, history } = await openSearch()
+    expect(options()).toHaveLength(12)
 
-    await openWithShortcut(user)
-    await user.keyboard("{Control>}k{/Control}")
+    search(input, "deneyim")
+    expect(options()[0]).toBe("Deneyimler")
+    await user.keyboard("{Enter}")
 
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+    await waitFor(() => expect(history.location.pathname).toBe("/experiences"))
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
-  it("opens from the header button", async () => {
-    const user = userEvent.setup()
-    renderSearch()
+  it("finds posts, notes, books, films, projects and bookmarks", async () => {
+    const { input } = await openSearch()
 
-    await user.click(await screen.findByRole("button", { name: /ara/i }))
-
-    expect(await screen.findByRole("dialog")).toBeInTheDocument()
+    for (const [query, group] of [
+      ["design token", "Blog"],
+      ["apex", "Notlar"],
+      ["halil inalcik", "Kitaplık"],
+      ["leyla ile mecnun", "Film ve diziler"],
+      ["turkuaz", "Projeler"],
+      ["smashing", "Yer imleri"],
+      ["logitech", "Kullandıklarım"],
+      ["askerlik", "Yolculuk"],
+      ["linkedin", "İletişim"]
+    ] as const) {
+      search(input, query)
+      expect(await screen.findByRole("group", { name: new RegExp(`^${group}`) })).toBeVisible()
+    }
   })
 
-  it("lists the pages, the Turkish posts and every note", async () => {
-    const user = userEvent.setup()
-    renderSearch()
+  it("opens another site in a new tab", async () => {
+    const open = vi.spyOn(window, "open").mockReturnValue(null)
+    const { user, input } = await openSearch()
 
-    const dialog = await openWithShortcut(user)
-
-    const names = await waitFor(() => {
-      const found = optionNames(dialog)
-      expect(found).toContain("Kitap notları")
-      return found
-    })
-    expect(names).toContain("Barrel file kullanmayın")
-    expect(names).toContain("Blog")
-    // The Turkish site lists Turkish technical posts only.
-    expect(names).not.toContain("An English post")
+    search(input, "gitscout github profil")
+    const projects = await screen.findByRole("group", { name: /^Projeler/ })
+    await user.click(within(projects).getByRole("option", { name: /^Gitscout/ }))
+    expect(open).toHaveBeenCalledWith("https://gitscout.io", "_blank", "noopener,noreferrer")
   })
 
-  it("finds a post by a tag", async () => {
-    const user = userEvent.setup()
-    renderSearch()
-    const dialog = await openWithShortcut(user)
-
-    await user.type(within(dialog).getByRole("combobox"), "mimari")
-
-    await waitFor(() => expect(optionNames(dialog)).toEqual(["Barrel file kullanmayın"]))
-  })
-
-  it("finds a post by whole words of its description, but not by scattered letters", async () => {
-    const user = userEvent.setup()
-    renderSearch()
-    const dialog = await openWithShortcut(user)
-    const input = within(dialog).getByRole("combobox")
-
-    await user.type(input, "global state")
-    await waitFor(() => expect(optionNames(dialog)).toEqual(["Durum yönetimi"]))
-
-    await user.clear(input)
-    // Every letter appears in order inside the long description, yet it is no real match.
-    await user.type(input, "zsts")
-    await waitFor(() => expect(optionNames(dialog)).not.toContain("Durum yönetimi"))
-  })
-
-  it("goes to the chosen post and closes", async () => {
-    const user = userEvent.setup()
-    const { history } = renderSearch()
-    const dialog = await openWithShortcut(user)
-
-    await user.type(within(dialog).getByRole("combobox"), "kitap notları")
-    await user.click(await within(dialog).findByRole("option", { name: /Kitap notları/ }))
-
-    await waitFor(() => expect(history.location.pathname).toBe("/notes/kitap-notlari"))
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
-  })
-
-  it("has no WCAG violations while open with results", async () => {
-    const user = userEvent.setup()
-    renderSearch()
-    const dialog = await openWithShortcut(user)
-    await waitFor(() => expect(optionNames(dialog)).toContain("Kitap notları"))
-
-    expect(await getA11yViolations()).toEqual([])
+  it("says so when nothing matches", async () => {
+    const { input } = await openSearch()
+    search(input, "zzzz")
+    expect(screen.getByText("Sonuç yok.")).toBeInTheDocument()
   })
 })

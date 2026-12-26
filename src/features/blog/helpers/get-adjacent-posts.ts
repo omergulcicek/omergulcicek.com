@@ -1,12 +1,8 @@
-type ListedPost = { slug: string }
+/** The posts right before and after one in time. The list comes newest first. */
+export function getAdjacentPosts<T extends { slug: string }>(posts: readonly T[], slug: string) {
+  const index = posts.findIndex((post) => post.slug === slug)
+  // A draft has no place in time yet.
+  if (index === -1) return { previous: null, next: null }
 
-/**
- * The posts around one in a newest-first list: `previous` is the older one, `next` the newer.
- * `slug` is the route param, without the leading slash the database keeps.
- */
-export function getAdjacentPosts<T extends ListedPost>(posts: readonly T[], slug: string) {
-  const index = posts.findIndex((post) => post.slug.replace(/^\//, "") === slug)
-  if (index === -1) return { previous: undefined, next: undefined }
-
-  return { previous: posts[index + 1], next: index > 0 ? posts[index - 1] : undefined }
+  return { previous: posts[index + 1] ?? null, next: posts[index - 1] ?? null }
 }

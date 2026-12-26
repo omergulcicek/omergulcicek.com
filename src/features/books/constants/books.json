@@ -1,0 +1,2000 @@
+[
+  {
+    "id": "sir-arthur-conan-doyle-suphe-asla-uyumaz",
+    "title": "Şüphe Asla Uyumaz",
+    "authors": ["Sir Arthur Conan Doyle"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/suphe-asla-uyumaz/605893.html",
+    "hasCover": true,
+    "color": "#39758e"
+  },
+  {
+    "id": "sir-arthur-conan-doyle-suc-detayda-saklidir",
+    "title": "Suç Detayda Saklıdır",
+    "authors": ["Sir Arthur Conan Doyle"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/suc-detayda-saklidir/605890.html",
+    "hasCover": true,
+    "color": "#28654e"
+  },
+  {
+    "id": "sir-arthur-conan-doyle-gercekler-kanit-ister",
+    "title": "Gerçekler Kanıt İster",
+    "authors": ["Sir Arthur Conan Doyle"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/gercekler-kanit-ister/605894.html",
+    "hasCover": true,
+    "color": "#91603a"
+  },
+  {
+    "id": "sir-arthur-conan-doyle-aklin-suphesi-sucun-gercegidir",
+    "title": "Aklın Şüphesi Suçun Gerçeğidir",
+    "authors": ["Sir Arthur Conan Doyle"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/aklin-suphesi-sucun-gercegidir/605892.html",
+    "hasCover": true,
+    "color": "#9d3f64"
+  },
+  {
+    "id": "sir-arthur-conan-doyle-akil-oyunlarinin-golgesinde",
+    "title": "Akıl Oyunlarının Gölgesinde",
+    "authors": ["Sir Arthur Conan Doyle"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/akil-oyunlarinin-golgesinde/605891.html",
+    "hasCover": true,
+    "color": "#94403b"
+  },
+  {
+    "id": "piyon-321683",
+    "title": "Piyon",
+    "authors": ["Michael Sikkofield"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/piyon/321683.html",
+    "hasCover": true,
+    "color": "#652c28"
+  },
+  {
+    "id": "ismail-hakki-aydin-vecizelerim",
+    "title": "Vecizelerim (Aforizmalar)",
+    "authors": ["İsmail Hakkı Aydın"],
+    "genre": "philosophy",
+    "url": "https://www.kitapyurdu.com/kitap/vecizelerim/640686.html",
+    "hasCover": true,
+    "color": "#4b391e"
+  },
+  {
+    "id": "ismail-hakki-aydin-yasam-5-0-kuantik-dusunce-sarmali",
+    "title": "Yaşam 5.0: Kuantik Düşünce Sarmalı",
+    "authors": ["İsmail Hakkı Aydın"],
+    "genre": "science",
+    "url": "https://www.kitapyurdu.com/kitap/yasam-50-chatgpt-kuantik-dusunce-sarmali/655336.html",
+    "hasCover": true,
+    "color": "#39778f"
+  },
+  {
+    "id": "ismail-hakki-aydin-homo-deyyus",
+    "title": "Homo Deyyus",
+    "authors": ["İsmail Hakkı Aydın"],
+    "genre": "science",
+    "url": "https://www.kitapyurdu.com/kitap/homo-deyyus-kiyamet-serisi-1/709752.html",
+    "hasCover": true,
+    "color": "#ad6645"
+  },
+  {
+    "id": "ismail-hakki-aydin-ve-tanri-beyni-yaratti",
+    "title": "ve Tanrı Beyni Yarattı",
+    "authors": ["İsmail Hakkı Aydın"],
+    "genre": "science",
+    "url": "https://www.kitapyurdu.com/kitap/ve-tanri-beyni-yaratti-bilim-felsefesi-serisi-1/614142.html",
+    "hasCover": true,
+    "color": "#295631"
+  },
+  {
+    "id": "ismail-hakki-aydin-frekansa-burundum-beyin-diye-gorundum",
+    "title": "Frekansa Büründüm Beyin Diye Göründüm",
+    "authors": ["İsmail Hakkı Aydın"],
+    "genre": "science",
+    "url": "https://www.kitapyurdu.com/kitap/frekansa-burundum-beyin-diye-gorundum/634222.html",
+    "hasCover": true,
+    "color": "#ad9645"
+  },
+  {
+    "id": "ismail-hakki-aydin-frekanslar-aleminde-kainat-beyne-kucuk-noron-kainata-buyuk",
+    "title": "Frekanslar Âleminde Kâinat Beyne Küçük, Nöron Kâinata Büyük",
+    "authors": ["İsmail Hakkı Aydın"],
+    "genre": "science",
+    "url": "https://www.kitapyurdu.com/kitap/frekanslar-aleminde-kainat-beyne-kucuk-noron-kainata-buyuk/677390.html",
+    "hasCover": true,
+    "color": "#26485f"
+  },
+  {
+    "id": "ismail-hakki-aydin-felsefe-karada-yuzme-denizde-yurume-sanatidir",
+    "title": "Felsefe Karada Yüzme Denizde Yürüme Sanatıdır",
+    "authors": ["İsmail Hakkı Aydın"],
+    "genre": "philosophy",
+    "url": "https://www.kitapyurdu.com/kitap/felsefe-karada-yuzme-denizde-yurume-sanatidir/664622.html",
+    "hasCover": true,
+    "color": "#65ada6"
+  },
+  {
+    "id": "ismail-hakki-aydin-insan-endiseli-bir-damla-hem-parcacik-hem-dalga",
+    "title": "İnsan Endişeli Bir Damla Hem Parçacık Hem Dalga",
+    "authors": ["İsmail Hakkı Aydın"],
+    "genre": "science",
+    "url": "https://www.kitapyurdu.com/kitap/insan-endiseli-bir-damla-hem-parcacik-hem-dalga/645542.html",
+    "hasCover": true,
+    "color": "#953c6c"
+  },
+  {
+    "id": "pinar-ulgen-orta-cag-avrupasinda-ask-tutku-entrika-ve-romantizm",
+    "title": "Orta Çağ Avrupa'sında Aşk, Tutku, Entrika ve Romantizm",
+    "authors": ["Pınar Ülgen"],
+    "genre": "world-civilizations",
+    "url": "https://www.kitapyurdu.com/kitap/orta-cag-avrupasinda-ask-tutku-entrika-ve-romantizm/657630.html",
+    "hasCover": true,
+    "color": "#a15042"
+  },
+  {
+    "id": "onur-inal-peradan-beyogluna",
+    "title": "Pera'dan Beyoğlu'na",
+    "authors": ["Onur İnal"],
+    "genre": "city-history",
+    "url": "https://www.kitapyurdu.com/kitap/peradan-beyogluna/84294.html",
+    "hasCover": true,
+    "color": "#a0897a"
+  },
+  {
+    "id": "ramazan-sesen-ibn-fadlan-seyahatnamesi",
+    "title": "İbn Fadlan Seyahatnamesi",
+    "authors": ["Ramazan Şeşen"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/ibn-fadlan-seyahatnamesi/143842.html",
+    "hasCover": true,
+    "color": "#ad7845"
+  },
+  {
+    "id": "ahmet-faik-ozbilge-fener-balat-ayvansaray",
+    "title": "Fener - Balat - Ayvansaray",
+    "authors": ["Ahmet Faik Özbilge"],
+    "genre": "city-history",
+    "url": "https://www.kitapyurdu.com/kitap/fener-balat-ayvansaray/125746.html",
+    "hasCover": true,
+    "color": "#6891ad"
+  },
+  {
+    "id": "59-yuz-portreler-457862",
+    "title": "59 Yüz / Portreler",
+    "authors": ["Necmettin Asma"],
+    "genre": "biography",
+    "url": "https://www.kitapyurdu.com/kitap/59-yuz-portreler/457862.html",
+    "hasCover": true,
+    "color": "#ad5649"
+  },
+  {
+    "id": "kolektif-ahmet-emre-bilgili-sehir-ve-kultur-istanbul",
+    "title": "Şehir ve Kültür: İstanbul",
+    "authors": ["Ahmet Emre Bilgili"],
+    "genre": "city-history",
+    "url": "https://www.kitapyurdu.com/kitap/sehir-ve-kultur-istanbul/627493.html",
+    "hasCover": true,
+    "color": "#646d65"
+  },
+  {
+    "id": "mircea-eliade-mitlerin-ozellikleri",
+    "title": "Mitlerin Özellikleri",
+    "authors": ["Mircea Eliade"],
+    "genre": "world-civilizations",
+    "url": "https://www.kitapyurdu.com/kitap/mitlerin-ozellikleri/401752.html",
+    "hasCover": true,
+    "color": "#ad6857"
+  },
+  {
+    "id": "alev-alatli-hafazanallah",
+    "title": "Hafazanallah",
+    "authors": ["Alev Alatlı"],
+    "genre": "philosophy",
+    "url": "https://www.kitapyurdu.com/kitap/all-american-heman-hafazanallah-nasihatname-ii/510545.html",
+    "hasCover": true,
+    "color": "#6d8034"
+  },
+  {
+    "id": "ali-fuad-basgil-genclerle-basbasa",
+    "title": "Gençlerle Başbaşa",
+    "authors": ["Ali Fuad Başgil"],
+    "genre": "self-improvement",
+    "url": "https://www.kitapyurdu.com/kitap/genclerle-basbasa/148246.html",
+    "hasCover": true,
+    "color": "#a3414b"
+  },
+  {
+    "id": "sadece-aptallar-8-saat-uyur-81650",
+    "title": "Sadece Aptallar 8 Saat Uyur",
+    "authors": ["Erdal Demirkıran"],
+    "genre": "self-improvement",
+    "url": "https://www.kitapyurdu.com/kitap/sadece-aptallar-8-saat-uyur/81650.html",
+    "hasCover": true,
+    "color": "#73302e"
+  },
+  {
+    "id": "faruk-ondag-bi-musaade-sinavim-var",
+    "title": "Bi' Müsaade Sınavım Var",
+    "authors": ["Faruk Öndağ"],
+    "genre": "self-improvement",
+    "url": "https://www.kitapyurdu.com/kitap/bi-musaade-sinavim-var/289860.html",
+    "hasCover": true,
+    "color": "#373b6d"
+  },
+  {
+    "id": "ilber-ortayli-bir-omur-nasil-yasanir",
+    "title": "Bir Ömür Nasıl Yaşanır?",
+    "authors": ["İlber Ortaylı"],
+    "genre": "self-improvement",
+    "url": "https://www.kitapyurdu.com/kitap/bir-omur-nasil-yasanir-hayatta-dogru-secimler-icin-oneriler/493305.html",
+    "hasCover": true,
+    "color": "#ad4749"
+  },
+  {
+    "id": "ilber-ortayli-insan-gelecegini-nasil-kurar",
+    "title": "İnsan Geleceğini Nasıl Kurar?",
+    "authors": ["İlber Ortaylı"],
+    "genre": "self-improvement",
+    "url": "https://www.kitapyurdu.com/kitap/insan-gelecegini-nasil-kurar-kendini-insa-etmenin-yollari/609007.html",
+    "hasCover": true,
+    "color": "#ad8445"
+  },
+  {
+    "id": "japonizm-ciltli-499470",
+    "title": "Japonizm",
+    "authors": ["Erin Niimi Longhurst"],
+    "genre": "world-civilizations",
+    "url": "https://www.kitapyurdu.com/kitap/japonizm-ciltli/499470.html",
+    "hasCover": true,
+    "color": "#3e7185"
+  },
+  {
+    "id": "japon-savas-sanati-busido-396401",
+    "title": "Buşido: Japon Savaşçı Yolu",
+    "authors": ["Inazo Nitobe"],
+    "genre": "world-civilizations",
+    "url": "https://www.kitapyurdu.com/kitap/japon-savas-sanati-busido/396401.html",
+    "hasCover": true,
+    "color": "#a29365"
+  },
+  {
+    "id": "e-a-wallis-budge-antik-misir-edebiyati",
+    "title": "Antik Mısır Edebiyatı",
+    "authors": ["E. A. Wallis Budge"],
+    "genre": "world-civilizations",
+    "url": "https://www.kitapyurdu.com/kitap/antik-misir-edebiyati-yazinsal-metinler/127717.html",
+    "hasCover": true,
+    "color": "#ad9a45"
+  },
+  {
+    "id": "donald-a-mackenzie-babil-ve-asur-mitleri",
+    "title": "Babil ve Asur Mitleri",
+    "authors": ["Donald A. Mackenzie"],
+    "genre": "world-civilizations",
+    "url": "https://www.kitapyurdu.com/kitap/babil-ve-asur-efsaneleri-mitlerin-kokenine-yolculuk/685412.html",
+    "hasCover": true,
+    "color": "#5a4635"
+  },
+  {
+    "id": "serdar-tuncer-sermayem-yok-derdimden-baska",
+    "title": "Sermayem Yok Derdimden Başka",
+    "authors": ["Serdar Tuncer"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/sermayem-yok-derdimden-baska/454096.html",
+    "hasCover": true,
+    "color": "#97abad"
+  },
+  {
+    "id": "serdar-tuncer-hicbir-zaman-hicbir-sey",
+    "title": "Hiçbir Zaman Hiçbir Şey",
+    "authors": ["Serdar Tuncer"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/hicbir-zaman-hicbir-sey/682179.html",
+    "hasCover": true,
+    "color": "#735133"
+  },
+  {
+    "id": "ahmed-yuksel-ozemre-uskudarda-bir-attar-dukkani",
+    "title": "Üsküdar'da Bir Attar Dükkânı",
+    "authors": ["Ahmed Yüksel Özemre"],
+    "genre": "biography",
+    "url": "https://www.kitapyurdu.com/kitap/uskudarda-bir-attar-dukkani/27134.html",
+    "hasCover": true,
+    "color": "#8d3847"
+  },
+  {
+    "id": "medeniyet-tasavvuru-futuhati-medeniyyeye-giris-607691",
+    "title": "Medeniyet Tasavvuru",
+    "authors": ["Yusuf Kaplan"],
+    "genre": "philosophy",
+    "url": "https://www.kitapyurdu.com/kitap/medeniyet-tasavvuru-futuhati-medeniyyeye-giris-/607691.html",
+    "hasCover": true,
+    "color": "#ad9445"
+  },
+  {
+    "id": "okumak-nedir-663010",
+    "title": "Okumak Nedir?",
+    "authors": ["Yusuf Kaplan"],
+    "genre": "philosophy",
+    "url": "https://www.kitapyurdu.com/kitap/okumak-nedir/663010.html",
+    "hasCover": true,
+    "color": "#6687a2"
+  },
+  {
+    "id": "turkiyenin-maarif-davasi-4879",
+    "title": "Türkiye'nin Maarif Dâvası",
+    "authors": ["Nurettin Topçu"],
+    "genre": "philosophy",
+    "url": "https://www.kitapyurdu.com/kitap/turkiyenin-maarif-davasi/4879.html",
+    "hasCover": true,
+    "color": "#97893c"
+  },
+  {
+    "id": "kesintisiz-ogrenme-42711",
+    "title": "Kesintisiz Öğrenme",
+    "authors": ["Mümin Sekman"],
+    "genre": "self-improvement",
+    "url": "https://www.kitapyurdu.com/kitap/kesintisiz-ogrenme/42711.html",
+    "hasCover": true,
+    "color": "#909298"
+  },
+  {
+    "id": "jeremy-stangroom-einstein-bulmacasi-2",
+    "title": "Einstein Bulmacası 2",
+    "authors": ["Jeremy Stangroom"],
+    "genre": "science",
+    "url": "https://www.kitapyurdu.com/kitap/einstein-bulmacasi-2-aklinizin-sinirlarini-zorlayacak-bulmaca-ve-paradokslar/343350.html",
+    "hasCover": true,
+    "color": "#ad9169"
+  },
+  {
+    "id": "jeremy-stangroom-einstein-bulmacasi",
+    "title": "Einstein Bulmacası",
+    "authors": ["Jeremy Stangroom"],
+    "genre": "science",
+    "url": "https://www.kitapyurdu.com/kitap/einstein-bulmacasi-2-aklinizin-sinirlarini-zorlayacak-bulmaca-ve-paradokslar/343350.html",
+    "hasCover": true,
+    "color": "#ad9169"
+  },
+  {
+    "id": "ruh-adam-588450",
+    "title": "Ruh Adam",
+    "authors": ["Hüseyin Nihal Atsız"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/ruh-adam-/588450.html",
+    "hasCover": true,
+    "color": "#454142"
+  },
+  {
+    "id": "bozkurtlar-243385",
+    "title": "Bozkurtlar",
+    "authors": ["Hüseyin Nihal Atsız"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/bozkurtlar/243385.html",
+    "hasCover": true,
+    "color": "#2a3545"
+  },
+  {
+    "id": "turk-ulkusu-251501",
+    "title": "Türk Ülküsü",
+    "authors": ["Hüseyin Nihal Atsız"],
+    "genre": "philosophy",
+    "url": "https://www.kitapyurdu.com/kitap/turk-ulkusu/251501.html",
+    "hasCover": true,
+    "color": "#43907b"
+  },
+  {
+    "id": "turancilik-milli-degerler-ve-genclik-251503",
+    "title": "Turancılık, Millî Değerler ve Gençlik",
+    "authors": ["Hüseyin Nihal Atsız"],
+    "genre": "philosophy",
+    "url": "https://www.kitapyurdu.com/kitap/turancilik-milli-degerler-ve-genclik/251503.html",
+    "hasCover": true,
+    "color": "#a7a896"
+  },
+  {
+    "id": "turk-tarihinde-meseleler-246740",
+    "title": "Türk Tarihinde Meseleler",
+    "authors": ["Hüseyin Nihal Atsız"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/turk-tarihinde-meseleler/246740.html",
+    "hasCover": true,
+    "color": "#2e4f57"
+  },
+  {
+    "id": "deli-kurt-243383",
+    "title": "Deli Kurt",
+    "authors": ["Hüseyin Nihal Atsız"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/deli-kurt/243383.html",
+    "hasCover": true,
+    "color": "#682e33"
+  },
+  {
+    "id": "yollarin-sonu-595418",
+    "title": "Yolların Sonu",
+    "authors": ["Hüseyin Nihal Atsız"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/yollarin-sonu/595418.html",
+    "hasCover": true,
+    "color": "#adadab"
+  },
+  {
+    "id": "atsiz-hikayeler-452636",
+    "title": "Hikâyeler",
+    "authors": ["Hüseyin Nihal Atsız"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/atsiz-hikayeler/452636.html",
+    "hasCover": true,
+    "color": "#ada445"
+  },
+  {
+    "id": "james-clear-atomik-aliskanliklar",
+    "title": "Atomik Alışkanlıklar",
+    "authors": ["James Clear"],
+    "genre": "self-improvement",
+    "url": "https://www.kitapyurdu.com/kitap/atomik-aliskanliklar/540793.html",
+    "hasCover": true,
+    "color": "#ad9265"
+  },
+  {
+    "id": "gelecegi-kesfedenler-dijital-cagin-biyografisi-416958",
+    "title": "Geleceği Keşfedenler",
+    "authors": ["Walter Isaacson"],
+    "genre": "biography",
+    "url": "https://www.kitapyurdu.com/kitap/gelecegi-kesfedenler-dijital-cagin-biyografisi/416958.html",
+    "hasCover": true,
+    "color": "#969490"
+  },
+  {
+    "id": "suat-taser-konusma-egitimi",
+    "title": "Konuşma Eğitimi",
+    "authors": ["Suat Taşer"],
+    "genre": "self-improvement",
+    "url": "https://www.kitapyurdu.com/kitap/konusma-egitimi/137838.html",
+    "hasCover": true,
+    "color": "#7a5035"
+  },
+  {
+    "id": "yoksulluk-icimizde-4775",
+    "title": "Yoksulluk İçimizde",
+    "authors": ["Mustafa Kutlu"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/yoksulluk-icimizde/4775.html",
+    "hasCover": true,
+    "color": "#948c7f"
+  },
+  {
+    "id": "ya-tahammul-ya-sefer-4801",
+    "title": "Ya Tahammül Ya Sefer",
+    "authors": ["Mustafa Kutlu"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/ya-tahammul-ya-sefer/4801.html",
+    "hasCover": true,
+    "color": "#459e9a"
+  },
+  {
+    "id": "uzun-hikaye-19088",
+    "title": "Uzun Hikâye",
+    "authors": ["Mustafa Kutlu"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/uzun-hikaye/19088.html",
+    "hasCover": true,
+    "color": "#5a5434"
+  },
+  {
+    "id": "sir-4798",
+    "title": "Sır",
+    "authors": ["Mustafa Kutlu"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/sir/4798.html",
+    "hasCover": true,
+    "color": "#ad7445"
+  },
+  {
+    "id": "bu-boyledir-4776",
+    "title": "Bu Böyledir",
+    "authors": ["Mustafa Kutlu"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/bu-boyledir/4776.html",
+    "hasCover": true,
+    "color": "#ad9445"
+  },
+  {
+    "id": "bu-ulke-18263",
+    "title": "Bu Ülke",
+    "authors": ["Cemil Meriç"],
+    "genre": "philosophy",
+    "url": "https://www.kitapyurdu.com/kitap/bu-ulke/18263.html",
+    "hasCover": true,
+    "color": "#613427"
+  },
+  {
+    "id": "yitik-cennet-6384",
+    "title": "Yitik Cennet",
+    "authors": ["Sezai Karakoç"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/yitik-cennet/6384.html",
+    "hasCover": true,
+    "color": "#adabaa"
+  },
+  {
+    "id": "insanligin-dirilisi-6385",
+    "title": "İnsanlığın Dirilişi",
+    "authors": ["Sezai Karakoç"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/insanligin-dirilisi/6385.html",
+    "hasCover": true,
+    "color": "#366588"
+  },
+  {
+    "id": "dirilis-neslinin-amentusu-6522",
+    "title": "Diriliş Neslinin Âmentüsü",
+    "authors": ["Sezai Karakoç"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/dirilis-neslinin-amentusu/6522.html",
+    "hasCover": true,
+    "color": "#ad866b"
+  },
+  {
+    "id": "islamin-dirilisi-6514",
+    "title": "İslâmın Dirilişi",
+    "authors": ["Sezai Karakoç"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/islamin-dirilisi/6514.html",
+    "hasCover": true,
+    "color": "#adaca6"
+  },
+  {
+    "id": "sezai-karakoc-islamin-vadettikleri",
+    "title": "İslâmın Vâdettikleri",
+    "authors": ["Roger Garaudy"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/islamin-vadettikleri/467400.html",
+    "hasCover": true,
+    "color": "#94aaac"
+  },
+  {
+    "id": "islam-dusuncesi-551964",
+    "title": "İslâm Düşüncesi",
+    "authors": ["Muhammed İkbal"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/islam-dusuncesi/551964.html",
+    "hasCover": true,
+    "color": "#6a3348"
+  },
+  {
+    "id": "muslumanca-dusunme-uzerine-denemeler-727",
+    "title": "Müslümanca Düşünme Üzerine Denemeler",
+    "authors": ["Rasim Özdenören"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/muslumanca-dusunme-uzerine-denemeler/727.html",
+    "hasCover": true,
+    "color": "#3c7a3c"
+  },
+  {
+    "id": "gul-yetistiren-adam-488",
+    "title": "Gül Yetiştiren Adam",
+    "authors": ["Rasim Özdenören"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/gul-yetistiren-adam/488.html",
+    "hasCover": true,
+    "color": "#aa4467"
+  },
+  {
+    "id": "m-yusuf-kadioglu-musluman-muhendisin-yol-haritasi",
+    "title": "Müslüman Mühendisin Yol Haritası",
+    "authors": ["M. Yusuf Kadıoğlu"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/musluman-muhendisin-yol-haritasi/654190.html",
+    "hasCover": true,
+    "color": "#ad9245"
+  },
+  {
+    "id": "insanligin-medeniyet-destani-461827",
+    "title": "İnsanlığın Medeniyet Destanı",
+    "authors": ["Roger Garaudy"],
+    "genre": "philosophy",
+    "url": "https://www.kitapyurdu.com/kitap/insanligin-medeniyet-destani/461827.html",
+    "hasCover": true,
+    "color": "#ad525f"
+  },
+  {
+    "id": "hemdem-kalpten-kalbe-bir-yol-vardir-677801",
+    "title": "Hemdem",
+    "authors": ["Sait Köşk"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/hemdem-kalpten-kalbe-bir-yol-vardir/677801.html",
+    "hasCover": true,
+    "color": "#ad4e45"
+  },
+  {
+    "id": "besir-ayvazoglu-kugunun-son-sarkisi",
+    "title": "Kuğunun Son Şarkısı",
+    "authors": ["Beşir Ayvazoğlu"],
+    "genre": "biography",
+    "url": "https://www.kitapyurdu.com/kitap/galib-kugunun-son-sarkisi/629295.html",
+    "hasCover": true,
+    "color": "#867b4a"
+  },
+  {
+    "id": "mel-thompson-budizmin-bilgeligi",
+    "title": "Budizm'in Bilgeliği",
+    "authors": ["Mel Thompson"],
+    "genre": "world-civilizations",
+    "url": "https://www.kitapyurdu.com/kitap/budizmin-bilgeligi/62976.html",
+    "hasCover": true,
+    "color": "#38325a"
+  },
+  {
+    "id": "antik-misirin-peygamberleri-hz-idris-hz-yusuf-hz-musa-701428",
+    "title": "Antik Mısır'ın Peygamberleri",
+    "authors": ["Bülent Şahin Erdeğer"],
+    "genre": "world-civilizations",
+    "url": "https://www.kitapyurdu.com/kitap/antik-misirin-peygamberleri-hz-idris-hz-yusuf-hz-musa/701428.html",
+    "hasCover": true,
+    "color": "#ad7d45"
+  },
+  {
+    "id": "bektasilik-710982",
+    "title": "Bektaşilik",
+    "authors": ["Ahmet Yaşar Ocak"],
+    "genre": "world-civilizations",
+    "url": "https://www.kitapyurdu.com/kitap/bektasilik/710982.html",
+    "hasCover": true,
+    "color": "#6e2c36"
+  },
+  {
+    "id": "dogu-bati-arasinda-islam-495562",
+    "title": "Doğu Batı Arasında İslam",
+    "authors": ["Aliya İzzetbegoviç"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/dogu-bati-arasinda-islam/495562.html",
+    "hasCover": true,
+    "color": "#ad9545"
+  },
+  {
+    "id": "uyur-idik-uyardilar-turk-sufizminin-izleri-uzerine-anadolu-halk-islami-arastirmalari-620987",
+    "title": "Uyur İdik Uyardılar",
+    "authors": ["Irene Melikoff"],
+    "genre": "world-civilizations",
+    "url": "https://www.kitapyurdu.com/kitap/uyur-idik-uyardilar-turk-sufizminin-izleri-uzerine-anadolu-halk-islami-arastirmalari/620987.html",
+    "hasCover": true,
+    "color": "#6d2b5b"
+  },
+  {
+    "id": "suleyman-uludag-islam-dusuncesinin-yapisi",
+    "title": "İslam Düşüncesinin Yapısı",
+    "authors": ["Süleyman Uludağ"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/islam-dusuncesinin-yapisi/4821.html",
+    "hasCover": true,
+    "color": "#a06d40"
+  },
+  {
+    "id": "azizuddin-nesefi-tasavvufta-insan-meselesi",
+    "title": "Tasavvufta İnsan Meselesi",
+    "authors": ["Azizüddin Nesefi"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/tasavvufta-insan-meselesi/4832.html",
+    "hasCover": true,
+    "color": "#a7ad45"
+  },
+  {
+    "id": "ibn-haldun-tasavvufun-mahiyeti",
+    "title": "Tasavvufun Mahiyeti",
+    "authors": ["İbn Haldun"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/tasavvufun-mahiyeti/4782.html",
+    "hasCover": true,
+    "color": "#93483c"
+  },
+  {
+    "id": "fihi-ma-fih-mevlananin-konusma-ve-sohbetleri-461625",
+    "title": "Fîhi Mâ Fîh",
+    "authors": ["Mevlânâ Celâleddîn-i Rûmî"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/fihi-ma-fih-mevlananin-konusma-ve-sohbetleri/461625.html",
+    "hasCover": true,
+    "color": "#4e5054"
+  },
+  {
+    "id": "futuhul-gayb-alemlerin-kesfi-487377",
+    "title": "Fütûhül-Gayb",
+    "authors": ["Abdülkadir Geylânî"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/futuhul-gayb-alemlerin-kesfi/487377.html",
+    "hasCover": true,
+    "color": "#a85843"
+  },
+  {
+    "id": "bu-dunya-icin-yaratilmadin-641708",
+    "title": "Bu Dünya İçin Yaratılmadın",
+    "authors": ["Abdülkadir Geylânî"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/bu-dunya-icin-yaratilmadin/641708.html",
+    "hasCover": true,
+    "color": "#a35a41"
+  },
+  {
+    "id": "ideolocya-orgusu-kod36-1099",
+    "title": "İdeolocya Örgüsü",
+    "authors": ["Necip Fazıl Kısakürek"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/ideolocya-orgusu-kod36/1099.html",
+    "hasCover": true,
+    "color": "#adaba9"
+  },
+  {
+    "id": "cole-inen-nur-kod39-1102",
+    "title": "Çöle İnen Nur",
+    "authors": ["Necip Fazıl Kısakürek"],
+    "genre": "sira",
+    "url": "https://www.kitapyurdu.com/kitap/cole-inen-nur-kod39/1102.html",
+    "hasCover": true,
+    "color": "#adadaa"
+  },
+  {
+    "id": "40-pratik-sunnet-599358",
+    "title": "40 Pratik Sünnet",
+    "authors": ["Ali Hammuda"],
+    "genre": "hadith",
+    "url": "https://www.kitapyurdu.com/kitap/40-pratik-sunnet/599358.html",
+    "hasCover": true,
+    "color": "#ad9045"
+  },
+  {
+    "id": "osman-keskioglu-siyer-i-nebi",
+    "title": "Siyer-i Nebî",
+    "authors": ["Osman Keskioğlu"],
+    "genre": "sira",
+    "url": "https://www.kitapyurdu.com/kitap/siyeri-nebi-hazreti-peygamberin-hayati/440154.html",
+    "hasCover": true,
+    "color": "#ada8a1"
+  },
+  {
+    "id": "halil-inalcik-osmanli-tarihinde-efsaneler-ve-gercekler",
+    "title": "Osmanlı Tarihinde Efsaneler ve Gerçekler",
+    "authors": ["Halil İnalcık"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-tarihinde-efsaneler-ve-gercekler/432787.html",
+    "hasCover": true,
+    "color": "#8e6948"
+  },
+  {
+    "id": "osmanlilar-kulturel-tarih-460636",
+    "title": "Osmanlılar Kültürel Tarih",
+    "authors": ["Suraiya Faroqhi"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanlilar-kulturel-tarih/460636.html",
+    "hasCover": true,
+    "color": "#876348"
+  },
+  {
+    "id": "cemal-kafadar-kendine-ait-bir-roma",
+    "title": "Kendine Ait Bir Roma",
+    "authors": ["Cemal Kafadar"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/kendine-ait-bir-roma-diyari-rumda-kulturel-cografya-ve-kimlik-uzerine/426356.html",
+    "hasCover": true,
+    "color": "#ada291"
+  },
+  {
+    "id": "cemal-kafadar-kim-var-imis-biz-burada-yog-iken",
+    "title": "Kim Var İmiş Biz Burada Yoğ İken",
+    "authors": ["Cemal Kafadar"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/kim-var-imis-biz-burada-yog-iken-dort-osmanli-yeniceri-tuccar-dervis-ve-hatun/137406.html",
+    "hasCover": true,
+    "color": "#ada08f"
+  },
+  {
+    "id": "ilber-ortayli-osmanliyi-yeniden-kesfetmek",
+    "title": "Osmanlı'yı Yeniden Keşfetmek",
+    "authors": ["İlber Ortaylı"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanliyi-yeniden-kesfetmek/636864.html",
+    "hasCover": true,
+    "color": "#986a43"
+  },
+  {
+    "id": "cansu-canan-ozgen-turklerin-seruveni",
+    "title": "Türklerin Serüveni",
+    "authors": ["Cansu Canan Özgen"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/turklerin-seruveni-metehandan-attilaya-fatihten-ataturke/438994.html",
+    "hasCover": true,
+    "color": "#8b554a"
+  },
+  {
+    "id": "resad-ekrem-kocu-osmanli-tarihinin-panoramasi",
+    "title": "Osmanlı Tarihinin Panoraması",
+    "authors": ["Reşad Ekrem Koçu"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-tarihinin-panoramasi/52659.html",
+    "hasCover": true,
+    "color": "#797b79"
+  },
+  {
+    "id": "resad-ekrem-kocu-topkapi-sarayi",
+    "title": "Topkapı Sarayı",
+    "authors": ["Reşad Ekrem Koçu"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/topkapi-sarayi/63602.html",
+    "hasCover": true,
+    "color": "#ad6b45"
+  },
+  {
+    "id": "resad-ekrem-kocu-yeniceriler",
+    "title": "Yeniçeriler",
+    "authors": ["Reşad Ekrem Koçu"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/yeniceriler-resad-ekrem-kocu/57398.html",
+    "hasCover": true,
+    "color": "#45a8ad"
+  },
+  {
+    "id": "ayasofyanin-gizli-tarihi-386572",
+    "title": "Ayasofya'nın Gizli Tarihi",
+    "authors": ["Pelin Çift", "Erhan Altunay"],
+    "genre": "city-history",
+    "url": "https://www.kitapyurdu.com/kitap/ayasofyanin-gizli-tarihi/386572.html",
+    "hasCover": true,
+    "color": "#ad8657"
+  },
+  {
+    "id": "dersaadette-bayram-sabahlari-509826",
+    "title": "Dersââdet'te Bayram Sabahları",
+    "authors": ["Dursun Gürlek"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/dersaadette-bayram-sabahlari/509826.html",
+    "hasCover": true,
+    "color": "#327d69"
+  },
+  {
+    "id": "itikadin-muhafizlari-osmanlilar-689752",
+    "title": "İtikadın Muhafızları Osmanlılar",
+    "authors": ["Osman Doğan"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/itikadin-muhafizlari-osmanlilar/689752.html",
+    "hasCover": true,
+    "color": "#866136"
+  },
+  {
+    "id": "kutulamare-kahramani-halil-kut-pasanin-hatiralari-374330",
+    "title": "Kut'ül Amare Kahramanı Halil Kut Paşa'nın Hatıraları",
+    "authors": ["Erhan Çiftçi"],
+    "genre": "memoirs",
+    "url": "https://www.kitapyurdu.com/kitap/kutulamare-kahramani-halil-kut-pasanin-hatiralari/374330.html",
+    "hasCover": true,
+    "color": "#502029"
+  },
+  {
+    "id": "mehmet-yasar-ertac-kutul-amare-1916",
+    "title": "Kut'ül Amare 1916",
+    "authors": ["Mehmet Yaşar Ertaç"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/kutul-amare-1916-olaylar-hatiralar-raporlar/422079.html",
+    "hasCover": true,
+    "color": "#ad5b46"
+  },
+  {
+    "id": "george-stitt-son-mekke-emiri-serif-ali-haydar-pasa-anlatiyor",
+    "title": "Son Mekke Emiri Şerif Ali Haydar Paşa Anlatıyor",
+    "authors": ["George Stitt"],
+    "genre": "memoirs",
+    "url": "https://www.kitapyurdu.com/kitap/son-mekke-emiri-serif-ali-haydar-pasa-anlatiyor-osmanli-arabistani-nasil-kaybetti/464566.html",
+    "hasCover": true,
+    "color": "#947156"
+  },
+  {
+    "id": "ismail-kose-serif-huseyin",
+    "title": "Şerif Hüseyin",
+    "authors": ["İsmail Köse"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/serif-huseyin-buyuk-oyunun-kucuk-aktoru/482531.html",
+    "hasCover": true,
+    "color": "#7e7f80"
+  },
+  {
+    "id": "biz-osmanliya-neden-isyan-ettik-arap-gozuyle-osmanli-80245",
+    "title": "Biz Osmanlı'ya Neden İsyan Ettik?",
+    "authors": ["Kral Abdullah"],
+    "genre": "memoirs",
+    "url": "https://www.kitapyurdu.com/kitap/biz-osmanliya-neden-isyan-ettik-arap-gozuyle-osmanli/80245.html",
+    "hasCover": true,
+    "color": "#26515e"
+  },
+  {
+    "id": "huseyin-cahit-yalcin-talat-pasa",
+    "title": "Talat Paşa",
+    "authors": ["Hüseyin Cahit Yalçın"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/talat-pasa-kod-6i7/490613.html",
+    "hasCover": true,
+    "color": "#7b3141"
+  },
+  {
+    "id": "son-osmanli-sarayinda-gorduklerim-sultan-mehmed-resad-han-donemi-721477",
+    "title": "Son Osmanlı Sarayında Gördüklerim",
+    "authors": ["Lütfi Simavi"],
+    "genre": "biography",
+    "url": "https://www.kitapyurdu.com/kitap/son-osmanli-sarayinda-gorduklerim-sultan-mehmed-resad-han-donemi/721477.html",
+    "hasCover": true,
+    "color": "#755c3a"
+  },
+  {
+    "id": "turgut-ozakman-dirilis-canakkale-1915",
+    "title": "Diriliş Çanakkale 1915",
+    "authors": ["Turgut Özakman"],
+    "genre": "republic",
+    "url": "https://www.kitapyurdu.com/kitap/dirilis-canakkale-1915/106263.html",
+    "hasCover": true,
+    "color": "#773b30"
+  },
+  {
+    "id": "zeytindagi-gunumuz-turkcesiyle-668164",
+    "title": "Zeytindağı",
+    "authors": ["Falih Rıfkı Atay"],
+    "genre": "biography",
+    "url": "https://www.kitapyurdu.com/kitap/zeytindagi-gunumuz-turkcesiyle/668164.html",
+    "hasCover": true,
+    "color": "#88794c"
+  },
+  {
+    "id": "ataturkun-hatiralari-524510",
+    "title": "Atatürk'ün Hatıraları",
+    "authors": ["Falih Rıfkı Atay"],
+    "genre": "biography",
+    "url": "https://www.kitapyurdu.com/kitap/ataturkun-hatiralari-/524510.html",
+    "hasCover": true,
+    "color": "#ad5d45"
+  },
+  {
+    "id": "ilber-ortayli-yakin-tarihin-gercekleri",
+    "title": "Yakın Tarihin Gerçekleri",
+    "authors": ["İlber Ortaylı"],
+    "genre": "republic",
+    "url": "https://www.kitapyurdu.com/kitap/yakin-tarihin-gercekleri/576542.html",
+    "hasCover": true,
+    "color": "#4b3d2a"
+  },
+  {
+    "id": "turgut-ozakman-cumhuriyet-1922-1938",
+    "title": "Cumhuriyet 1922-1938",
+    "authors": ["Turgut Özakman"],
+    "genre": "republic",
+    "url": "https://www.kitapyurdu.com/kitap/cumhuriyet-turk-mucizesi/138622.html",
+    "hasCover": true,
+    "color": "#ad865e"
+  },
+  {
+    "id": "mustafa-naima-naima-tarihi",
+    "title": "Naima Tarihi",
+    "authors": ["Mustafa Naima"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/gunumuz-turkcesiyle-naima-tarihi-6-kitap-takim/731472.html",
+    "hasCover": true,
+    "color": "#adaba3"
+  },
+  {
+    "id": "imparatorun-imgesi-fatih-sultan-mehmedin-kamusal-imaji-ve-imparatorluk-siyaseti-582119",
+    "title": "İmparator'un İmgesi",
+    "authors": ["Gizem Magemizoğlu"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/imparatorun-imgesi-fatih-sultan-mehmedin-kamusal-imaji-ve-imparatorluk-siyaseti/582119.html",
+    "hasCover": true,
+    "color": "#692a2f"
+  },
+  {
+    "id": "sair-fatih-avni-150920",
+    "title": "Şair Fâtih: Avnî",
+    "authors": ["Prof. Dr. İskender Pala"],
+    "genre": "literature",
+    "url": "https://www.kitapyurdu.com/kitap/sair-fatih-avni/150920.html",
+    "hasCover": true,
+    "color": "#847e84"
+  },
+  {
+    "id": "erhan-afyoncu-truvanin-intikami",
+    "title": "Truva'nın İntikamı",
+    "authors": ["Erhan Afyoncu"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/truvanin-intikami/130803.html",
+    "hasCover": true,
+    "color": "#a37545"
+  },
+  {
+    "id": "evraki-perisan-selahaddin-eyyubi-fatih-sultan-mehmed-yavuz-sultan-selim-715169",
+    "title": "Evrâk-ı Perîşan",
+    "authors": ["Namık Kemal"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/evraki-perisan-selahaddin-eyyubi-fatih-sultan-mehmed-yavuz-sultan-selim-/715169.html",
+    "hasCover": true,
+    "color": "#844437"
+  },
+  {
+    "id": "resad-ekrem-kocu-fatih-sultan-mehmed",
+    "title": "Fatih Sultan Mehmed",
+    "authors": ["Reşad Ekrem Koçu"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/fatih-sultan-mehmed/43902.html",
+    "hasCover": true,
+    "color": "#ad8254"
+  },
+  {
+    "id": "fatih-sultan-mehmed-717193",
+    "title": "Fâtih Sultan Mehmed",
+    "authors": ["İlber Ortaylı"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/fatih-sultan-mehmed-/717193.html",
+    "hasCover": true,
+    "color": "#674d29"
+  },
+  {
+    "id": "bir-cihan-hukumdari-fatih-sultan-mehmed-455566",
+    "title": "Bir Cihan Hükümdarı Fatih Sultan Mehmed",
+    "authors": ["Erhan Afyoncu"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/bir-cihan-hukumdari-fatih-sultan-mehmed/455566.html",
+    "hasCover": true,
+    "color": "#71532d"
+  },
+  {
+    "id": "fetih-ve-kiyamet-1453-595100",
+    "title": "Fetih ve Kıyamet 1453",
+    "authors": ["Feridun M. Emecen"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/fetih-ve-kiyamet-1453/595100.html",
+    "hasCover": true,
+    "color": "#4095a0"
+  },
+  {
+    "id": "ahmed-ates-istanbulun-fethine-dair",
+    "title": "İstanbul'un Fethine Dair",
+    "authors": ["Ahmed Ateş"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/istanbulun-fethine-dair/618487.html",
+    "hasCover": true,
+    "color": "#8d6a48"
+  },
+  {
+    "id": "abdulkadir-ozcan-atam-dedem-kanunu",
+    "title": "Atam Dedem Kanunu: Kanunname-i Âl-i Osman",
+    "authors": ["Abdülkadir Özcan"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/atam-dedem-kanunu-kanunnamei-ali-osman/428718.html",
+    "hasCover": true,
+    "color": "#914a3a"
+  },
+  {
+    "id": "avrupanin-fethi-osmanli-cihana-nasil-hukmetti-701864",
+    "title": "Avrupa'nın Fethi",
+    "authors": ["Gábor Ágoston"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/avrupanin-fethi-osmanli-cihana-nasil-hukmetti/701864.html",
+    "hasCover": true,
+    "color": "#654c32"
+  },
+  {
+    "id": "timur-yildizlarin-bahtina-hukmeden-son-cihangir-459664",
+    "title": "Timur",
+    "authors": ["Cüneyt Kanat", "Mustafa Alican"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/timur-yildizlarin-bahtina-hukmeden-son-cihangir/459664.html",
+    "hasCover": true,
+    "color": "#884c43"
+  },
+  {
+    "id": "sultanlar-ve-imparatorlar-bir-bizanslinin-gozunden-osmanlilar-691634",
+    "title": "Sultanlar ve İmparatorlar: Bir Bizanslının Gözünden Osmanlılar",
+    "authors": ["Hüseyin Uçar"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/sultanlar-ve-imparatorlar-bir-bizanslinin-gozunden-osmanlilar/691634.html",
+    "hasCover": true,
+    "color": "#6f2c52"
+  },
+  {
+    "id": "necmettin-alkan-sultan-ii-abdulhamid",
+    "title": "Sultan II. Abdülhamid - Arafta Bir Hünkâr",
+    "authors": ["Necmettin Alkan"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/sultan-ii-abdulhamid-arafta-bir-hunkar/645795.html",
+    "hasCover": true,
+    "color": "#945a4c"
+  },
+  {
+    "id": "ozlem-kumrular-muhtesem-suleyman",
+    "title": "Muhteşem Süleyman",
+    "authors": ["Özlem Kumrular"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/muhtesem-suleyman/415302.html",
+    "hasCover": true,
+    "color": "#a67043"
+  },
+  {
+    "id": "yavuz-sultan-selim-324084",
+    "title": "Yavuz Sultan Selim Han",
+    "authors": ["Namık Kemal"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/yavuz-sultan-selim/324084.html",
+    "hasCover": true,
+    "color": "#5699ad"
+  },
+  {
+    "id": "yavuz-sultan-selim-401713",
+    "title": "Yavuz Sultan Selim",
+    "authors": ["Feridun M. Emecen"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/yavuz-sultan-selim/401713.html",
+    "hasCover": true,
+    "color": "#873f36"
+  },
+  {
+    "id": "tufan-gunduz-kuran-ve-kilic",
+    "title": "Kur'an ve Kılıç: Türkler Nasıl Müslüman Oldu?",
+    "authors": ["Tufan Gündüz"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/kuran-ve-kilic-turkler-nasil-musluman-oldu/455565.html",
+    "hasCover": true,
+    "color": "#23573f"
+  },
+  {
+    "id": "tufan-gunduz-kizilelma",
+    "title": "Kızılelma: Türk Cihan Hâkimiyeti Ülküsü",
+    "authors": ["Tufan Gündüz"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/kizilelma-turk-cihan-hakimiyeti-ulkusu/657930.html",
+    "hasCover": true,
+    "color": "#9a453e"
+  },
+  {
+    "id": "erhan-afyoncu-askeri-isyanlar-ve-darbeler",
+    "title": "Askerî İsyanlar ve Darbeler",
+    "authors": ["Erhan Afyoncu"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-imparatorlugunda-askeri-isyanlar-ve-darbeler/142768.html",
+    "hasCover": true,
+    "color": "#ad5b49"
+  },
+  {
+    "id": "turkiye-tarihi-ve-uygarliklari-seti",
+    "title": "Türkiye Tarihi ve Uygarlıkları Seti",
+    "authors": ["Mehmet Ali Kaya", "M. Ali Erdoğru", "Sabri Sürgevil"],
+    "genre": "turkish-history",
+    "url": null,
+    "hasCover": false,
+    "color": "#4a4a4a"
+  },
+  {
+    "id": "iskendersezar-paralel-hayatlar-karton-kapak-371513",
+    "title": "İskender-Sezar: Paralel Hayatlar",
+    "authors": ["Plutarkhos"],
+    "genre": "rome",
+    "url": "https://www.kitapyurdu.com/kitap/iskendersezar-paralel-hayatlar-karton-kapak/371513.html",
+    "hasCover": true,
+    "color": "#adaca5"
+  },
+  {
+    "id": "spqr-antik-roma-tarihi-449296",
+    "title": "SPQR",
+    "authors": ["Mary Beard"],
+    "genre": "rome",
+    "url": "https://www.kitapyurdu.com/kitap/spqr-antik-roma-tarihi-/449296.html",
+    "hasCover": true,
+    "color": "#ad9753"
+  },
+  {
+    "id": "yeni-roma-dogudaki-roma-imparatorlugu-395700-642279",
+    "title": "Yeni Roma",
+    "authors": ["Paul Stephenson"],
+    "genre": "rome",
+    "url": "https://www.kitapyurdu.com/kitap/yeni-roma-dogudaki-roma-imparatorlugu-395700/642279.html",
+    "hasCover": true,
+    "color": "#2a3746"
+  },
+  {
+    "id": "buyuk-konstantin-yenilmez-imparator-705347",
+    "title": "Büyük Konstantin",
+    "authors": ["Paul Stephenson"],
+    "genre": "rome",
+    "url": "https://www.kitapyurdu.com/kitap/buyuk-konstantin-yenilmez-imparator/705347.html",
+    "hasCover": true,
+    "color": "#a57f42"
+  },
+  {
+    "id": "semavi-eyice-bizans-istanbulu",
+    "title": "Bizans İstanbul'u",
+    "authors": ["Semavi Eyice"],
+    "genre": "rome",
+    "url": "https://www.kitapyurdu.com/kitap/yabancilarin-gozuyle-bizans-istanbulu/426682.html",
+    "hasCover": true,
+    "color": "#ad9167"
+  },
+  {
+    "id": "mevlana-mesnevi",
+    "title": "Mesnevî",
+    "authors": ["Mevlânâ Celâleddîn-i Rûmî"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/mesnevi-123-ciltli-kutulu-set/668026.html",
+    "hasCover": true,
+    "color": "#ad5545"
+  },
+  {
+    "id": "anonim-mizrakli-ilmihal-tercumesi",
+    "title": "Mızraklı İlmihal",
+    "authors": ["İsmailağa Fıkıh Kurulu"],
+    "genre": "creed",
+    "url": "https://www.ahiskayayinevi.com/mizrakli-ilmihal-tercumesi-fikih-kurulu",
+    "hasCover": true,
+    "color": "#585f26"
+  },
+  {
+    "id": "hamid-aytac-kuran-i-kerim",
+    "title": "Kur'an-ı Kerim",
+    "authors": ["Allah"],
+    "genre": "quran",
+    "url": "https://envarnesriyat.com/mushaf-rahle-boy-hamit-5-renk-klasik-kutulu-deri-yesil-1262-153-01-116",
+    "hasCover": true,
+    "color": "#adada7"
+  },
+  {
+    "id": "kurani-kerimin-turkce-meali-alisi-718811",
+    "title": "Kur'an-ı Kerîm'in Meal-i Âlisi",
+    "authors": ["Ömer Nasuhi Bilmen"],
+    "genre": "quran",
+    "url": "https://www.kitapyurdu.com/kitap/kurani-kerimin-turkce-meali-alisi/718811.html",
+    "hasCover": true,
+    "color": "#99803d"
+  },
+  {
+    "id": "kuran-meali-711584",
+    "title": "Kur'an Meali",
+    "authors": ["Elmalılı Hamdi Yazır"],
+    "genre": "quran",
+    "url": "https://www.kitapyurdu.com/kitap/kuran-meali/711584.html",
+    "hasCover": true,
+    "color": "#1d3345"
+  },
+  {
+    "id": "fatiha-tefsiri-aciklamali-tahsiyeli-lugatce-ilaveli-747010",
+    "title": "Fatiha Tefsiri",
+    "authors": ["Elmalılı Hamdi Yazır"],
+    "genre": "tafsir",
+    "url": "https://www.kitapyurdu.com/kitap/fatiha-tefsiri-aciklamali-tahsiyeli-lugatce-ilaveli/747010.html",
+    "hasCover": true,
+    "color": "#8a5e37"
+  },
+  {
+    "id": "kuranin-ozu-cevahirulkuran-687779",
+    "title": "Kur'an'ın Özü",
+    "authors": ["İmam Gazali"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/kuranin-ozu-cevahirulkuran/687779.html",
+    "hasCover": true,
+    "color": "#5b805b"
+  },
+  {
+    "id": "yedi-ayet-yedi-sahsiyet-fatiha-suresi-tefsiri-694355",
+    "title": "Yedi Ayet Yedi Şahsiyet Fatiha Suresi Tefsiri",
+    "authors": ["Yasin Pişgin"],
+    "genre": "tafsir",
+    "url": "https://www.kitapyurdu.com/kitap/yedi-ayet-yedi-sahsiyet-fatiha-suresi-tefsiri/694355.html",
+    "hasCover": true,
+    "color": "#ada996"
+  },
+  {
+    "id": "kuranin-kalbine-yolculuk-yasin-suresi-tefsiri-540910",
+    "title": "Kur'an'ın Kalbine Yolculuk Yasin Suresi Tefsiri",
+    "authors": ["Yasin Pişgin"],
+    "genre": "tafsir",
+    "url": "https://www.kitapyurdu.com/kitap/kuranin-kalbine-yolculuk-yasin-suresi-tefsiri/540910.html",
+    "hasCover": true,
+    "color": "#ada699"
+  },
+  {
+    "id": "keske-dememek-icin-kuranda-keskeler-ve-keske-diyenler-738420",
+    "title": "Keşke Dememek İçin Kur'an'da Keşkeler ve Keşke Diyenler",
+    "authors": ["Yasin Pişgin"],
+    "genre": "tafsir",
+    "url": "https://www.kitapyurdu.com/kitap/keske-dememek-icin-kuranda-keskeler-ve-keske-diyenler/738420.html",
+    "hasCover": true,
+    "color": "#9c4d3e"
+  },
+  {
+    "id": "ehli-sunnet-akaidi-nesefi-akidesi-serhi-504474",
+    "title": "Ehl-i Sünnet Akaidi",
+    "authors": ["Ömer Nesefi"],
+    "genre": "creed",
+    "url": "https://www.kitapyurdu.com/kitap/ehli-sunnet-akaidi-nesefi-akidesi-serhi/504474.html",
+    "hasCover": true,
+    "color": "#603d36"
+  },
+  {
+    "id": "buyuk-islam-ilmihali-ciltli-606944",
+    "title": "Büyük İslam İlmihali",
+    "authors": ["Ömer Nasuhi Bilmen"],
+    "genre": "creed",
+    "url": "https://www.kitapyurdu.com/kitap/buyuk-islam-ilmihali-ciltli/606944.html",
+    "hasCover": true,
+    "color": "#23584b"
+  },
+  {
+    "id": "riyazus-salihin-salihler-bahcesi-ithal-kagitkarton-kapak-328771",
+    "title": "Riyazü's Salihin",
+    "authors": ["İmam Nevevi"],
+    "genre": "hadith",
+    "url": "https://www.kitapyurdu.com/kitap/riyazus-salihin-salihler-bahcesi-ithal-kagitkarton-kapak/328771.html",
+    "hasCover": true,
+    "color": "#733f2e"
+  },
+  {
+    "id": "kainatin-efendisi-peygamberimizin-hayati-tek-cilt-252777",
+    "title": "Kainatın Efendisi Peygamberimizin Hayatı",
+    "authors": ["Salih Suruç"],
+    "genre": "sira",
+    "url": "https://www.kitapyurdu.com/kitap/kainatin-efendisi-peygamberimizin-hayati-tek-cilt/252777.html",
+    "hasCover": true,
+    "color": "#a54d59"
+  },
+  {
+    "id": "kendini-aldatan-insan-630916",
+    "title": "Kendini Aldatan İnsan",
+    "authors": ["İmam Gazali"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/kendini-aldatan-insan/630916.html",
+    "hasCover": true,
+    "color": "#459cad"
+  },
+  {
+    "id": "dusunmenin-dogru-olcusu-elkistasulmustakim-660918",
+    "title": "Düşünmenin Doğru Ölçüsü",
+    "authors": ["İmam Gazali"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/dusunmenin-dogru-olcusu-elkistasulmustakim/660918.html",
+    "hasCover": true,
+    "color": "#ad887a"
+  },
+  {
+    "id": "hakikat-arayisi-elmunkiz-mineddalal-565614",
+    "title": "Hakikat Arayışı",
+    "authors": ["İmam Gazali"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/hakikat-arayisi-elmunkiz-mineddalal/565614.html",
+    "hasCover": true,
+    "color": "#ad7f45"
+  },
+  {
+    "id": "dil-belasi-dilin-afetleri-kitabu-afatillisan-747009",
+    "title": "Dil Belası",
+    "authors": ["İmam Gazali"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/dil-belasi-dilin-afetleri-kitabu-afatillisan/747009.html",
+    "hasCover": true,
+    "color": "#a49099"
+  },
+  {
+    "id": "insan-nasil-insan-oldu-elfusul-filesile-velecvibe-637295",
+    "title": "İnsan Nasıl İnsan Oldu?",
+    "authors": ["İmam Gazali"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/insan-nasil-insan-oldu-elfusul-filesile-velecvibe/637295.html",
+    "hasCover": true,
+    "color": "#ad4563"
+  },
+  {
+    "id": "hakikat-cagrisi-ey-ogul-eyyuhelveled-ledunni-ilim-risalesi-537248",
+    "title": "Hakikat Çağrısı",
+    "authors": ["İmam Gazali"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/hakikat-cagrisi-ey-ogul-eyyuhelveled-ledunni-ilim-risalesi/537248.html",
+    "hasCover": true,
+    "color": "#3a918c"
+  },
+  {
+    "id": "en-guzel-isimler-elmaksadulesna-fi-serhi-esmaillahilhusna-625053",
+    "title": "En Güzel İsimler",
+    "authors": ["İmam Gazali"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/en-guzel-isimler-elmaksadulesna-fi-serhi-esmaillahilhusna/625053.html",
+    "hasCover": true,
+    "color": "#9160ad"
+  },
+  {
+    "id": "gokyuzune-bakmanin-faydalari-321327",
+    "title": "Gökyüzüne Bakmanın Faydaları",
+    "authors": ["İmam Gazali"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/gokyuzune-bakmanin-faydalari/321327.html",
+    "hasCover": true,
+    "color": "#ad8245"
+  },
+  {
+    "id": "kirk-hadis-398941",
+    "title": "Kırk Hadis",
+    "authors": ["İmam Nevevi"],
+    "genre": "hadith",
+    "url": "https://www.kitapyurdu.com/kitap/kirk-hadis/398941.html",
+    "hasCover": true,
+    "color": "#a75143"
+  },
+  {
+    "id": "ibn-sina-hayy-bin-yakzan-kesifler-329562",
+    "title": "Hayy bin Yakzân",
+    "authors": ["İbn Sînâ"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/ibn-sina-hayy-bin-yakzan-kesifler/329562.html",
+    "hasCover": true,
+    "color": "#5e803b"
+  },
+  {
+    "id": "imami-azamin-bes-eseri-50132",
+    "title": "İmam-ı A'zamın Beş Eseri",
+    "authors": ["İmam-ı Azam Ebu Hanife"],
+    "genre": "creed",
+    "url": "https://www.kitapyurdu.com/kitap/imami-azamin-bes-eseri/50132.html",
+    "hasCover": true,
+    "color": "#8c5674"
+  },
+  {
+    "id": "cambridge-turkiye-tarihi-1-bizanstan-turkiyeye-10711453-karton-kapak-735273",
+    "title": "Cambridge Türkiye Tarihi",
+    "authors": ["Kate Fleet"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/cambridge-turkiye-tarihi-1-bizanstan-turkiyeye-10711453-karton-kapak/735273.html",
+    "hasCover": true,
+    "color": "#ad9045"
+  },
+  {
+    "id": "devleti-aliyye-osmanli-imparatorlugu-uzerine-arastirmalar-i-131082",
+    "title": "Devlet-i Aliyye: Osmanlı İmparatorluğu Üzerine Araştırmalar I",
+    "authors": ["Halil İnalcık"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/devleti-aliyye-osmanli-imparatorlugu-uzerine-arastirmalar-i/131082.html",
+    "hasCover": true,
+    "color": "#adaaac"
+  },
+  {
+    "id": "osmanli-savasirken-655804",
+    "title": "Osmanlı Savaşırken",
+    "authors": ["Rhoads Murphey"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-savasirken/655804.html",
+    "hasCover": true,
+    "color": "#ad5d50"
+  },
+  {
+    "id": "osmanli-imparatorlugu-13001650-632294",
+    "title": "Osmanlı İmparatorluğu 1300-1650",
+    "authors": ["Colin Imber"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-imparatorlugu-13001650/632294.html",
+    "hasCover": true,
+    "color": "#a58c49"
+  },
+  {
+    "id": "barut-top-ve-tufek-osmanli-imparatorlugunda-askeri-guc-ve-silah-sanayisi-640230",
+    "title": "Barut, Top ve Tüfek: Osmanlı İmparatorluğu'nda Askeri Güç ve Silah Sanayisi",
+    "authors": ["Gábor Ágoston"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/barut-top-ve-tufek-osmanli-imparatorlugunda-askeri-guc-ve-silah-sanayisi/640230.html",
+    "hasCover": true,
+    "color": "#ad7e45"
+  },
+  {
+    "id": "osmanliturkiye-iktisadi-tarihi-15001914-73654",
+    "title": "Osmanlı-Türkiye İktisadi Tarihi 1500-1914",
+    "authors": ["Şevket Pamuk"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanliturkiye-iktisadi-tarihi-15001914/73654.html",
+    "hasCover": true,
+    "color": "#ad8351"
+  },
+  {
+    "id": "osmanli-imparatorlugunda-paranin-tarihi-424445",
+    "title": "Osmanlı İmparatorluğu'nda Paranın Tarihi",
+    "authors": ["Şevket Pamuk"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-imparatorlugunda-paranin-tarihi/424445.html",
+    "hasCover": true,
+    "color": "#6d2c2e"
+  },
+  {
+    "id": "bir-felsefe-risalesi-sultan-abdulaziz-hanin-hikmet-ve-mantik-bahislerine-dair-bir-serhi-758420",
+    "title": "Bir Felsefe Risalesi: Sultan Abdülaziz Han'ın Hikmet ve Mantık Bahislerine Dair Bir Şerhi",
+    "authors": ["Sultan Abdülaziz"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/bir-felsefe-risalesi-sultan-abdulaziz-hanin-hikmet-ve-mantik-bahislerine-dair-bir-serhi/758420.html",
+    "hasCover": true,
+    "color": "#7e7238"
+  },
+  {
+    "id": "sultan-abdulhamid-279760",
+    "title": "Sultan Abdülhamid",
+    "authors": ["François Georgeon"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/sultan-abdulhamid/279760.html",
+    "hasCover": true,
+    "color": "#a2a195"
+  },
+  {
+    "id": "hacilar-ve-sultanlar-osmanli-doneminde-hac-15171638-673565",
+    "title": "Hacılar ve Sultanlar: Osmanlı Döneminde Hac 1517-1638",
+    "authors": ["Suraiya Faroqhi"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/hacilar-ve-sultanlar-osmanli-doneminde-hac-15171638/673565.html",
+    "hasCover": true,
+    "color": "#876236"
+  },
+  {
+    "id": "osmanli-toplumunda-aile-451519",
+    "title": "Osmanlı Toplumunda Aile",
+    "authors": ["İlber Ortaylı"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-toplumunda-aile/451519.html",
+    "hasCover": true,
+    "color": "#304c78"
+  },
+  {
+    "id": "fatih-devri-uzerinde-tetkikler-ve-vesikalar-1-ciltli-582037",
+    "title": "Fatih Devri Üzerinde Tetkikler ve Vesikalar I",
+    "authors": ["Halil İnalcık"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/fatih-devri-uzerinde-tetkikler-ve-vesikalar-1-ciltli/582037.html",
+    "hasCover": true,
+    "color": "#9e7d46"
+  },
+  {
+    "id": "candarli-vezir-ailesi-22b7-606633",
+    "title": "Candarlı Vezir Ailesi",
+    "authors": ["İsmail Hakkı Uzunçarşılı"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/candarli-vezir-ailesi-22b7/606633.html",
+    "hasCover": true,
+    "color": "#338041"
+  },
+  {
+    "id": "osmanlida-strateji-ve-askeri-guc-267989",
+    "title": "Osmanlı'da Strateji ve Askeri Güç",
+    "authors": ["Gábor Ágoston"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanlida-strateji-ve-askeri-guc/267989.html",
+    "hasCover": true,
+    "color": "#9e433f"
+  },
+  {
+    "id": "osmanli-imparatorlugunun-kurulus-ve-yukselis-tarihi-13001600-380476",
+    "title": "Osmanlı İmparatorluğu'nun Kuruluş ve Yükseliş Tarihi 1300-1600",
+    "authors": ["Feridun M. Emecen"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-imparatorlugunun-kurulus-ve-yukselis-tarihi-13001600/380476.html",
+    "hasCover": true,
+    "color": "#8f6844"
+  },
+  {
+    "id": "osmanli-imparatorlugu-klasik-cag-13001600-501208",
+    "title": "Osmanlı İmparatorluğu Klasik Çağ 1300-1600",
+    "authors": ["Halil İnalcık"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-imparatorlugu-klasik-cag-13001600/501208.html",
+    "hasCover": true,
+    "color": "#ad6c48"
+  },
+  {
+    "id": "osmanli-devleti-tarihi-netayicul-vukuat-olaylarin-sonuclari-cilt-iiv-708391",
+    "title": "Osmanlı Devleti Tarihi: Netayicü'l-Vukuat Cilt I-IV",
+    "authors": ["Mustafa Nuri Paşa"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-devleti-tarihi-netayicul-vukuat-olaylarin-sonuclari-cilt-iiv/708391.html",
+    "hasCover": true,
+    "color": "#396890"
+  },
+  {
+    "id": "fatihin-tarihi-tarihi-ebulfeth-343183",
+    "title": "Fatih'in Tarihi: Tarih-i Ebu'l-Feth",
+    "authors": ["Tursun Bey"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/fatihin-tarihi-tarihi-ebulfeth/343183.html",
+    "hasCover": true,
+    "color": "#a18153"
+  },
+  {
+    "id": "osmanli-kadin-hareketi-5871",
+    "title": "Osmanlı Kadın Hareketi",
+    "authors": ["Serpil Çakır"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-kadin-hareketi/5871.html",
+    "hasCover": true,
+    "color": "#ada897"
+  },
+  {
+    "id": "seriat-ile-kanun-arasinda-ebussuud-efendi-607812",
+    "title": "Şeriat ile Kanun Arasında Ebussuud Efendi",
+    "authors": ["Colin Imber"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/seriat-ile-kanun-arasinda-ebussuud-efendi/607812.html",
+    "hasCover": true,
+    "color": "#a78156"
+  },
+  {
+    "id": "iki-cihan-aresinde-502785",
+    "title": "İki Cihan Arasında",
+    "authors": ["Cemal Kafadar"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/iki-cihan-aresinde/502785.html",
+    "hasCover": true,
+    "color": "#9f7358"
+  },
+  {
+    "id": "osmanli-ilmiyesi-ciltli-569791",
+    "title": "Osmanlı İlmiyesi",
+    "authors": ["Mehmet İpşirli"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-ilmiyesi-ciltli/569791.html",
+    "hasCover": true,
+    "color": "#974d3c"
+  },
+  {
+    "id": "osmanlilar-futuhat-imparatorluk-avrupa-ile-iliskiler-634474",
+    "title": "Osmanlılar: Fütuhat, İmparatorluk, Avrupa ile İlişkiler",
+    "authors": ["Halil İnalcık"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanlilar-futuhat-imparatorluk-avrupa-ile-iliskiler/634474.html",
+    "hasCover": true,
+    "color": "#a06c5e"
+  },
+  {
+    "id": "asik-pasazade-osmanogullarinin-tarihi-ciltli-742950",
+    "title": "Aşıkpaşazade: Osmanoğulları'nın Tarihi",
+    "authors": ["Aşıkpaşazade"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/asik-pasazade-osmanogullarinin-tarihi-ciltli/742950.html",
+    "hasCover": true,
+    "color": "#2a4c6a"
+  },
+  {
+    "id": "babam-sultan-abdulhamid-315783",
+    "title": "Babam Sultan Abdülhamid",
+    "authors": ["Ayşe Osmanoğlu"],
+    "genre": "memoirs",
+    "url": "https://www.kitapyurdu.com/kitap/babam-sultan-abdulhamid/315783.html",
+    "hasCover": true,
+    "color": "#ad885d"
+  },
+  {
+    "id": "turk-tarihi-sultan-fatihin-sarayinda-bir-esir-giovanni-maria-angiolello-gozunden-604831",
+    "title": "Sultan Fatih'in Sarayında Bir Esir: Giovanni Maria Angiolello Gözünden",
+    "authors": ["Giovanni Maria Angiolello"],
+    "genre": "memoirs",
+    "url": "https://www.kitapyurdu.com/kitap/turk-tarihi-sultan-fatihin-sarayinda-bir-esir-giovanni-maria-angiolello-gozunden/604831.html",
+    "hasCover": true,
+    "color": "#ad5045"
+  },
+  {
+    "id": "bir-yenicerinin-hatiralari-307682",
+    "title": "Bir Yeniçerinin Hatıraları",
+    "authors": ["Konstantin Mihailoviç"],
+    "genre": "memoirs",
+    "url": "https://www.kitapyurdu.com/kitap/bir-yenicerinin-hatiralari/307682.html",
+    "hasCover": true,
+    "color": "#86a0ad"
+  },
+  {
+    "id": "bir-osmanli-askerinin-hatirati-16881700-esaretten-kacis-365372",
+    "title": "Bir Osmanlı Askerinin Hatıratı 1688-1700: Esaretten Kaçış",
+    "authors": ["Temeşvarlı Osman Ağa"],
+    "genre": "memoirs",
+    "url": "https://www.kitapyurdu.com/kitap/bir-osmanli-askerinin-hatirati-16881700-esaretten-kacis/365372.html",
+    "hasCover": true,
+    "color": "#88363a"
+  },
+  {
+    "id": "roma-savas-sanati-510766",
+    "title": "Roma Savaş Sanatı",
+    "authors": ["Flavius Vegetius Renatus"],
+    "genre": "rome",
+    "url": "https://www.kitapyurdu.com/kitap/roma-savas-sanati/510766.html",
+    "hasCover": true,
+    "color": "#ad6045"
+  },
+  {
+    "id": "justinyen-imparator-asker-aziz-719872",
+    "title": "Jüstinyen İmparator, Asker, Aziz",
+    "authors": ["Peter Sarris"],
+    "genre": "rome",
+    "url": "https://www.kitapyurdu.com/kitap/justinyen-imparator-asker-aziz/719872.html",
+    "hasCover": true,
+    "color": "#ad9845"
+  },
+  {
+    "id": "bizansli-gozuyle-turkler-136818",
+    "title": "Bizanslı Gözüyle Türkler",
+    "authors": ["Georges Pachymeres"],
+    "genre": "rome",
+    "url": "https://www.kitapyurdu.com/kitap/bizansli-gozuyle-turkler/136818.html",
+    "hasCover": true,
+    "color": "#733e34"
+  },
+  {
+    "id": "bir-sehir-kurmak-turgut-canseverle-konusmalar-381773",
+    "title": "Bir Şehir Kurmak: Turgut Cansever'le Konuşmalar",
+    "authors": ["Aynur Can"],
+    "genre": "city-history",
+    "url": "https://www.kitapyurdu.com/kitap/bir-sehir-kurmak-turgut-canseverle-konusmalar/381773.html",
+    "hasCover": true,
+    "color": "#748045"
+  },
+  {
+    "id": "tanzimat-degisim-surecinde-osmanli-imparatorlugu-257767",
+    "title": "Tanzimat Değişim Sürecinde Osmanlı İmparatorluğu",
+    "authors": ["Halil İnalcık"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/tanzimat-degisim-surecinde-osmanli-imparatorlugu/257767.html",
+    "hasCover": true,
+    "color": "#a57642"
+  },
+  {
+    "id": "davetsiz-misafirler-osmanli-cokerken-amerikan-misyonerleri-722342",
+    "title": "Davetsiz Misafirler Osmanlı Çökerken Amerikan Misyonerleri",
+    "authors": ["İsmail Köse"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/davetsiz-misafirler-osmanli-cokerken-amerikan-misyonerleri/722342.html",
+    "hasCover": true,
+    "color": "#8d3848"
+  },
+  {
+    "id": "sultan-ii-abdulhamid-ve-jon-turkler-18891908-selanikin-yukselisi-735994",
+    "title": "Sultan II. Abdülhamid ve Jön Türkler",
+    "authors": ["Necmettin Alkan"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/sultan-ii-abdulhamid-ve-jon-turkler-18891908-selanikin-yukselisi/735994.html",
+    "hasCover": true,
+    "color": "#2a695d"
+  },
+  {
+    "id": "imparatorlugun-son-savasi-birinci-dunya-savasina-neden-ve-nasil-girdik-563570",
+    "title": "İmparatorluğun Son Savaşı",
+    "authors": ["Necmettin Alkan"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/imparatorlugun-son-savasi-birinci-dunya-savasina-neden-ve-nasil-girdik/563570.html",
+    "hasCover": true,
+    "color": "#a36152"
+  },
+  {
+    "id": "turkiye-selcuklularinda-hukumet-vezir-ve-divan-538574",
+    "title": "Türkiye Selçuklularında Hükümet",
+    "authors": ["Refik Turan"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/turkiye-selcuklularinda-hukumet-vezir-ve-divan/538574.html",
+    "hasCover": true,
+    "color": "#92795a"
+  },
+  {
+    "id": "turkistan-halklarinin-tarihi-482177",
+    "title": "Türkistan Halklarının Tarihi",
+    "authors": ["Wilhelm Barthold"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/turkistan-halklarinin-tarihi/482177.html",
+    "hasCover": true,
+    "color": "#582331"
+  },
+  {
+    "id": "turk-mitolojisi-iiicilt-takim-556120",
+    "title": "Türk Mitolojisi",
+    "authors": ["Bahaeddin Ögel"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/turk-mitolojisi-iiicilt-takim/556120.html",
+    "hasCover": true,
+    "color": "#4596ad"
+  },
+  {
+    "id": "son-kizilbas-sah-ismail-244032",
+    "title": "Son Kızılbaş Şah İsmail",
+    "authors": ["Tufan Gündüz"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/son-kizilbas-sah-ismail/244032.html",
+    "hasCover": true,
+    "color": "#855f35"
+  },
+  {
+    "id": "selcuklular-zamaninda-turkiye-62913",
+    "title": "Selçuklular Zamanında Türkiye",
+    "authors": ["Osman Turan"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/selcuklular-zamaninda-turkiye/62913.html",
+    "hasCover": true,
+    "color": "#ad7b45"
+  },
+  {
+    "id": "fetih-suresi-tefsiri-151319",
+    "title": "Fetih Suresi Tefsiri",
+    "authors": ["Ömer Nasuhi Bilmen"],
+    "genre": "tafsir",
+    "url": "https://www.kitapyurdu.com/kitap/fetih-suresi-tefsiri/151319.html",
+    "hasCover": true,
+    "color": "#245942"
+  },
+  {
+    "id": "elmalili-hamdi-yazir-ihlas-suresi-tefsiri-387631",
+    "title": "İhlas Suresi Tefsiri",
+    "authors": ["Elmalılı Hamdi Yazır"],
+    "genre": "tafsir",
+    "url": "https://www.kitapyurdu.com/kitap/elmalili-hamdi-yazir-ihlas-suresi-tefsiri/387631.html",
+    "hasCover": true,
+    "color": "#adaba2"
+  },
+  {
+    "id": "hizbulbahr-serhi-748863",
+    "title": "Hizbü'l-Bahr Şerhi",
+    "authors": ["Şeyh Ahmed Zerruk"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/hizbulbahr-serhi/748863.html",
+    "hasCover": true,
+    "color": "#3a8790"
+  },
+  {
+    "id": "aciklamali-delailulhayrat-salavati-serifler-70598",
+    "title": "Delailü'l-Hayrat Salavat-ı Şerifler",
+    "authors": ["Muhammed b. Süleyman el Cezuli"],
+    "genre": "sufism",
+    "url": "https://www.kitapyurdu.com/kitap/aciklamali-delailulhayrat-salavati-serifler/70598.html",
+    "hasCover": true,
+    "color": "#73804f"
+  },
+  {
+    "id": "osmanli-tarihinde-islamiyet-ve-devlet-396753",
+    "title": "Osmanlı Tarihinde İslamiyet ve Devlet",
+    "authors": ["Halil İnalcık"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanli-tarihinde-islamiyet-ve-devlet/396753.html",
+    "hasCover": true,
+    "color": "#a2625b"
+  },
+  {
+    "id": "turk-mektuplari-kanuni-doneminde-avrupali-bir-elcinin-gozlemleri-257775",
+    "title": "Türk Mektupları Kanuni Döneminde Avrupalı Bir Elçinin Gözlemleri",
+    "authors": ["Ogiler Ghislain De Busbecq"],
+    "genre": "memoirs",
+    "url": "https://www.kitapyurdu.com/kitap/turk-mektuplari-kanuni-doneminde-avrupali-bir-elcinin-gozlemleri/257775.html",
+    "hasCover": true,
+    "color": "#ad695a"
+  },
+  {
+    "id": "ayasofya-fleksi-kapak-624945",
+    "title": "Ayasofya",
+    "authors": ["Sedat Bornovalı"],
+    "genre": "city-history",
+    "url": "https://www.kitapyurdu.com/kitap/ayasofya-fleksi-kapak/624945.html",
+    "hasCover": true,
+    "color": "#4e6f8f"
+  },
+  {
+    "id": "iste-onderimiz-hz-muhammed-18361",
+    "title": "İşte Önderimiz Hz. Muhammed",
+    "authors": ["İhsan Süreyya Sırma"],
+    "genre": "sira",
+    "url": "https://www.kitapyurdu.com/kitap/iste-onderimiz-hz-muhammed/18361.html",
+    "hasCover": true,
+    "color": "#63555d"
+  },
+  {
+    "id": "bir-darbenin-anatomisi-13641",
+    "title": "Bir Darbenin Anatomisi",
+    "authors": ["Yılmaz Öztuna"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/bir-darbenin-anatomisi/13641.html",
+    "hasCover": true,
+    "color": "#5392aa"
+  },
+  {
+    "id": "yilmaz-oztuna-avrupa-turkiyesini-kaybimiz",
+    "title": "Avrupa Türkiye'sini Kaybımız",
+    "authors": ["Yılmaz Öztuna"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/93-ve-balkan-savaslari-avrupa-turkiyesini-kaybimiz-rumelinin-elden-cikisi/303957.html",
+    "hasCover": true,
+    "color": "#45a1ad"
+  },
+  {
+    "id": "ii-abdulhamid-zamani-ve-sahsiyeti-311444",
+    "title": "II. Abdülhamid Zamanı ve Şahsiyeti",
+    "authors": ["Yılmaz Öztuna"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/ii-abdulhamid-zamani-ve-sahsiyeti/311444.html",
+    "hasCover": true,
+    "color": "#ad6e56"
+  },
+  {
+    "id": "sultan-ii-mahmud-342725",
+    "title": "Sultan II. Mahmud",
+    "authors": ["Yılmaz Öztuna"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/sultan-ii-mahmud/342725.html",
+    "hasCover": true,
+    "color": "#a94c47"
+  },
+  {
+    "id": "kanuni-sultan-suleyman-335517",
+    "title": "Kanuni Sultan Süleyman",
+    "authors": ["Yılmaz Öztuna"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/kanuni-sultan-suleyman/335517.html",
+    "hasCover": true,
+    "color": "#8b6b51"
+  },
+  {
+    "id": "yasin-mulk-ve-nebe-tefsiri-aciklamali-tahsiyeli-lugatce-ilaveli-747016",
+    "title": "Yasîn, Mülk ve Nebe' Tefsiri",
+    "authors": ["Elmalılı Hamdi Yazır"],
+    "genre": "tafsir",
+    "url": "https://www.kitapyurdu.com/kitap/yasin-mulk-ve-nebe-tefsiri-aciklamali-tahsiyeli-lugatce-ilaveli/747016.html",
+    "hasCover": true,
+    "color": "#8a5e37"
+  },
+  {
+    "id": "fatihin-enderun-mektebi-758156",
+    "title": "Fatih'in Enderun Mektebi",
+    "authors": ["Barnette Miller"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/fatihin-enderun-mektebi/758156.html",
+    "hasCover": true,
+    "color": "#363377"
+  },
+  {
+    "id": "kayip-cografyanin-izinde-dogu-turkistan-seyahatnamesi-731499",
+    "title": "Kayıp Coğrafyanın İzinde: Doğu Türkistan Seyahatnamesi",
+    "authors": ["Taha Kılınç"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/kayip-cografyanin-izinde-dogu-turkistan-seyahatnamesi/731499.html",
+    "hasCover": true,
+    "color": "#4580ad"
+  },
+  {
+    "id": "islam-bilim-gelenegi-avrupayi-nasil-aydinlatti-ortacagda-bilimsel-dusuncenin-yukselisi-ve-dususu-736481",
+    "title": "İslam Bilim Geleneği Avrupa'yı Nasıl Aydınlattı? Ortaçağ'da Bilimsel Düşüncenin Yükselişi ve Düşüşü",
+    "authors": ["George Saliba"],
+    "genre": "world-civilizations",
+    "url": "https://www.kitapyurdu.com/kitap/islam-bilim-gelenegi-avrupayi-nasil-aydinlatti-ortacagda-bilimsel-dusuncenin-yukselisi-ve-dususu/736481.html",
+    "hasCover": true,
+    "color": "#ada6a0"
+  },
+  {
+    "id": "balkanlarda-osmanli-mirasi-ve-milliyetcilik-267986",
+    "title": "Balkanlar'da Osmanlı Mirası ve Milliyetçilik",
+    "authors": ["Kemal H. Karpat"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/balkanlarda-osmanli-mirasi-ve-milliyetcilik/267986.html",
+    "hasCover": true,
+    "color": "#5d7f52"
+  },
+  {
+    "id": "malazgirt-1071-kiyametin-ilk-gunu-413227",
+    "title": "Malazgirt 1071",
+    "authors": ["Mustafa Alican"],
+    "genre": "turkish-history",
+    "url": "https://www.kitapyurdu.com/kitap/malazgirt-1071-kiyametin-ilk-gunu/413227.html",
+    "hasCover": true,
+    "color": "#8d513b"
+  },
+  {
+    "id": "osmanogluna-ovgu-elcevahirulhisan-fi-menakibissultan-suleyman-b-osman-elmustehir-bisuleyman-elkanuni-670508",
+    "title": "Osmanoğlu'na Övgü",
+    "authors": ["Carullah Bin Fehd"],
+    "genre": "ottoman-history",
+    "url": "https://www.kitapyurdu.com/kitap/osmanogluna-ovgu-elcevahirulhisan-fi-menakibissultan-suleyman-b-osman-elmustehir-bisuleyman-elkanuni/670508.html",
+    "hasCover": true,
+    "color": "#adaaa1"
+  },
+  {
+    "id": "medreseden-kacis-imam-gazzalinin-hayati-fikirleri-ve-eserleri-717725",
+    "title": "Medreseden Kaçış",
+    "authors": ["Abdülhüseyin Zerrinkub"],
+    "genre": "islamic-thought",
+    "url": "https://www.kitapyurdu.com/kitap/medreseden-kacis-imam-gazzalinin-hayati-fikirleri-ve-eserleri/717725.html",
+    "hasCover": true,
+    "color": "#adabaa"
+  }
+]

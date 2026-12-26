@@ -1,56 +1,71 @@
-import { jsonLd, ogCardUrl, pageHead, personJsonLd } from "@/config/seo.config"
+import { SITE_PAGES } from "@/constants/site-pages.constants"
+import {
+  breadcrumbJsonLd,
+  jsonLd,
+  pageStep,
+  personJsonLd,
+  shareMeta,
+  withSiteName
+} from "@/config/seo.config"
 
-import { localizedUrl } from "@/helpers/localized-url"
+import { getShareCardUrl } from "@/helpers/get-share-card-url"
 
-import type { BlogPostDetail } from "@/features/blog/schemas/blog-post.schema"
-import { locales } from "@/paraglide/runtime.js"
-import type { Locale } from "@/paraglide/runtime.js"
-
-/** The site has two locales, so a translation is always in the other one. */
-function otherLocale(locale: Locale): Locale {
-  return locales.find((item) => item !== locale) ?? locale
-}
+import { getPostAlternates, getPostUrl } from "@/features/blog/helpers/post-links"
+import { getTagLabel } from "@/features/blog/helpers/post-tags"
+import type { PostDetail } from "@/features/blog/schemas/post.schema"
 
 /**
- * A post's head: its generated share card, article dates and a BlogPosting block. Posts are written
- * in one language, so the canonical URL is that language's even when read under the other prefix.
+ * The head of a post's page. A post is written in one language, so its canonical address is that
+ * language's, also when it is read under the other prefix. Only a translated post has alternates.
  */
-export function postHead(path: string, post: BlogPostDetail) {
-  const head = pageHead({
-    path,
-    title: post.title,
-    description: post.description,
-    contentLocale: post.locale,
-    // The translation lives in the same folder (`/blog`, `/notes`) under the other language.
-    translation: post.translation_slug
-      ? {
-          path: `${path.slice(0, path.lastIndexOf("/"))}${post.translation_slug}`,
-          locale: otherLocale(post.locale)
-        }
-      : undefined,
-    article: { publishedTime: post.published_at, modifiedTime: post.updated_at }
-  })
+export function getPostHead(post: PostDetail) {
+  const { category, slug, locale, title, description, tags, publishedAt, updatedAt } = post
+  const url = getPostUrl(post)
+  const path = `/${category}/${slug}`
+  const person = personJsonLd(locale)
 
   return {
-    ...head,
-    // Agents find the post's plain Markdown version from the page itself.
+    meta: [
+      { title: withSiteName(title) },
+      ...shareMeta({ title, description, url, path, locale, type: "article" }),
+      ...(publishedAt
+        ? [
+            { property: "article:published_time", content: publishedAt },
+            ...(updatedAt ? [{ property: "article:modified_time", content: updatedAt }] : [])
+          ]
+        : // A draft only opens under `pnpm dev`.
+          [{ name: "robots", content: "noindex" }])
+    ],
     links: [
-      ...head.links,
-      { rel: "alternate", type: "text/markdown", href: `${localizedUrl(path, post.locale)}.md` }
+      { rel: "canonical", href: url },
+      ...getPostAlternates(post).map((alternate) => ({ rel: "alternate", ...alternate })),
+      // The same text for agents.
+      { rel: "alternate", type: "text/markdown", href: `${url}.md` }
     ],
     scripts: [
-      jsonLd({
-        "@type": "BlogPosting",
-        headline: post.title,
-        description: post.description,
-        url: localizedUrl(path, post.locale),
-        inLanguage: post.locale,
-        keywords: post.tags.join(", "),
-        ...(post.published_at ? { datePublished: post.published_at } : {}),
-        ...(post.updated_at ? { dateModified: post.updated_at } : {}),
-        image: ogCardUrl(path, post.locale),
-        author: personJsonLd()
-      })
+      jsonLd(
+        {
+          "@type": "BlogPosting",
+          "@id": url,
+          url,
+          mainEntityOfPage: url,
+          headline: title,
+          description,
+          inLanguage: locale,
+          keywords: tags.map((tag) => getTagLabel(tag, locale)),
+          image: getShareCardUrl(path, locale),
+          ...(publishedAt && { datePublished: publishedAt }),
+          ...(publishedAt && updatedAt && { dateModified: updatedAt }),
+          author: { "@id": person["@id"] },
+          publisher: { "@id": person["@id"] }
+        },
+        person,
+        breadcrumbJsonLd([
+          pageStep(SITE_PAGES.home, locale),
+          pageStep(SITE_PAGES[category], locale),
+          { name: title, url }
+        ])
+      )
     ]
   }
 }

@@ -1,24 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { cn } from "cn"
 
+import { MAIN_CONTENT_ID } from "@/constants/site-nav.constants"
+import { SITE_PAGES } from "@/constants/site-pages.constants"
 import { pageHead } from "@/config/seo.config"
 
-import { PageHeader } from "@/components/shared/PageHeader"
-import { readingWidthClass } from "@/components/shared/surface.styles"
-import { FilmSections } from "@/features/films/components/FilmSections"
-import * as m from "@/paraglide/messages.js"
+import { AllFilms } from "@/features/films/components/AllFilms"
 
 export const Route = createFileRoute("/{-$lang}/films")({
-  head: () =>
-    pageHead({ path: "/films", title: m.films_title(), description: m.films_description() }),
+  head: () => pageHead(SITE_PAGES.films),
   component: FilmsPage
 })
 
 function FilmsPage() {
   return (
-    <div className={cn("flex flex-col gap-8", readingWidthClass)}>
-      <PageHeader title={m.films_title()} description={m.films_description()} />
-      <FilmSections />
-    </div>
+    <main
+      id={MAIN_CONTENT_ID}
+      className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-14 px-4 py-12 sm:gap-20 sm:px-6 md:px-0"
+    >
+      <AllFilms />
+    </main>
   )
 }

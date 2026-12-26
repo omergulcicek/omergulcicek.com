@@ -1,191 +1,164 @@
-import { me } from "@/constants/me.constants"
+import { FEED_PATHS } from "@/constants/site-files.constants"
+import { SITE_PAGES } from "@/constants/site-pages.constants"
+import type { SitePage } from "@/constants/site-pages.constants"
 import { siteConfig } from "@/config/site.config"
 
+import { getShareCardUrl } from "@/helpers/get-share-card-url"
 import { canonicalLink, hreflangLinks, localizedUrl } from "@/helpers/localized-url"
 
 import * as m from "@/paraglide/messages.js"
-import { baseLocale, getLocale } from "@/paraglide/runtime.js"
+import { getLocale, localizeHref } from "@/paraglide/runtime.js"
 import type { Locale } from "@/paraglide/runtime.js"
 
 const OG_LOCALES: Record<Locale, string> = { en: "en_US", tr: "tr_TR" }
 
-/**
- * Site-wide tags from the root route. Pages override title, description and the share fields
- * through pageHead(); the router keeps the deepest route's tag for each name and property.
- */
-export function seoHeadMeta() {
-  const description = m.site_description()
+const WEBSITE_ID = `${siteConfig.url}/#website`
+const PERSON_ID = `${siteConfig.url}/#person`
 
-  return [
-    { title: me.name },
-    { name: "description", content: description },
-    { name: "author", content: me.name },
-    { name: "robots", content: "index, follow" },
-    { name: "google-site-verification", content: siteConfig.googleSiteVerification },
-    { property: "og:type", content: "website" },
-    { property: "og:locale", content: OG_LOCALES[getLocale()] },
-    { property: "og:site_name", content: me.name },
-    { property: "og:title", content: me.name },
-    { property: "og:description", content: description },
-    { property: "og:image", content: siteConfig.ogImage },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:creator", content: `@${me.handle}` },
-    { name: "twitter:title", content: me.name },
-    { name: "twitter:description", content: description },
-    { name: "twitter:image", content: siteConfig.ogImage }
-  ]
-}
-
-type PageSeo = {
-  /** The page's path without the locale prefix, such as `/blog` or `/blog/barrel-file`. */
-  path: string
+type ShareTags = {
   title: string
   description: string
-  /** The home page's title stands alone; every other page gets " · Ömer Gülçiçek". */
-  standaloneTitle?: boolean
-  /** A site path or absolute URL of a 1200×630 image; the page's generated card otherwise. */
-  image?: string | null
-  /** Posts exist in one language: canonical points there and no alternates are declared. */
-  contentLocale?: Locale
-  /** The same post in the other language; with it, both versions are declared as alternates. */
-  translation?: { path: string; locale: Locale }
-  /** Pages still in draft stay out of search results. */
-  noindex?: boolean
-  article?: { publishedTime: string | null; modifiedTime: string | null }
+  url: string
+  /** The page's path without the locale prefix, which its share card is named after. */
+  path: string
+  locale: Locale
+  type?: "website" | "article"
 }
 
-/** The generated 1200×630 share card of a page, served by the `/og/$` route. */
-export function ogCardUrl(path: string, locale: Locale) {
-  return `${siteConfig.url}/og/${locale}${path === "/" ? "" : path}`
-}
-
-/** Absolute URL of a site path or an already absolute URL. */
-export function absoluteUrl(pathOrUrl: string) {
-  if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl
-  return `${siteConfig.url}/${pathOrUrl.replace(/^\//, "")}`
-}
-
-/**
- * hreflang links between a post and its translation. x-default goes to the base locale's
- * version, as for every other page.
- */
-function translationLinks(path: string, locale: Locale, translation: PageSeo["translation"]) {
-  if (!translation) return []
-
-  const versions = [
-    { locale, href: localizedUrl(path, locale) },
-    { locale: translation.locale, href: localizedUrl(translation.path, translation.locale) }
-  ]
-  const fallback = versions.find((version) => version.locale === baseLocale) ?? versions[0]
+/** The tags of a page's title, its description and its preview where the link is shared. */
+export function shareMeta({ title, description, url, path, locale, type = "website" }: ShareTags) {
+  const image = getShareCardUrl(path, locale)
 
   return [
-    ...versions.map((version) => ({
-      rel: "alternate",
-      hrefLang: version.locale,
-      href: version.href
-    })),
-    ...(fallback ? [{ rel: "alternate", hrefLang: "x-default", href: fallback.href }] : [])
-  ]
-}
-
-/** Title, description, share tags, canonical and hreflang of one page, for its route's head(). */
-export function pageHead(seo: PageSeo) {
-  const title = seo.standaloneTitle ? seo.title : `${seo.title} · ${me.name}`
-  const locale = seo.contentLocale ?? getLocale()
-  const url = localizedUrl(seo.path, locale)
-  const image = seo.image ? absoluteUrl(seo.image) : ogCardUrl(seo.path, locale)
-
-  const meta = [
-    { title },
-    { name: "description", content: seo.description },
-    ...(seo.noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
-    { property: "og:type", content: seo.article ? "article" : "website" },
+    { name: "description", content: description },
+    { property: "og:type", content: type },
     { property: "og:url", content: url },
     { property: "og:locale", content: OG_LOCALES[locale] },
     { property: "og:title", content: title },
-    { property: "og:description", content: seo.description },
+    { property: "og:description", content: description },
     { property: "og:image", content: image },
-    // Generated cards have a known size; a custom image comes in its own.
-    ...(seo.image
-      ? []
-      : [
-          { property: "og:image:width", content: "1200" },
-          { property: "og:image:height", content: "630" }
-        ]),
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: title },
     { name: "twitter:title", content: title },
-    { name: "twitter:description", content: seo.description },
-    { name: "twitter:image", content: image },
-    ...(seo.article
-      ? [
-          ...(seo.article.publishedTime
-            ? [{ property: "article:published_time", content: seo.article.publishedTime }]
-            : []),
-          ...(seo.article.modifiedTime
-            ? [{ property: "article:modified_time", content: seo.article.modifiedTime }]
-            : [])
-          // No article:tag: the router keeps one tag per property, so tags live in the JSON-LD.
-        ]
-      : [])
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: image }
   ]
-
-  const links = seo.contentLocale
-    ? [{ rel: "canonical", href: url }, ...translationLinks(seo.path, locale, seo.translation)]
-    : [canonicalLink(seo.path), ...hreflangLinks(seo.path)]
-
-  return { meta, links }
 }
 
-/** A JSON-LD block for head().scripts; `<` is escaped so the data can never close the tag. */
-export function jsonLd(data: Record<string, unknown>) {
+/** The tags every page shares. The router keeps the deepest route's tag of each name. */
+export function seoHeadMeta({ isNotFound }: { isNotFound: boolean }) {
+  return [
+    { title: isNotFound ? withSiteName(m.not_found_title()) : siteConfig.name },
+    { name: "author", content: siteConfig.name },
+    // A missing page says nothing about indexing beyond "do not".
+    { name: "robots", content: isNotFound ? "noindex" : "index, follow, max-image-preview:large" },
+    { name: "google-site-verification", content: siteConfig.googleSiteVerification },
+    { property: "og:site_name", content: siteConfig.name },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:creator", content: "@omergulcicek" }
+  ]
+}
+
+/** Lets feed readers find the feeds from any page. */
+export function feedLinks() {
+  const type = "application/rss+xml"
+
+  return [
+    { rel: "alternate", type, title: m.nav_blog(), href: localizeHref(FEED_PATHS.blog) },
+    { rel: "alternate", type, title: m.nav_notes(), href: FEED_PATHS.notes }
+  ]
+}
+
+export const withSiteName = (title: string) => `${title} · ${siteConfig.name}`
+
+/** A JSON-LD script for `head().scripts`. `<` is escaped, so no text can close the tag. */
+export function jsonLd(...graph: Record<string, unknown>[]) {
+  const data = { "@context": "https://schema.org", "@graph": graph }
+
   return {
     type: "application/ld+json",
-    children: JSON.stringify({ "@context": "https://schema.org", ...data }).replaceAll(
-      "<",
-      "\\u003c"
-    )
+    children: JSON.stringify(data).replaceAll("<", "\\u003c")
   }
 }
 
-/** Me as a schema.org Person, shared by the home page and every post's author. */
-export function personJsonLd() {
-  const { links } = me
+function websiteJsonLd() {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: siteConfig.name,
+    url: siteConfig.url,
+    inLanguage: ["tr", "en"],
+    publisher: { "@id": PERSON_ID }
+  }
+}
+
+export function personJsonLd(locale: Locale) {
+  const { github, linkedin, npm, x } = siteConfig.links
 
   return {
     "@type": "Person",
-    "@id": `${siteConfig.url}/#person`,
-    name: me.name,
+    "@id": PERSON_ID,
+    name: siteConfig.name,
     url: siteConfig.url,
-    jobTitle: me.title[getLocale()],
-    image: absoluteUrl(me.photo.src),
-    sameAs: [links.github, links.linkedin, links.x, links.npm, links.virastack]
+    image: `${siteConfig.url}/img/omer-gulcicek.webp`,
+    jobTitle: m.person_job_title({}, { locale }),
+    sameAs: [github, linkedin, x, npm]
   }
 }
 
-/** The home page: name and title as the whole title, plus the site and its author as JSON-LD. */
-export function homeHead() {
-  const head = pageHead({
-    path: "/",
-    title: `${me.name} · ${me.title[getLocale()]}`,
-    description: m.site_description(),
-    standaloneTitle: true
-  })
+/** The way from the home page to a page, which is last. */
+export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(({ name, url }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: url
+    }))
+  }
+}
+
+/** The step of a page of `SITE_PAGES` in a breadcrumb. */
+export const pageStep = ({ path, label }: SitePage, locale: Locale) => ({
+  name: label(locale),
+  url: localizedUrl(path, locale)
+})
+
+/** Everything a page of `SITE_PAGES` puts in its head. */
+export function pageHead(page: SitePage) {
+  const { path, type } = page
+  const locale = getLocale()
+  const url = localizedUrl(path, locale)
+  const isHome = path === "/"
+  const title = page.title(locale)
+  const description = page.description(locale)
 
   return {
-    ...head,
+    meta: [
+      { title: isHome ? title : withSiteName(title) },
+      ...shareMeta({ title, description, url, path, locale })
+    ],
+    links: [canonicalLink(path), ...hreflangLinks(path)],
     scripts: [
-      jsonLd({
-        "@graph": [
-          {
-            "@type": "WebSite",
-            "@id": `${siteConfig.url}/#website`,
-            name: me.name,
-            url: siteConfig.url,
-            inLanguage: getLocale(),
-            publisher: { "@id": `${siteConfig.url}/#person` }
-          },
-          personJsonLd()
-        ]
-      })
+      jsonLd(
+        {
+          "@type": type,
+          "@id": url,
+          url,
+          name: title,
+          description,
+          inLanguage: locale,
+          isPartOf: { "@id": WEBSITE_ID },
+          ...(type === "ProfilePage" && { mainEntity: { "@id": PERSON_ID } })
+        },
+        websiteJsonLd(),
+        personJsonLd(locale),
+        ...(isHome
+          ? []
+          : [breadcrumbJsonLd([pageStep(SITE_PAGES.home, locale), pageStep(page, locale)])])
+      )
     ]
   }
 }

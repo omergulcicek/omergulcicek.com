@@ -1,0 +1,63 @@
+---
+title: "Portre: Canlı Avatarını Oluştur"
+description: "Göz kırpan, imleci izleyen ve tıklayınca tepki veren avatarını oluştur, sitene ekle. Portre'yi ve nasıl kullanıldığını kısaca anlattım."
+summary: "Göz kırpan, imleci izleyen avatarını oluştur, sitene ekle."
+tags: ["Proje","React"]
+published_at: "2026-12-26T18:28:43+00:00"
+updated_at: "2026-12-26T18:28:43+00:00"
+featured_rank: null
+series: null
+series_order: null
+translation_slug: "portre-live-avatar"
+project: "portre"
+---
+
+**[Portre](https://portre.io/tr)**, kendi çizgi avatarını oluşturduğun ücretsiz ve açık kaynak projem. Yüzünü, saçını ve kıyafetini seçiyorsun; ortaya göz kırpan, imleci izleyen ve sana tepki veren bir karakter çıkıyor. Üyelik gerekmiyor.
+
+![Çizim portrelerden oluşan bir duvar. Ortadaki göz kırpıp gülüyor, diğerleri ona bakıp gülümsüyor](/blog/2026/12-26/portre-hero.webp)
+
+## Bu da Benim Portrem
+
+<PortreAvatar />
+
+Resim değil, canlı. **Yaklaş**, gülümser. **Tıkla**, göz kırpar; hızlı hızlı tıklarsan başı döner. **Basılı tut**, sakız balonu şişirir. Bu sitenin sol üst köşesinde de o duruyor.
+
+## Kendi Portreni Oluştur
+
+Bir fotoğrafın yeterli. [portre.io](https://portre.io/tr) adresindeki hazır prompt'u kopyala, fotoğrafınla birlikte **ChatGPT**, **Claude** ya da **Gemini**'ye ver. Sana bir bağlantı hazırlıyor; açtığında **canlı avatarın** karşında.
+
+İstersen yüzünü, saçını ve kıyafetini sitede kendin de seçebilirsin. [Benim portrem burada](https://portre.io/tr?p=a111214180106500023012006).
+
+## Sitene Ekle
+
+Oluşturduğun portrenin ID'sini kopyala, paketi kur:
+
+```bash
+npm install portre
+```
+
+React'te tek bir bileşen:
+
+```tsx
+import { Portre } from "portre/react"
+
+export function Logo() {
+  return <Portre id="a111214180106500023012006" />
+}
+```
+
+Vue için `portre/vue` var. Düz HTML'de kurulum da gerekmiyor:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/portre@1"></script>
+
+<portre-avatar code="a111214180106500023012006"></portre-avatar>
+```
+
+React ve Vue'da birkaç seçenek daha:
+
+- `fullBody` karakteri baştan ayağa gösteriyor. [Marka sayfamda](/brand) benim portremi böyle görebilirsin.
+- `random` her açılışta başka birini getiriyor. `random="1"` gibi bir değer verirsen herkes hep aynı kişiyi görüyor. Değer olarak kullanıcının ID'sini verirsen her kullanıcının kendine ait, değişmeyen bir yüzü oluyor.
+- `animated={false}` hareketleri kapatıyor, geriye sabit bir çizim kalıyor.
+
+Bütün seçenekler [npm sayfasında](https://www.npmjs.com/package/portre), kaynak kod [GitHub'da](https://github.com/omergulcicek/portre). Portreni oluşturursan bağlantısını bana da gönder.

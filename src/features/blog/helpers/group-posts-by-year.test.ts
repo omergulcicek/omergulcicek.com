@@ -1,36 +1,46 @@
-import { describe, expect, it } from "vitest"
+import { expect, it } from "vitest"
 
+import { formatPostDate } from "@/features/blog/helpers/format-post-date"
 import { groupPostsByYear } from "@/features/blog/helpers/group-posts-by-year"
-import type { BlogPostListItem } from "@/features/blog/schemas/blog-post.schema"
 
-const post = (slug: string, published_at: string | null): BlogPostListItem => ({
+const post = (slug: string, publishedAt: string) => ({
   slug,
   title: slug,
+  publishedAt,
   tags: [],
-  locale: "tr",
-  published_at
+  featuredRank: null
+})
+const slugsByYear = (posts: ReturnType<typeof post>[]) =>
+  groupPostsByYear(posts).map(({ year, posts: group }) => [year, group.map(({ slug }) => slug)])
+
+it("groups the posts by year and keeps their order", () => {
+  const posts = [
+    post("d", "2026-12-01T09:00:00+00:00"),
+    post("c", "2026-02-01T09:00:00+00:00"),
+    post("b", "2024-05-01T09:00:00+00:00"),
+    post("a", "2020-05-01T09:00:00+00:00")
+  ]
+
+  expect(slugsByYear(posts)).toEqual([
+    ["2026", ["d", "c"]],
+    ["2024", ["b"]],
+    ["2020", ["a"]]
+  ])
 })
 
-describe("groupPostsByYear", () => {
-  it("groups by year and keeps the newest-first order", () => {
-    const groups = groupPostsByYear([
-      post("c", "2026-11-05T00:00:00Z"),
-      post("b", "2026-01-10T00:00:00Z"),
-      post("a", "2025-12-31T00:00:00Z"),
-      post("draft", null)
-    ])
+it("puts a post near New Year in the year its shown date has", () => {
+  // Midnight in Istanbul is 21:00 UTC.
+  const after = post("after", "2025-12-31T21:00:00+00:00")
+  const before = post("before", "2025-12-31T20:59:59+00:00")
 
-    expect(groups.map((group) => [group.year, group.posts.map((p) => p.slug)])).toEqual([
-      [2026, ["c", "b"]],
-      [2025, ["a"]],
-      [null, ["draft"]]
-    ])
-  })
+  expect(slugsByYear([after, before])).toEqual([
+    ["2026", ["after"]],
+    ["2025", ["before"]]
+  ])
+  expect(formatPostDate(after.publishedAt, "en")).toBe("Jan 1, 2026")
+  expect(formatPostDate(before.publishedAt, "en")).toBe("Dec 31, 2025")
+})
 
-  // A post published on 1 January before 03:00 Istanbul shows "1 Oca", so it belongs to the new year.
-  it("puts a post under the year its date shows, in Istanbul time", () => {
-    const groups = groupPostsByYear([post("new-year", "2025-12-31T22:30:00Z")])
-
-    expect(groups[0]?.year).toBe(2026)
-  })
+it("returns no years without posts", () => {
+  expect(groupPostsByYear([])).toEqual([])
 })

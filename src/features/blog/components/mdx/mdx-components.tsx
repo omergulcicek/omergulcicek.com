@@ -1,131 +1,129 @@
-import type { ComponentProps } from "react"
+import type { ComponentProps, ComponentType } from "react"
 
-import { AddressDemo } from "@/features/blog/components/mdx/islands/AddressDemo"
-import { ButtonHierarchyDemo } from "@/features/blog/components/mdx/islands/ButtonHierarchyDemo"
-import { CssDemo } from "@/features/blog/components/mdx/islands/CssDemo"
-import { GitscoutCards } from "@/features/blog/components/mdx/islands/GitscoutCards"
-import { MaskDemo } from "@/features/blog/components/mdx/islands/MaskDemo"
-import { PasswordDemo } from "@/features/blog/components/mdx/islands/PasswordDemo"
-import { TokenDemo } from "@/features/blog/components/mdx/islands/TokenDemo"
-import { MdxAreaChart } from "@/features/blog/components/mdx/MdxAreaChart"
-import { MdxBarChart } from "@/features/blog/components/mdx/MdxBarChart"
-import { MdxBookInfo } from "@/features/blog/components/mdx/MdxBookInfo"
-import { MdxButtonVariants } from "@/features/blog/components/mdx/MdxButtonVariants"
-import { MdxCardFan } from "@/features/blog/components/mdx/MdxCardFan"
-import { MdxChatGroup } from "@/features/blog/components/mdx/MdxChatGroup"
-import { MdxChatMessage } from "@/features/blog/components/mdx/MdxChatMessage"
-import { MdxChatSystem } from "@/features/blog/components/mdx/MdxChatSystem"
-import { MdxEqualColumns } from "@/features/blog/components/mdx/MdxEqualColumns"
-import { MdxGitscoutFlow } from "@/features/blog/components/mdx/MdxGitscoutFlow"
-import { MdxHeadingIcon } from "@/features/blog/components/mdx/MdxHeadingIcon"
-import { MdxImageStrip } from "@/features/blog/components/mdx/MdxImageStrip"
-import { MdxIsland } from "@/features/blog/components/mdx/MdxIsland"
-import { MdxLineup } from "@/features/blog/components/mdx/MdxLineup"
-import { MdxLinksReview } from "@/features/blog/components/mdx/MdxLinksReview"
-import { MdxMediaInfo } from "@/features/blog/components/mdx/MdxMediaInfo"
-import { MdxNotice } from "@/features/blog/components/mdx/MdxNotice"
-import { MdxResultBar } from "@/features/blog/components/mdx/MdxResultBar"
-import { MdxSeasonCard } from "@/features/blog/components/mdx/MdxSeasonCard"
-import { MdxSquad } from "@/features/blog/components/mdx/MdxSquad"
-import { MdxTable } from "@/features/blog/components/mdx/MdxTable"
-import { MdxTierList } from "@/features/blog/components/mdx/MdxTierList"
-import type { CssDemoName } from "@/features/blog/constants/css-demos.constants"
-import type { GetImageSize } from "@/features/blog/helpers/rehype-figure-captions"
-import * as m from "@/paraglide/messages.js"
+import { AddressDemo } from "@/features/blog/components/demos/AddressDemo"
+import { ButtonHierarchyDemo } from "@/features/blog/components/demos/ButtonHierarchyDemo"
+import {
+  ClipPathDemo,
+  CornerShapeDemo,
+  PickerIconDemo,
+  SiblingIndexDemo,
+  StretchDemo,
+  TextBoxDemo
+} from "@/features/blog/components/demos/CssDemos"
+import { GitscoutCardsDemo } from "@/features/blog/components/demos/GitscoutCardsDemo"
+import { MaskDemo } from "@/features/blog/components/demos/MaskDemo"
+import { PasswordDemo } from "@/features/blog/components/demos/PasswordDemo"
+import { PortreDemo } from "@/features/blog/components/demos/PortreDemo"
+import { TokenDemo } from "@/features/blog/components/demos/TokenDemo"
+import { BarChart } from "@/features/blog/components/mdx/BarChart"
+import { BookInfo } from "@/features/blog/components/mdx/BookInfo"
+import { ButtonVariants } from "@/features/blog/components/mdx/ButtonVariants"
+import { CardFan } from "@/features/blog/components/mdx/CardFan"
+import { ChatGroup, ChatMessage, ChatSystem } from "@/features/blog/components/mdx/ChatGroup"
+import { CodeBlock } from "@/features/blog/components/mdx/CodeBlock"
+import { GitscoutFlow } from "@/features/blog/components/mdx/GitscoutFlow"
+import { Island } from "@/features/blog/components/mdx/Island"
+import { LineChart } from "@/features/blog/components/mdx/LineChart"
+import { Lineup } from "@/features/blog/components/mdx/Lineup"
+import { LinksReview } from "@/features/blog/components/mdx/LinksReview"
+import { MediaInfo } from "@/features/blog/components/mdx/MediaInfo"
+import { Notice } from "@/features/blog/components/mdx/Notice"
+import type { GetPostImage } from "@/features/blog/components/mdx/post-image.types"
+import { PostEmbed, PostVideo } from "@/features/blog/components/mdx/PostEmbed"
+import { PostIcon } from "@/features/blog/components/mdx/PostIcon"
+import { ImageStrip, PostFigure } from "@/features/blog/components/mdx/PostImage"
+import { PostShape } from "@/features/blog/components/mdx/PostShape"
+import { EqualColumns, MdxTable, PostTable } from "@/features/blog/components/mdx/PostTable"
+import { ResultBar } from "@/features/blog/components/mdx/ResultBar"
+import { SeasonCard } from "@/features/blog/components/mdx/SeasonCard"
+import { Squad } from "@/features/blog/components/mdx/Squad"
+import { TierList } from "@/features/blog/components/mdx/TierList"
+import type { DemoName } from "@/features/blog/constants/demos.constants"
 import type { Locale } from "@/paraglide/runtime.js"
 
-type WithoutLocale<T> = Omit<T, "locale">
+/** The demos by the names the posts use. `demo-loaders.ts` starts the same ones in the browser. */
+const DEMOS: [component: string, name: DemoName, Demo: ComponentType<{ locale: Locale }>][] = [
+  ["ButtonHierarchyDemo", "button-hierarchy", ButtonHierarchyDemo],
+  ["ClipPath", "clip-path", ClipPathDemo],
+  ["CornerShape", "corner-shape", CornerShapeDemo],
+  ["GitscoutCards", "gitscout-cards", GitscoutCardsDemo],
+  ["PickerIcon", "picker-icon", PickerIconDemo],
+  ["PortreAvatar", "portre", PortreDemo],
+  ["SiblingIndex", "sibling-index", SiblingIndexDemo],
+  ["Stretch", "stretch", StretchDemo],
+  ["TextBox", "text-box", TextBoxDemo],
+  ["TokenDemo", "token", TokenDemo],
+  ["ViraAddressDemo", "address", AddressDemo],
+  ["ViraMaskDemo", "mask", MaskDemo],
+  ["ViraPasswordDemo", "password", PasswordDemo]
+]
 
-function cssDemo(demo: CssDemoName, locale: Locale) {
-  return function CssDemoIsland() {
-    return (
-      <MdxIsland name="css-demo" props={{ demo, locale }}>
-        <CssDemo demo={demo} locale={locale} />
-      </MdxIsland>
-    )
-  }
-}
+type Bound = "getImage" | "locale"
 
-/**
- * The components posts use by name in their MDX, bound to the post's language. The names
- * are the ones already in the content; the components are this site's own.
- */
-export function getMdxComponents(locale: Locale, getImageSize: GetImageSize) {
+/** Everything a post can use in its MDX, bound to its language and images. */
+export function getMdxComponents(locale: Locale, getImage: GetPostImage) {
+  const bound = { locale, getImage }
+
   return {
-    BlogNotice: MdxNotice,
-    BookInfo: (props: WithoutLocale<ComponentProps<typeof MdxBookInfo>>) => (
-      <MdxBookInfo {...props} locale={locale} />
+    // What Markdown writes.
+    pre: (props: ComponentProps<"pre">) => <CodeBlock {...props} locale={locale} />,
+    table: PostTable,
+    img: ({ src, alt }: ComponentProps<"img">) => {
+      const image = typeof src === "string" ? getImage(src) : null
+      return <img src={src} {...image} alt={alt} loading="lazy" decoding="async" />
+    },
+    // What `rehypePostElements` renames.
+    PostEmbed,
+    PostFigure: (props: Omit<ComponentProps<typeof PostFigure>, Bound>) => (
+      <PostFigure {...props} {...bound} />
     ),
-    MediaInfo: (props: WithoutLocale<ComponentProps<typeof MdxMediaInfo>>) => (
-      <MdxMediaInfo {...props} locale={locale} />
+    PostShape,
+    PostVideo,
+    // What the posts use by name.
+    BarChart,
+    BlogNotice: Notice,
+    BookInfo: (props: Omit<ComponentProps<typeof BookInfo>, Bound>) => (
+      <BookInfo {...props} locale={locale} />
     ),
+    ButtonVariants: () => <ButtonVariants locale={locale} />,
+    CardFan: (props: Omit<ComponentProps<typeof CardFan>, Bound>) => (
+      <CardFan {...props} getImage={getImage} />
+    ),
+    ChartAreaLinear: (props: Omit<ComponentProps<typeof LineChart>, Bound>) => (
+      <LineChart {...props} locale={locale} />
+    ),
+    ChatGroup,
+    ChatMessage,
+    ChatSystem,
+    EqualColumns,
+    GitscoutFlow: () => <GitscoutFlow locale={locale} />,
+    Icon: PostIcon,
+    ImagesCarousel: (props: Omit<ComponentProps<typeof ImageStrip>, Bound>) => (
+      <ImageStrip {...props} {...bound} />
+    ),
+    Lineup: (props: Omit<ComponentProps<typeof Lineup>, Bound>) => <Lineup {...props} {...bound} />,
+    LinksReview,
     MdxTable,
-    Icon: MdxHeadingIcon,
-    LinksReview: MdxLinksReview,
-    ChartAreaLinear: (props: WithoutLocale<ComponentProps<typeof MdxAreaChart>>) => (
-      <MdxAreaChart {...props} locale={locale} />
+    MediaInfo: (props: Omit<ComponentProps<typeof MediaInfo>, Bound>) => (
+      <MediaInfo {...props} locale={locale} />
     ),
-    BarChart: MdxBarChart,
-    TierList: MdxTierList,
-    EqualColumns: MdxEqualColumns,
-    ResultBar: (props: WithoutLocale<ComponentProps<typeof MdxResultBar>>) => (
-      <MdxResultBar {...props} locale={locale} />
+    ResultBar: (props: Omit<ComponentProps<typeof ResultBar>, Bound>) => (
+      <ResultBar {...props} locale={locale} />
     ),
-    CardFan: MdxCardFan,
-    ChatGroup: MdxChatGroup,
-    ChatMessage: MdxChatMessage,
-    ChatSystem: MdxChatSystem,
-    SeasonCard: () => <MdxSeasonCard locale={locale} />,
-    GitscoutFlow: () => <MdxGitscoutFlow locale={locale} />,
-    Lineup: (props: Omit<ComponentProps<typeof MdxLineup>, "hasImage">) => (
-      <MdxLineup {...props} hasImage={(src) => getImageSize(src) !== null} />
+    SeasonCard: () => <SeasonCard locale={locale} />,
+    Squad: (props: Omit<ComponentProps<typeof Squad>, Bound>) => (
+      <Squad {...props} getImage={getImage} />
     ),
-    Squad: (props: Omit<ComponentProps<typeof MdxSquad>, "hasImage">) => (
-      <MdxSquad {...props} hasImage={(src) => getImageSize(src) !== null} />
-    ),
-    ImagesCarousel: (props: Pick<ComponentProps<typeof MdxImageStrip>, "images">) => (
-      <MdxImageStrip
-        images={props.images}
-        label={m.mdx_carousel_label({}, { locale })}
-        getSize={getImageSize}
-      />
-    ),
-    ClipPath: cssDemo("clip-path", locale),
-    CornerShape: cssDemo("corner-shape", locale),
-    PickerIcon: cssDemo("picker-icon", locale),
-    SiblingIndex: cssDemo("sibling-index", locale),
-    Stretch: cssDemo("stretch", locale),
-    TextBox: cssDemo("text-box", locale),
-    ViraMaskDemo: () => (
-      <MdxIsland name="mask-demo" props={{ locale }}>
-        <MaskDemo locale={locale} />
-      </MdxIsland>
-    ),
-    ViraAddressDemo: () => (
-      <MdxIsland name="address-demo" props={{ locale }}>
-        <AddressDemo locale={locale} />
-      </MdxIsland>
-    ),
-    ButtonVariants: () => <MdxButtonVariants locale={locale} />,
-    ButtonHierarchyDemo: () => (
-      <MdxIsland name="button-hierarchy-demo" props={{ locale }}>
-        <ButtonHierarchyDemo locale={locale} />
-      </MdxIsland>
-    ),
-    GitscoutCards: () => (
-      <MdxIsland name="gitscout-cards" props={{ locale }}>
-        <GitscoutCards locale={locale} />
-      </MdxIsland>
-    ),
-    TokenDemo: () => (
-      <MdxIsland name="token-demo" props={{ locale }}>
-        <TokenDemo locale={locale} />
-      </MdxIsland>
-    ),
-    ViraPasswordDemo: () => (
-      <MdxIsland name="password-demo" props={{ locale }}>
-        <PasswordDemo locale={locale} />
-      </MdxIsland>
+    TierList,
+    ...Object.fromEntries(
+      DEMOS.map(([component, name, Demo]) => [
+        component,
+        () => (
+          <Island name={name} locale={locale}>
+            <Demo locale={locale} />
+          </Island>
+        )
+      ])
     )
   }
 }

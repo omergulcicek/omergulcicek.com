@@ -1,153 +1,137 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import type { MouseEvent } from "react"
 
-import { DownloadIcon, ExternalLinkIcon, EyeIcon, XIcon } from "lucide-react"
+import { DownloadIcon, FileTextIcon, SquareArrowOutUpRightIcon, XIcon } from "lucide-react"
 import { cn } from "cn"
 
-import { formatYearMonth } from "@/helpers/format-year-month"
-
-import { cardFrameClass, linkedCardClass, textLinkClass } from "@/components/shared/surface.styles"
 import { buttonVariants } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { CV_PREVIEW_SIZE, CVS } from "@/features/experiences/constants/cv.constants"
 import * as m from "@/paraglide/messages.js"
 import { getLocale } from "@/paraglide/runtime.js"
 
-/** The v10 file names, kept so links shared before (LinkedIn, applications) still work. */
-const CV_FILES = { tr: "/omergulcicek_cv.pdf", en: "/omergulcicek_eng_cv.pdf" } as const
+type CvLanguage = keyof typeof CVS
 
-/** First pages, rendered from the PDFs; re-render them when a CV changes. */
-const CV_THUMBNAILS = { tr: "/media/cv/cv-tr.webp", en: "/media/cv/cv-en.webp" } as const
+type CvPreviewProps = { className?: string }
 
-/** Both PDFs have the same pages and date; update these with the files. */
-const CV_PAGES = 2
-const CV_UPDATED = "2026-12"
-
-type CvLang = keyof typeof CV_FILES
-
-/*
- * Mobile browsers do not render a PDF inside an iframe (Android shows a download prompt, iOS
- * only the first page), so the preview dialog is for desktop; elsewhere the link opens the
- * browser's own PDF viewer in a new tab, which has its own download button.
+/**
+ * A link to the CV in the page's language. A plain click shows the first page before anything is
+ * downloaded; without JavaScript, or with a modifier key, it is an ordinary link to the PDF.
  */
-const INLINE_PDF_QUERY = "(min-width: 1024px) and (pointer: fine)"
-
-function getTitle(lang: CvLang) {
-  return lang === "tr" ? m.cv_preview_title_tr() : m.cv_preview_title_en()
-}
-
-/** Both resumes, previewed before any download. The page's language comes first. */
-export function CvPreview() {
-  const [open, setOpen] = useState<CvLang | null>(null)
+export function CvPreview({ className }: CvPreviewProps) {
+  const linkRef = useRef<HTMLAnchorElement>(null)
+  const [open, setOpen] = useState(false)
   const locale = getLocale()
-  const langs = locale === "en" ? (["en", "tr"] as const) : (["tr", "en"] as const)
 
-  function handleClick(event: MouseEvent<HTMLAnchorElement>, lang: CvLang) {
-    if (!window.matchMedia(INLINE_PDF_QUERY).matches) return
+  const onClick = (event: MouseEvent) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    setOpen(lang)
+    setOpen(true)
   }
-
-  const [primary, other] = langs
 
   return (
     <>
-      {/*
-       * A document card rather than buttons: the first page says "this is a CV" at a glance.
-       * The title link stretches over the card; the other language sits above it (z-10).
-       */}
-      <div
+      <a
+        ref={linkRef}
+        href={CVS[locale].file}
+        target="_blank"
+        rel="noreferrer"
+        hrefLang={locale}
+        type="application/pdf"
+        aria-haspopup="dialog"
+        onClick={onClick}
         className={cn(
-          "relative flex items-center gap-4 p-4 sm:max-w-sm",
-          cardFrameClass,
-          linkedCardClass
+          buttonVariants({ variant: "outline", size: "sm" }),
+          "bg-card after:absolute after:-inset-1.5",
+          className
         )}
       >
-        <img
-          src={CV_THUMBNAILS[primary]}
-          alt=""
-          width={240}
-          height={340}
-          className="w-14 shrink-0 rounded-sm border border-border"
-        />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <a
-            href={CV_FILES[primary]}
-            target="_blank"
-            rel="noreferrer"
-            hrefLang={primary}
-            type="application/pdf"
-            aria-haspopup="dialog"
-            onClick={(event) => handleClick(event, primary)}
-            className="font-medium outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
-          >
-            {m.cv_card_title()}
-          </a>
-          <p className="text-sm text-muted-foreground">
-            {m.cv_card_meta({ pages: CV_PAGES, date: formatYearMonth(CV_UPDATED, locale) })}
-          </p>
-          <a
-            href={CV_FILES[other]}
-            target="_blank"
-            rel="noreferrer"
-            hrefLang={other}
-            type="application/pdf"
-            aria-haspopup="dialog"
-            onClick={(event) => handleClick(event, other)}
-            className={cn(
-              textLinkClass,
-              "relative z-10 w-fit text-sm text-muted-foreground hover:text-foreground"
-            )}
-          >
-            {other === "en" ? m.cv_alt_en() : m.cv_alt_tr()}
-          </a>
-        </div>
-        <EyeIcon
-          aria-hidden
-          className="size-4 shrink-0 self-start text-muted-foreground transition-colors duration-150 ease-out group-hover:text-foreground"
-        />
-      </div>
-      <Dialog open={open !== null} onOpenChange={(next) => (next ? null : setOpen(null))}>
+        <FileTextIcon aria-hidden />
+        {m.experiences_cv_button()}
+      </a>
+      <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
           showCloseButton={false}
-          className="flex h-[90dvh] w-[calc(100%-2rem)] max-w-4xl flex-col gap-0 overflow-hidden p-0"
+          finalFocus={linkRef}
+          className="flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col gap-0 overflow-hidden rounded-xl p-0"
         >
-          {open ? (
-            <>
-              <div className="flex items-center justify-between gap-3 border-b border-border py-2 pr-2 pl-4">
-                <DialogTitle className="text-base">{getTitle(open)}</DialogTitle>
-                <div className="flex items-center gap-1">
-                  <a href={CV_FILES[open]} download className={cn(buttonVariants({ size: "sm" }))}>
-                    <DownloadIcon aria-hidden />
-                    {m.cv_download()}
-                  </a>
-                  <a
-                    href={CV_FILES[open]}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={m.cv_open_tab()}
-                    title={m.cv_open_tab()}
-                    className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-8")}
-                  >
-                    <ExternalLinkIcon aria-hidden />
-                  </a>
-                  <DialogClose
-                    aria-label={m.dialog_close()}
-                    title={m.dialog_close()}
-                    className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "size-8")}
-                  >
-                    <XIcon aria-hidden />
-                  </DialogClose>
-                </div>
-              </div>
-              <iframe
-                src={`${CV_FILES[open]}#view=FitH&navpanes=0`}
-                title={getTitle(open)}
-                className="w-full flex-1 bg-muted"
-              />
-            </>
-          ) : null}
+          <CvPages initialLanguage={locale} />
         </DialogContent>
       </Dialog>
     </>
+  )
+}
+
+/** The content of the dialog. It unmounts with it, so every opening starts in the page's language. */
+function CvPages({ initialLanguage }: { initialLanguage: CvLanguage }) {
+  const [language, setLanguage] = useState(initialLanguage)
+  const languages: CvLanguage[] = initialLanguage === "en" ? ["en", "tr"] : ["tr", "en"]
+  const { file } = CVS[language]
+
+  return (
+    <Tabs
+      value={language}
+      onValueChange={(value: CvLanguage) => setLanguage(value)}
+      className="min-h-0 gap-0"
+    >
+      <div className="flex items-center gap-4 py-3 pr-3 pl-5">
+        <DialogTitle className="text-base font-medium">{m.experiences_cv_button()}</DialogTitle>
+        <TabsList aria-label={m.experiences_cv_language()}>
+          {languages.map((value) => (
+            <TabsTrigger
+              key={value}
+              value={value}
+              className="px-3 text-muted-foreground hover:text-foreground data-[active]:bg-background data-[active]:text-foreground"
+            >
+              {CVS[value].language()}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <DialogClose
+          aria-label={m.experiences_cv_close()}
+          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "ml-auto")}
+        >
+          <XIcon aria-hidden />
+        </DialogClose>
+      </div>
+      {languages.map((value) => (
+        <TabsContent
+          key={value}
+          value={value}
+          className="min-h-0 overflow-y-auto overscroll-contain border-y border-border focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset"
+        >
+          <img
+            src={CVS[value].preview}
+            alt={CVS[value].alt()}
+            {...CV_PREVIEW_SIZE}
+            className="h-auto w-full bg-white"
+          />
+        </TabsContent>
+      ))}
+      <div className="flex gap-2 p-3 sm:justify-end">
+        <a
+          href={file}
+          target="_blank"
+          rel="noreferrer"
+          hrefLang={language}
+          type="application/pdf"
+          className={cn(buttonVariants({ variant: "outline" }), "flex-1 bg-card sm:flex-none")}
+        >
+          <SquareArrowOutUpRightIcon aria-hidden />
+          {m.experiences_cv_open_tab()}
+        </a>
+        <a
+          href={file}
+          download
+          hrefLang={language}
+          type="application/pdf"
+          className={cn(buttonVariants(), "flex-1 sm:flex-none")}
+        >
+          <DownloadIcon aria-hidden />
+          {m.experiences_cv_download()}
+        </a>
+      </div>
+    </Tabs>
   )
 }

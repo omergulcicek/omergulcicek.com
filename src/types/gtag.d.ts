@@ -1,8 +1,7 @@
-// The gtag.js globals that GoogleAnalytics sets up before the script loads.
+// The queue that Google Analytics reads.
 declare global {
   interface Window {
     dataLayer?: unknown[]
-    gtag?: (...args: unknown[]) => void
   }
 }
 

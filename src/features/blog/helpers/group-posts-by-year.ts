@@ -1,24 +1,18 @@
-import type { BlogPostListItem } from "@/features/blog/schemas/blog-post.schema"
+import { POST_TIME_ZONE } from "@/features/blog/helpers/format-post-date"
+import type { Post } from "@/features/blog/schemas/post.schema"
 
-export type BlogPostYearGroup = {
-  /** `null` collects posts without a publish date. */
-  year: number | null
-  posts: BlogPostListItem[]
-}
+const yearFormat = new Intl.DateTimeFormat("en", { year: "numeric", timeZone: POST_TIME_ZONE })
 
-// The same time zone formatPostDate shows dates in, so a post never sits under a year its date contradicts.
-const yearFormat = new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "Europe/Istanbul" })
-
-/** Groups posts by publish year in Istanbul time, keeping the incoming (newest first) order. */
-export function groupPostsByYear(posts: BlogPostListItem[]): BlogPostYearGroup[] {
-  const groups = new Map<number | null, BlogPostListItem[]>()
+/** Splits a sorted list into years, as shown in the post dates. Years and posts keep their order. */
+export function groupPostsByYear(posts: readonly Post[]) {
+  const years = new Map<string, Post[]>()
 
   for (const post of posts) {
-    const year = post.published_at ? Number(yearFormat.format(new Date(post.published_at))) : null
-    const group = groups.get(year)
+    const year = yearFormat.format(new Date(post.publishedAt))
+    const group = years.get(year)
     if (group) group.push(post)
-    else groups.set(year, [post])
+    else years.set(year, [post])
   }
 
-  return [...groups].map(([year, groupPosts]) => ({ year, posts: groupPosts }))
+  return [...years].map(([year, yearPosts]) => ({ year, posts: yearPosts }))
 }

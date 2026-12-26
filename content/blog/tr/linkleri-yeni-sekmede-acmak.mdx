@@ -1,0 +1,54 @@
+---
+title: "Linkleri Yeni Sekmede Açmak"
+description: "target=_blank kullanımının erişilebilirlik ve güvenlik boyutlarıyla birlikte doğru uygulanışına dair kısa bir not."
+summary: "noopener noreferrer eklemenin güvenlik gerekçesi."
+tags: ["HTML"]
+published_at: "2020-10-30T12:00:00+00:00"
+updated_at: "2026-10-19T09:46:12.602879+00:00"
+featured_rank: null
+series: null
+series_order: null
+translation_slug: null
+---
+
+HTML geliştirme yaparken bir linki yeni sayfada açılmasını istediğimizde linke attribute olarak `target="_blank"` ekleriz.
+
+```html
+[Link](...)
+```
+
+React geliştirme yaparken eğer yukarıdaki kodu kullanırsanız, bunu `rel="noopener noreferrer"` ile beraber kullanmanız gerektiği konusunda konsolda bir uyarı görürsünüz.
+
+Bunun sebebi, `target="_blank"`ın ortaya çıkardığı güvenlik açığıdır. Bağlandığınız sayfa, geldiğiniz siteye erişim sağlayabiliyor.
+
+Test etmek için [Mathias Bynens'in konuda hakkında yazmış olduğu makaleyi](https://mathiasbynens.github.io/rel-noopener) inceleyin.
+
+`Click me!!1 (same-origin)` ve `Click me!!1 (cross-origin)` linklerine gittiğinizde açılan sayfa bizi _"Why don’t you go back to the previous tab? (Neden önceki sekmeye geri dönmüyorsun?)"_ yazısıyla karşılıyor. Önceki sayfaya gittiğimizde ise daha önce sayfada olmayan şu yazı ile karşılaşıyoruz;
+
+![Linkleri Yeni Sekmede Açmak](/blog/2020/10-30/blank.webp)
+
+Aynı makalede `Click me!!1 (now with rel=noopener)` veya `Click me!!1 (now with rel=noreferrer-based workaround)` linklerine girdiğimizde ise karşımıza _"The previous tab is safe and intact. window.opener was null; mischief not managed! (Önceki sekme güvenli, windowopener null olduğu için yaramazlık yönetilmedi)"_ uyarısı çıkıyor.
+
+## Güvenlik Sorununun Çözümü
+
+Sayfaların `window.opener`ı kötüye kullanımını önlemek için linke `rel="noopener noreferrer"` eklemek gerekiyor.
+
+```html
+[Link](...)
+```
+
+[Developer Mozilla'nın konu ile ilgili yazısı](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#attr-target)
+nda da `target="_blank"` kullanırken `window.opener` API'sinin kötüye
+kullanımını önlemek için `rel="noopener noreferrer"` ile birlikte kullanmamız
+gerektiği konusunda uyarıyor.
+
+Firefox 79+ sürümü ile sadece target kullansak bile, tarayıcı güvenlik sorununu ortadan kaldırmak için noreferrer noopener kısmını kendisi ekliyor. Genel olarak tarayıcı desteği ise oldukça iyi görünüyor;
+
+![noopener Tarayıcı Desteği](/blog/2020/10-30/noopener.webp)
+
+## Kaynaklar
+
+1. [Mathias Bynens - About rel=noopener](https://mathiasbynens.github.io/rel-noopener/)
+2. [Secure target="blank" with rel="noopener noreferrer"](https://zlypher.github.io/posts/secure-target-blank-with-noopener-noreferrer)
+3. [MDN Web Docs - HTML anchor element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#attr-target)
+4. [Can I Use - noopener](https://caniuse.com/?search=noopener)

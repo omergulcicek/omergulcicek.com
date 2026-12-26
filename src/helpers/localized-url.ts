@@ -15,10 +15,7 @@ export function localizedUrl(path: string, locale: Locale) {
   return `${siteConfig.url}${localizeHref(path, { locale })}`
 }
 
-/**
- * The canonical link of a page in the current locale, for a route's `head().links`. Pages with
- * filter params (`/blog?tag=css`) point to the bare path, so filters never count as pages.
- */
+/** The address search engines should index for a page, without its search params. */
 export function canonicalLink(path: string) {
   return { rel: "canonical", href: localizedUrl(path, getLocale()) }
 }
@@ -33,4 +30,14 @@ export function hreflangLinks(path: string) {
     })),
     { rel: "alternate", hrefLang: "x-default", href: localizedUrl(path, baseLocale) }
   ]
+}
+
+/**
+ * The address of a page in the other language. Search params are left out: a value such as
+ * `?tag=yapay-zeka` belongs to one language.
+ */
+export function alternateLocaleHref(pathname: string): { locale: Locale; href: string } {
+  const locale = getLocale() === "tr" ? "en" : "tr"
+
+  return { locale, href: localizeHref(pathname, { locale }) }
 }

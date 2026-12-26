@@ -3,6 +3,14 @@ export type SiteConfig = {
   shortName: string
   description: string
   url: string
-  ogImage: string
+  apiUrl: string
+  /** Proves ownership of the site to Google Search Console. */
   googleSiteVerification: string
+  email: string
+  links: {
+    github: string
+    linkedin: string
+    npm: string
+    x: string
+  }
 }

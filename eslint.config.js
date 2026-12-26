@@ -77,8 +77,6 @@ export default [
     }
   },
   {
-    // tanstackConfig registers its plugins for these files only; a global block cannot use them.
-    files: ["**/*.{js,ts,tsx}"],
     rules: {
       "import/no-cycle": "off",
       "import/order": "off",
@@ -96,13 +94,12 @@ export default [
     ignores: [
       "eslint.config.js",
       "knip.config.js",
-      "commitlint.config.js",
+      "commitlint.config.mjs",
       "src/routeTree.gen.ts",
       "src/paraglide/**",
       "dist/**",
       ".tanstack/**",
-      ".output/**",
-      "docs/**"
+      ".output/**"
     ]
   }
 ]

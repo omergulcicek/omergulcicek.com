@@ -4,10 +4,9 @@
     "title": "AddyOsmani.com",
     "url": "https://addyosmani.com/blog/",
     "category": "blogs",
-    "image": "/media/bookmarks/addy-osmani-com-blog.webp",
     "description": {
-      "tr": "Addy Osmani'nin web performansı ve JavaScript yazıları.",
-      "en": "Addy Osmani on web performance and JavaScript."
+      "tr": "Addy Osmani'nin web performansı ve JavaScript yazıları",
+      "en": "Addy Osmani on web performance and JavaScript"
     }
   },
   {
@@ -15,10 +14,9 @@
     "title": "Ahmad Shadeed",
     "url": "https://ishadeed.com/articles/",
     "category": "blogs",
-    "image": "/media/bookmarks/ishadeed-com-articles.webp",
     "description": {
-      "tr": "Modern CSS ve layout'u etkileşimli örneklerle anlatıyor.",
-      "en": "Modern CSS and layout, explained with interactive examples."
+      "tr": "Modern CSS ve layout'u etkileşimli örneklerle anlatıyor",
+      "en": "Modern CSS and layout, explained with interactive examples"
     }
   },
   {
@@ -26,10 +24,9 @@
     "title": "Anthropic Research",
     "url": "https://www.anthropic.com/research",
     "category": "blogs",
-    "image": "/media/bookmarks/anthropic-com-research.webp",
     "description": {
-      "tr": "Claude'u geliştiren ekibin araştırma ve güvenlik yayınları.",
-      "en": "Research and safety papers from the team behind Claude."
+      "tr": "Claude'u geliştiren ekibin araştırma ve güvenlik yayınları",
+      "en": "Research and safety papers from the team behind Claude"
     }
   },
   {
@@ -37,10 +34,9 @@
     "title": "Builder.io",
     "url": "https://www.builder.io/blog",
     "category": "blogs",
-    "image": "/media/bookmarks/builder-io-blog.webp",
     "description": {
-      "tr": "Builder.io ekibinin frontend ve yapay zekâ araçları yazıları.",
-      "en": "The Builder.io team on frontend and AI tooling."
+      "tr": "Builder.io ekibinin frontend ve yapay zekâ araçları yazıları",
+      "en": "The Builder.io team on frontend and AI tooling"
     }
   },
   {
@@ -48,10 +44,9 @@
     "title": "CSS { In Real Life }",
     "url": "https://css-irl.info/",
     "category": "blogs",
-    "image": "/media/bookmarks/css-irl-info.webp",
     "description": {
-      "tr": "Michelle Barker'ın pratik CSS ve erişilebilirlik yazıları.",
-      "en": "Michelle Barker on practical CSS and accessibility."
+      "tr": "Michelle Barker'ın pratik CSS ve erişilebilirlik yazıları",
+      "en": "Michelle Barker on practical CSS and accessibility"
     }
   },
   {
@@ -59,10 +54,9 @@
     "title": "CSS-Tricks",
     "url": "https://css-tricks.com/",
     "category": "blogs",
-    "image": "/media/bookmarks/css-tricks-com.webp",
     "description": {
-      "tr": "Yıllardır biriken CSS ve frontend rehberleri.",
-      "en": "Years of CSS and frontend guides."
+      "tr": "Yıllardır biriken CSS ve frontend rehberleri",
+      "en": "Years of CSS and frontend guides"
     }
   },
   {
@@ -70,10 +64,9 @@
     "title": "Daktilo1984",
     "url": "https://daktilo1984.com/",
     "category": "blogs",
-    "image": "/media/bookmarks/daktilo1984-com.webp",
     "description": {
-      "tr": "Politika, ekonomi ve kültür üzerine yazı, video ve podcast.",
-      "en": "Writing, video and podcasts on politics, economy and culture, in Turkish."
+      "tr": "Politika, ekonomi ve kültür üzerine yazı, video ve podcast",
+      "en": "Writing, video and podcasts on politics, economy and culture, in Turkish"
     }
   },
   {
@@ -81,10 +74,9 @@
     "title": "Daron Blog",
     "url": "https://daron.blog/",
     "category": "blogs",
-    "image": "/media/bookmarks/daron-blog.webp",
     "description": {
-      "tr": "Daron Yöndem'in bulut, serverless ve .NET yazıları.",
-      "en": "Daron Yöndem on cloud, serverless and .NET."
+      "tr": "Daron Yöndem'in bulut, serverless ve .NET yazıları",
+      "en": "Daron Yöndem on cloud, serverless and .NET"
     }
   },
   {
@@ -92,10 +84,9 @@
     "title": "Fatih Hayrioğlu",
     "url": "https://fatihhayrioglu.com/",
     "category": "blogs",
-    "image": "/media/bookmarks/fatihhayrioglu-com.webp",
     "description": {
-      "tr": "Fatih Hayrioğlu'nun Türkçe JavaScript ve CSS yazıları.",
-      "en": "Fatih Hayrioğlu on JavaScript and CSS, in Turkish."
+      "tr": "Fatih Hayrioğlu'nun Türkçe JavaScript ve CSS yazıları",
+      "en": "Fatih Hayrioğlu on JavaScript and CSS, in Turkish"
     }
   },
   {
@@ -103,10 +94,9 @@
     "title": "Ahmet Seha Acar",
     "url": "https://ahmetsehacar.raindrop.page/",
     "category": "blogs",
-    "image": "/media/bookmarks/raindrop-io-ahmetsehacar.webp",
     "description": {
-      "tr": "Yazılım ve teknoloji bağlantılarını topladığı Raindrop arşivi.",
-      "en": "Ahmet Seha Acar's Raindrop archive of software and tech links."
+      "tr": "Yazılım ve teknoloji bağlantılarını topladığı Raindrop arşivi",
+      "en": "Ahmet Seha Acar's Raindrop archive of software and tech links"
     }
   },
   {
@@ -114,10 +104,9 @@
     "title": "Jakub Krehel",
     "url": "https://jakub.kr/",
     "category": "blogs",
-    "image": "/media/bookmarks/jakub-kr.webp",
     "description": {
-      "tr": "Arayüz detayları ve animasyon üzerine kısa yazılar.",
-      "en": "Short posts on interface details and animation."
+      "tr": "Arayüz detayları ve animasyon üzerine kısa yazılar",
+      "en": "Short posts on interface details and animation"
     }
   },
   {
@@ -125,10 +114,9 @@
     "title": "Kodcular",
     "url": "https://medium.com/kodcular",
     "category": "blogs",
-    "image": "/media/bookmarks/medium-com-kodcular.webp",
     "description": {
-      "tr": "Türkçe yazılım makalelerinin toplandığı Medium yayını.",
-      "en": "A Medium publication collecting Turkish software articles."
+      "tr": "Türkçe yazılım makalelerinin toplandığı Medium yayını",
+      "en": "A Medium publication collecting Turkish software articles"
     }
   },
   {
@@ -136,10 +124,9 @@
     "title": "NextRadar",
     "url": "https://nextradar.dev/content/nextjs",
     "category": "blogs",
-    "image": "/media/bookmarks/nextradar-dev-content-nextjs.webp",
     "description": {
-      "tr": "Next.js dünyasından haber ve kaynak derlemesi.",
-      "en": "News and resources from the Next.js world."
+      "tr": "Next.js dünyasından haber ve kaynak derlemesi",
+      "en": "News and resources from the Next.js world"
     }
   },
   {
@@ -147,10 +134,9 @@
     "title": "Smashing Magazine",
     "url": "https://www.smashingmagazine.com/articles/",
     "category": "blogs",
-    "image": "/media/bookmarks/smashingmagazine-com-articles.webp",
     "description": {
-      "tr": "Web tasarımı ve frontend üzerine uzun makaleler.",
-      "en": "Long-form articles on web design and frontend."
+      "tr": "Web tasarımı ve frontend üzerine uzun makaleler",
+      "en": "Long-form articles on web design and frontend"
     }
   },
   {
@@ -158,10 +144,9 @@
     "title": "Tania Rascia",
     "url": "https://www.taniarascia.com/blog/",
     "category": "blogs",
-    "image": "/media/bookmarks/taniarascia-com-blog.webp",
     "description": {
-      "tr": "JavaScript ve React temellerini sade örneklerle anlatıyor.",
-      "en": "JavaScript and React fundamentals with plain examples."
+      "tr": "JavaScript ve React temellerini sade örneklerle anlatıyor",
+      "en": "JavaScript and React fundamentals with plain examples"
     }
   },
   {
@@ -169,10 +154,9 @@
     "title": "Tide Wave",
     "url": "https://tidewave.net/categories/nextjs",
     "category": "blogs",
-    "image": "/media/bookmarks/tidewave-net-categories-nextjs.webp",
     "description": {
-      "tr": "Next.js haberlerini ve rehberlerini derleyen bülten.",
-      "en": "A newsletter rounding up Next.js news and guides."
+      "tr": "Next.js haberlerini ve rehberlerini derleyen bülten",
+      "en": "A newsletter rounding up Next.js news and guides"
     }
   },
   {
@@ -180,10 +164,9 @@
     "title": "TkDodo",
     "url": "https://tkdodo.eu/blog/all",
     "category": "blogs",
-    "image": "/media/bookmarks/tkdodo-eu-blog-all.webp",
     "description": {
-      "tr": "TanStack Query maintainer'ı Dominik'in React Query yazıları.",
-      "en": "Dominik, the TanStack Query maintainer, on React Query."
+      "tr": "TanStack Query maintainer'ı Dominik'in React Query yazıları",
+      "en": "Dominik, the TanStack Query maintainer, on React Query"
     }
   },
   {
@@ -191,10 +174,9 @@
     "title": "Türkçe Yayın",
     "url": "https://medium.com/t%C3%BCrkiye",
     "category": "blogs",
-    "image": "/media/bookmarks/medium-com-turkiye.webp",
     "description": {
-      "tr": "Medium'daki Türkçe teknoloji ve kültür yazıları.",
-      "en": "Turkish tech and culture writing on Medium."
+      "tr": "Medium'daki Türkçe teknoloji ve kültür yazıları",
+      "en": "Turkish tech and culture writing on Medium"
     }
   },
   {
@@ -202,10 +184,9 @@
     "title": "Una Kravets",
     "url": "https://una.im/",
     "category": "blogs",
-    "image": "/media/bookmarks/una-im.webp",
     "description": {
-      "tr": "Chrome ekibinden Una Kravets'in modern CSS deneyleri.",
-      "en": "Modern CSS experiments by Una Kravets of the Chrome team."
+      "tr": "Chrome ekibinden Una Kravets'in modern CSS deneyleri",
+      "en": "Modern CSS experiments by Una Kravets of the Chrome team"
     }
   },
   {
@@ -213,10 +194,9 @@
     "title": "Upstash Blog",
     "url": "https://upstash.com/blog",
     "category": "blogs",
-    "image": "/media/bookmarks/upstash-com-blog.webp",
     "description": {
-      "tr": "Upstash ekibinin serverless Redis ve edge rehberleri.",
-      "en": "The Upstash team's guides to serverless Redis and the edge."
+      "tr": "Upstash ekibinin serverless Redis ve edge rehberleri",
+      "en": "The Upstash team's guides to serverless Redis and the edge"
     }
   },
   {
@@ -224,7 +204,6 @@
     "title": "Mesurer",
     "url": "https://mesurer.dev/",
     "category": "packages",
-    "image": "/media/bookmarks/mesurer-dev.webp",
     "description": {
       "tr": "Localhost'ta ölçü ve hizalama aracı",
       "en": "Measuring and alignment tool for localhost"
@@ -235,7 +214,6 @@
     "title": "Evil Charts",
     "url": "https://evilcharts.com/docs",
     "category": "packages",
-    "image": "/media/bookmarks/evilcharts-com-docs.webp",
     "description": {
       "tr": "shadcn + Recharts grafik bileşenleri",
       "en": "Chart components built on shadcn and Recharts"
@@ -246,7 +224,6 @@
     "title": "Bklit UI",
     "url": "https://ui.bklit.com/",
     "category": "sites",
-    "image": "/media/bookmarks/ui-bklit-com.webp",
     "description": {
       "tr": "shadcn tabanlı grafik bileşenleri",
       "en": "Chart components based on shadcn"
@@ -257,7 +234,6 @@
     "title": "Transitions.dev",
     "url": "https://transitions.dev/",
     "category": "sites",
-    "image": "/media/bookmarks/transitions-dev.webp",
     "description": {
       "tr": "Kopyala-yapıştır web geçiş animasyonları",
       "en": "Copy-paste web transition animations"
@@ -268,7 +244,6 @@
     "title": "Email.md",
     "url": "https://www.emailmd.dev/",
     "category": "sites",
-    "image": "/media/bookmarks/emailmd-dev.webp",
     "description": {
       "tr": "Markdown'dan e-posta HTML'i",
       "en": "Email HTML from Markdown"
@@ -279,7 +254,6 @@
     "title": "Printer Animation",
     "url": "https://printer-animation.vercel.app/",
     "category": "sites",
-    "image": "/media/bookmarks/printer-animation-vercel-app.webp",
     "description": {
       "tr": "Yazıcı animasyon demosu",
       "en": "Printer animation demo"
@@ -290,7 +264,6 @@
     "title": "3dsvg",
     "url": "https://3dsvg.design/",
     "category": "sites",
-    "image": "/media/bookmarks/3dsvg-design.webp",
     "description": {
       "tr": "SVG'den 3D nesne oluşturma",
       "en": "3D objects from SVG"
@@ -301,7 +274,6 @@
     "title": "openstatus",
     "url": "https://data-table.openstatus.dev/",
     "category": "sites",
-    "image": "/media/bookmarks/data-table-openstatus-dev.webp",
     "description": {
       "tr": "Filtrelenebilir React data table",
       "en": "Filterable React data table"
@@ -312,7 +284,6 @@
     "title": "theSVG",
     "url": "https://www.thesvg.org/",
     "category": "sites",
-    "image": "/media/bookmarks/thesvg-org.webp",
     "description": {
       "tr": "Marka SVG ikon kütüphanesi",
       "en": "Brand SVG icon library"
@@ -323,7 +294,6 @@
     "title": "IO Combats",
     "url": "https://iocombats.com/",
     "category": "sites",
-    "image": "/media/bookmarks/iocombats-com.webp",
     "description": {
       "tr": "Frontend pratik ve mülakat platformu",
       "en": "Frontend practice and interview platform"
@@ -334,7 +304,6 @@
     "title": "Spell UI",
     "url": "https://spell.sh/",
     "category": "sites",
-    "image": "/media/bookmarks/spell-sh.webp",
     "description": {
       "tr": "React + Tailwind UI bileşenleri",
       "en": "React and Tailwind UI components"
@@ -345,7 +314,6 @@
     "title": "Favicon.io",
     "url": "https://favicon.io/",
     "category": "sites",
-    "image": "/media/bookmarks/favicon-io.webp",
     "description": {
       "tr": "Ücretsiz favicon oluşturucu",
       "en": "Free favicon generator"
@@ -356,7 +324,6 @@
     "title": "Blobmaker",
     "url": "https://www.blobmaker.app/",
     "category": "sites",
-    "image": "/media/bookmarks/blobmaker-app.webp",
     "description": {
       "tr": "Organik SVG blob üretici",
       "en": "Organic SVG blob generator"
@@ -367,7 +334,6 @@
     "title": "RepoStars",
     "url": "https://www.repostars.dev/",
     "category": "sites",
-    "image": "/media/bookmarks/repostars-dev.webp",
     "description": {
       "tr": "GitHub yıldız geçmişi grafikleri",
       "en": "GitHub star history charts"
@@ -378,7 +344,6 @@
     "title": "react-use-wizard",
     "url": "https://www.npmjs.com/package/react-use-wizard",
     "category": "packages",
-    "image": "/media/bookmarks/npmjs-com-package-react-use-wizard.webp",
     "description": {
       "tr": "Çok adımlı form yönetimi",
       "en": "Multi-step form management"
@@ -389,7 +354,6 @@
     "title": "react-grab",
     "url": "https://www.npmjs.com/package/react-grab",
     "category": "packages",
-    "image": "/media/bookmarks/npmjs-com-package-react-grab.webp",
     "description": {
       "tr": "AI agent'lara bağlam seçme",
       "en": "Pick context for AI agents"
@@ -400,7 +364,6 @@
     "title": "markdown.new",
     "url": "https://markdown.new/",
     "category": "sites",
-    "image": "/media/bookmarks/markdown-new.webp",
     "description": {
       "tr": "URL'den AI dostu Markdown",
       "en": "AI-friendly Markdown from a URL"
@@ -411,7 +374,6 @@
     "title": "sileo",
     "url": "https://sileo.aaryan.design/",
     "category": "packages",
-    "image": "/media/bookmarks/sileo-aaryan-design.webp",
     "description": {
       "tr": "Animasyonlu toast bildirimleri",
       "en": "Animated toast notifications"
@@ -422,7 +384,6 @@
     "title": "Gitingest",
     "url": "https://gitingest.com/",
     "category": "sites",
-    "image": "/media/bookmarks/gitingest-com.webp",
     "description": {
       "tr": "GitHub repo'sunu metne çevirme",
       "en": "Turns a GitHub repo into text"
@@ -433,7 +394,6 @@
     "title": "Squoosh",
     "url": "https://squoosh.app/",
     "category": "sites",
-    "image": "/media/bookmarks/squoosh-app.webp",
     "description": {
       "tr": "Tarayıcıda görsel sıkıştırma",
       "en": "Image compression in the browser"
@@ -444,7 +404,6 @@
     "title": "Creative Tim UI",
     "url": "https://www.creative-tim.com/ui",
     "category": "sites",
-    "image": "/media/bookmarks/creative-tim-com-ui.webp",
     "description": {
       "tr": "shadcn/ui blok ve şablonları",
       "en": "shadcn/ui blocks and templates"
@@ -455,7 +414,6 @@
     "title": "AnimateIcons",
     "url": "https://animateicons.in/",
     "category": "sites",
-    "image": "/media/bookmarks/animateicons-in.webp",
     "description": {
       "tr": "Animasyonlu React ikonları",
       "en": "Animated React icons"
@@ -466,7 +424,6 @@
     "title": "Moondream",
     "url": "https://moondream.ai/",
     "category": "sites",
-    "image": "/media/bookmarks/moondream-ai.webp",
     "description": {
       "tr": "Hızlı görsel AI modeli",
       "en": "Fast vision AI model"
@@ -477,7 +434,6 @@
     "title": "squircle.art",
     "url": "https://www.squircle.art/",
     "category": "sites",
-    "image": "/media/bookmarks/squircle-art.webp",
     "description": {
       "tr": "CSS köşe şekli oluşturucu",
       "en": "CSS corner shape generator"
@@ -488,7 +444,6 @@
     "title": "mapcn",
     "url": "https://www.mapcn.dev/",
     "category": "packages",
-    "image": "/media/bookmarks/mapcn-dev.webp",
     "description": {
       "tr": "shadcn harita bileşenleri",
       "en": "shadcn map components"
@@ -499,7 +454,6 @@
     "title": "lucide-animated",
     "url": "https://lucide-animated.com/",
     "category": "packages",
-    "image": "/media/bookmarks/lucide-animated-com.webp",
     "description": {
       "tr": "Animasyonlu Lucide ikonları",
       "en": "Animated Lucide icons"
@@ -510,7 +464,6 @@
     "title": "react-github-calendar",
     "url": "https://grubersjoe.github.io/react-github-calendar/#/?user=omergulcicek",
     "category": "packages",
-    "image": "/media/bookmarks/grubersjoe-github-io-react-github-calendar.webp",
     "description": {
       "tr": "GitHub katkı takvimi",
       "en": "GitHub contribution calendar"
@@ -521,7 +474,6 @@
     "title": "squircle.style",
     "url": "https://www.squircle.style/",
     "category": "sites",
-    "image": "/media/bookmarks/squircle-style.webp",
     "description": {
       "tr": "Squircle köşe önizleme aracı",
       "en": "Squircle corner preview tool"
@@ -532,7 +484,6 @@
     "title": "Revola",
     "url": "https://revola.sameerjs.com/",
     "category": "sites",
-    "image": "/media/bookmarks/revola-sameerjs-com.webp",
     "description": {
       "tr": "Mobilde drawer, masaüstünde modal",
       "en": "A drawer on mobile, a modal on desktop"
@@ -543,7 +494,6 @@
     "title": "BuouUI",
     "url": "https://buouui.com/docs/animations/event-calendar",
     "category": "sites",
-    "image": "/media/bookmarks/buouui-com-docs-animations-event-calendar.webp",
     "description": {
       "tr": "Tailwind UI bileşen kütüphanesi",
       "en": "Tailwind UI component library"
@@ -554,7 +504,6 @@
     "title": "Better Upload",
     "url": "https://better-upload.com/",
     "category": "sites",
-    "image": "/media/bookmarks/better-upload-com.webp",
     "description": {
       "tr": "React dosya yükleme (S3 uyumlu)",
       "en": "React file uploads (S3 compatible)"
@@ -565,7 +514,6 @@
     "title": "Square UI",
     "url": "https://square.lndev.me/",
     "category": "sites",
-    "image": "/media/bookmarks/square-lndev-me.webp",
     "description": {
       "tr": "shadcn/ui layout koleksiyonu",
       "en": "shadcn/ui layout collection"
@@ -576,7 +524,6 @@
     "title": "tonl",
     "url": "https://www.npmjs.com/package/tonl",
     "category": "packages",
-    "image": "/media/bookmarks/npmjs-com-package-tonl.webp",
     "description": {
       "tr": "LLM dostu veri serileştirme",
       "en": "LLM-friendly data serialization"
@@ -587,7 +534,6 @@
     "title": "Logo API",
     "url": "https://www.logo.dev/",
     "category": "sites",
-    "image": "/media/bookmarks/logo-dev.webp",
     "description": {
       "tr": "Şirket logoları API'si",
       "en": "Company logo API"
@@ -598,7 +544,6 @@
     "title": "pattern.css",
     "url": "https://bansal.io/pattern-css",
     "category": "sites",
-    "image": "/media/bookmarks/bansal-io-pattern-css.webp",
     "description": {
       "tr": "CSS arka plan desenleri",
       "en": "CSS background patterns"
@@ -609,7 +554,6 @@
     "title": "Image cropper",
     "url": "https://shadcn-image-cropper.vercel.app/",
     "category": "sites",
-    "image": "/media/bookmarks/shadcn-image-cropper-vercel-app.webp",
     "description": {
       "tr": "shadcn görsel kırpma aracı",
       "en": "shadcn image cropper"
@@ -620,7 +564,6 @@
     "title": "Wigggle UI",
     "url": "https://wigggle-ui.vercel.app/",
     "category": "sites",
-    "image": "/media/bookmarks/wigggle-ui-vercel-app.webp",
     "description": {
       "tr": "Kopyala-yapıştır widget koleksiyonu",
       "en": "Copy-paste widget collection"
@@ -631,7 +574,6 @@
     "title": "Big Calendar",
     "url": "https://big-calendar.vercel.app/month-view",
     "category": "sites",
-    "image": "/media/bookmarks/big-calendar-vercel-app-month-view.webp",
     "description": {
       "tr": "Next.js takvim uygulaması",
       "en": "Next.js calendar app"
@@ -642,7 +584,6 @@
     "title": "Design.dev",
     "url": "https://design.dev/",
     "category": "sites",
-    "image": "/media/bookmarks/design-dev.webp",
     "description": {
       "tr": "Web geliştirme kaynak ve araçları",
       "en": "Web development resources and tools"
@@ -653,7 +594,6 @@
     "title": "junwen-k/ui-x",
     "url": "https://ui-x.junwen-k.dev/",
     "category": "sites",
-    "image": "/media/bookmarks/ui-x-junwen-k-dev.webp",
     "description": {
       "tr": "Kopyala-yapıştır UI bileşenleri",
       "en": "Copy-paste UI components"
@@ -664,7 +604,6 @@
     "title": "Spectrum UI",
     "url": "https://ui.spectrumhq.in/",
     "category": "sites",
-    "image": "/media/bookmarks/ui-spectrumhq-in.webp",
     "description": {
       "tr": "Tailwind React bileşen kütüphanesi",
       "en": "Tailwind React component library"
@@ -675,7 +614,6 @@
     "title": "Shadcn Builder",
     "url": "https://www.shadcn-builder.com/",
     "category": "sites",
-    "image": "/media/bookmarks/shadcn-builder-com.webp",
     "description": {
       "tr": "shadcn form oluşturucu",
       "en": "shadcn form builder"
@@ -686,7 +624,6 @@
     "title": "Base UI",
     "url": "https://base-ui.com/react/overview/quick-start",
     "category": "sites",
-    "image": "/media/bookmarks/base-ui-com-react-overview-quick-start.webp",
     "description": {
       "tr": "Headless React bileşenleri",
       "en": "Headless React components"
@@ -697,7 +634,6 @@
     "title": "React Flow",
     "url": "https://reactflow.dev/",
     "category": "sites",
-    "image": "/media/bookmarks/reactflow-dev.webp",
     "description": {
       "tr": "Node tabanlı akış diyagramları",
       "en": "Node-based flow diagrams"
@@ -708,7 +644,6 @@
     "title": "tweakcn",
     "url": "https://tweakcn.com/",
     "category": "sites",
-    "image": "/media/bookmarks/tweakcn-com.webp",
     "description": {
       "tr": "shadcn/ui tema editörü",
       "en": "shadcn/ui theme editor"
@@ -719,7 +654,6 @@
     "title": "Code Diagram",
     "url": "https://www.codediagram.io/",
     "category": "sites",
-    "image": "/media/bookmarks/codediagram-io.webp",
     "description": {
       "tr": "VS Code içi diyagram aracı",
       "en": "Diagrams inside VS Code"
@@ -730,7 +664,6 @@
     "title": "ForgeUI",
     "url": "https://forgeui.in/",
     "category": "sites",
-    "image": "/media/bookmarks/forgeui-in.webp",
     "description": {
       "tr": "Erişilebilir açık kaynak UI",
       "en": "Accessible open-source UI"
@@ -741,7 +674,6 @@
     "title": "react-just-parallax",
     "url": "https://www.npmjs.com/package/react-just-parallax",
     "category": "packages",
-    "image": "/media/bookmarks/npmjs-com-package-react-just-parallax.webp",
     "description": {
       "tr": "Scroll/mouse parallax efekti",
       "en": "Scroll and mouse parallax"
@@ -752,7 +684,6 @@
     "title": "medium-zoom",
     "url": "https://github.com/francoischalifour/medium-zoom",
     "category": "packages",
-    "image": "/media/bookmarks/github-com-francoischalifour-medium-zoom.webp",
     "description": {
       "tr": "Medium tarzı resim zoom",
       "en": "Medium-style image zoom"
@@ -763,7 +694,6 @@
     "title": "suchi",
     "url": "https://www.suchi.imharsh.in/",
     "category": "packages",
-    "image": "/media/bookmarks/suchi-imharsh-in.webp",
     "description": {
       "tr": "React index/liste bileşeni",
       "en": "React index and list component"
@@ -774,7 +704,6 @@
     "title": "auto-animate",
     "url": "https://auto-animate.formkit.com/",
     "category": "packages",
-    "image": "/media/bookmarks/auto-animate-formkit-com.webp",
     "description": {
       "tr": "Otomatik DOM animasyonları",
       "en": "Automatic DOM animations"
@@ -785,7 +714,6 @@
     "title": "zustand",
     "url": "https://zustand-demo.pmnd.rs/",
     "category": "packages",
-    "image": "/media/bookmarks/zustand-demo-pmnd-rs.webp",
     "description": {
       "tr": "Hafif React state yönetimi",
       "en": "Lightweight React state management"
@@ -796,7 +724,6 @@
     "title": "imask",
     "url": "https://imask.js.org/",
     "category": "packages",
-    "image": "/media/bookmarks/imask-js-org.webp",
     "description": {
       "tr": "Input mask (telefon, tarih)",
       "en": "Input masks (phone, date)"
@@ -807,7 +734,6 @@
     "title": "svgr",
     "url": "https://react-svgr.com/",
     "category": "packages",
-    "image": "/media/bookmarks/react-svgr-com.webp",
     "description": {
       "tr": "SVG'yi React bileşenine çevirir",
       "en": "Turns SVG into React components"
@@ -818,7 +744,6 @@
     "title": "clsx",
     "url": "https://www.npmjs.com/package/clsx",
     "category": "packages",
-    "image": "/media/bookmarks/npmjs-com-package-clsx.webp",
     "description": {
       "tr": "Koşullu className birleştirme",
       "en": "Conditional className joining"
@@ -829,21 +754,9 @@
     "title": "tailwindcss",
     "url": "https://tailwindcss.com/",
     "category": "packages",
-    "image": "/media/bookmarks/tailwindcss-com.webp",
     "description": {
       "tr": "Sınıf tabanlı CSS framework",
       "en": "Utility-first CSS framework"
-    }
-  },
-  {
-    "id": "skeletongenerator-com",
-    "title": "skeleton-generator",
-    "url": "https://skeletongenerator.com/",
-    "category": "packages",
-    "image": "/media/bookmarks/skeletongenerator-com.webp",
-    "description": {
-      "tr": "Skeleton loading UI üretici",
-      "en": "Skeleton loading UI generator"
     }
   },
   {
@@ -851,7 +764,6 @@
     "title": "tanstack",
     "url": "https://tanstack.com/",
     "category": "packages",
-    "image": "/media/bookmarks/tanstack-com.webp",
     "description": {
       "tr": "Headless React araçları",
       "en": "Headless React tools"
@@ -862,7 +774,6 @@
     "title": "storybook",
     "url": "https://storybook.js.org/",
     "category": "packages",
-    "image": "/media/bookmarks/storybook-js-org.webp",
     "description": {
       "tr": "Bileşen geliştirme ortamı",
       "en": "Component workshop"
@@ -873,7 +784,6 @@
     "title": "shadcn/ui",
     "url": "https://ui.shadcn.com/",
     "category": "packages",
-    "image": "/media/bookmarks/ui-shadcn-com.webp",
     "description": {
       "tr": "Kopyala-yapıştır UI bileşenleri",
       "en": "Copy-paste UI components"
@@ -884,7 +794,6 @@
     "title": "react-hook-form",
     "url": "https://www.react-hook-form.com/",
     "category": "packages",
-    "image": "/media/bookmarks/react-hook-form-com.webp",
     "description": {
       "tr": "Form validasyon hook'ları",
       "en": "Form validation hooks"
@@ -895,7 +804,6 @@
     "title": "platejs",
     "url": "https://platejs.org/",
     "category": "packages",
-    "image": "/media/bookmarks/platejs-org.webp",
     "description": {
       "tr": "Zengin metin editörü",
       "en": "Rich text editor"
@@ -906,9 +814,8 @@
     "title": "next",
     "url": "https://nextjs.org/",
     "category": "packages",
-    "image": "/media/bookmarks/nextjs-org.webp",
     "description": {
-      "tr": "Tam yığın React framework",
+      "tr": "Full-stack React framework'ü",
       "en": "Full-stack React framework"
     }
   },
@@ -917,7 +824,6 @@
     "title": "motion",
     "url": "https://motion.dev/",
     "category": "packages",
-    "image": "/media/bookmarks/motion-dev.webp",
     "description": {
       "tr": "React/JS/Vue animasyonları",
       "en": "Animations for React, JS and Vue"
@@ -928,7 +834,6 @@
     "title": "husky",
     "url": "https://typicode.github.io/husky/",
     "category": "packages",
-    "image": "/media/bookmarks/typicode-github-io-husky.webp",
     "description": {
       "tr": "Git hook'larını kolay yönetme",
       "en": "Git hooks made easy"
@@ -939,7 +844,6 @@
     "title": "react-device-detect",
     "url": "https://github.com/duskload/react-device-detect?tab=readme-ov-file",
     "category": "packages",
-    "image": "/media/bookmarks/github-com-duskload-react-device-detect-tab-readme-ov-file.webp",
     "description": {
       "tr": "Cihaz/tarayıcı tespiti",
       "en": "Device and browser detection"
@@ -950,7 +854,6 @@
     "title": "usehooks-ts",
     "url": "https://usehooks-ts.com/",
     "category": "packages",
-    "image": "/media/bookmarks/usehooks-ts-com.webp",
     "description": {
       "tr": "Hazır TypeScript React hook'ları",
       "en": "Ready-made TypeScript React hooks"
@@ -961,7 +864,6 @@
     "title": "react-querybuilder",
     "url": "https://react-querybuilder.js.org/",
     "category": "packages",
-    "image": "/media/bookmarks/react-querybuilder-js-org.webp",
     "description": {
       "tr": "Filtre/sorgu oluşturucu",
       "en": "Filter and query builder"
@@ -972,7 +874,6 @@
     "title": "tailwindcss-debug-screens",
     "url": "https://www.joren.co/tailwindcss-debug-screens-demo/",
     "category": "packages",
-    "image": "/media/bookmarks/joren-co-tailwindcss-debug-screens-demo.webp",
     "description": {
       "tr": "Breakpoint debug eklentisi",
       "en": "Breakpoint debugging plugin"
@@ -983,7 +884,6 @@
     "title": "react-scan",
     "url": "https://react-scan.com/",
     "category": "packages",
-    "image": "/media/bookmarks/react-scan-com.webp",
     "description": {
       "tr": "Yavaş render tespiti",
       "en": "Finds slow renders"
@@ -994,7 +894,6 @@
     "title": "cva",
     "url": "https://cva.style/docs",
     "category": "packages",
-    "image": "/media/bookmarks/cva-style-docs.webp",
     "description": {
       "tr": "Tip güvenli CSS variant API",
       "en": "Type-safe CSS variant API"
@@ -1005,7 +904,6 @@
     "title": "tailwind-variants",
     "url": "https://www.tailwind-variants.org/",
     "category": "packages",
-    "image": "/media/bookmarks/tailwind-variants-org.webp",
     "description": {
       "tr": "Tailwind variant sistemi",
       "en": "Variant system for Tailwind"
@@ -1016,7 +914,6 @@
     "title": "trpc",
     "url": "https://trpc.io/",
     "category": "packages",
-    "image": "/media/bookmarks/trpc-io.webp",
     "description": {
       "tr": "Uçtan uca type-safe API",
       "en": "End-to-end type-safe APIs"
@@ -1027,7 +924,6 @@
     "title": "nuqs",
     "url": "https://nuqs.47ng.com/",
     "category": "packages",
-    "image": "/media/bookmarks/nuqs-47ng-com.webp",
     "description": {
       "tr": "URL tabanlı React state",
       "en": "URL-based React state"
@@ -1038,7 +934,6 @@
     "title": "cmdk",
     "url": "https://cmdk.paco.me/",
     "category": "packages",
-    "image": "/media/bookmarks/cmdk-paco-me.webp",
     "description": {
       "tr": "Komut paleti bileşeni",
       "en": "Command palette component"
@@ -1047,9 +942,8 @@
   {
     "id": "frimousse-liveblocks-io-ref-dailydev",
     "title": "frimousse",
-    "url": "https://frimousse.liveblocks.io/?ref=dailydev",
+    "url": "https://frimousse.liveblocks.io/",
     "category": "packages",
-    "image": "/media/bookmarks/frimousse-liveblocks-io-ref-dailydev.webp",
     "description": {
       "tr": "Hafif emoji seçici",
       "en": "Lightweight emoji picker"
@@ -1060,7 +954,6 @@
     "title": "21st.dev",
     "url": "https://21st.dev/home",
     "category": "sites",
-    "image": "/media/bookmarks/21st-dev-home.webp",
     "description": {
       "tr": "Topluluk React bileşen kaydı",
       "en": "Community React component registry"
@@ -1071,7 +964,6 @@
     "title": "Launch MVP Fast",
     "url": "https://www.launchmvpfast.com/",
     "category": "sites",
-    "image": "/media/bookmarks/launchmvpfast-com.webp",
     "description": {
       "tr": "MVP geliştirme hizmeti",
       "en": "MVP development service"
@@ -1082,7 +974,6 @@
     "title": "Formcn",
     "url": "https://formcn.dev/",
     "category": "sites",
-    "image": "/media/bookmarks/formcn-dev.webp",
     "description": {
       "tr": "shadcn form builder",
       "en": "shadcn form builder"
@@ -1093,7 +984,6 @@
     "title": "Docusaurus",
     "url": "https://docusaurus.io/",
     "category": "sites",
-    "image": "/media/bookmarks/docusaurus-io.webp",
     "description": {
       "tr": "Dokümantasyon sitesi oluşturucu",
       "en": "Documentation site generator"
@@ -1104,7 +994,6 @@
     "title": "shadcn-svelte-extras",
     "url": "https://www.shadcn-svelte-extras.com/",
     "category": "sites",
-    "image": "/media/bookmarks/shadcn-svelte-extras-com.webp",
     "description": {
       "tr": "Svelte shadcn ek bileşenleri",
       "en": "Extra shadcn components for Svelte"
@@ -1115,7 +1004,6 @@
     "title": "Cult UI",
     "url": "https://www.cult-ui.com/",
     "category": "sites",
-    "image": "/media/bookmarks/cult-ui-com.webp",
     "description": {
       "tr": "shadcn blok ve şablonları",
       "en": "shadcn blocks and templates"
@@ -1126,7 +1014,6 @@
     "title": "Web Skills",
     "url": "https://andreasbm.github.io/web-skills/",
     "category": "sites",
-    "image": "/media/bookmarks/andreasbm-github-io-web-skills.webp",
     "description": {
       "tr": "Web geliştirici beceri haritası",
       "en": "A skill map for web developers"
@@ -1137,7 +1024,6 @@
     "title": "Fancy Components",
     "url": "https://www.fancycomponents.dev/components",
     "category": "sites",
-    "image": "/media/bookmarks/fancycomponents-dev-components.webp",
     "description": {
       "tr": "Etkileşimli React bileşenleri",
       "en": "Interactive React components"
@@ -1148,7 +1034,6 @@
     "title": "Skiper UI",
     "url": "https://skiper-ui.com/",
     "category": "sites",
-    "image": "/media/bookmarks/skiper-ui-com.webp",
     "description": {
       "tr": "shadcn için ek bileşenler",
       "en": "Extra components for shadcn"
@@ -1159,7 +1044,6 @@
     "title": "awesome-shadcn-ui",
     "url": "https://github.com/birobirobiro/awesome-shadcn-ui",
     "category": "sites",
-    "image": "/media/bookmarks/github-com-birobirobiro-awesome-shadcn-ui.webp",
     "description": {
       "tr": "shadcn/ui kaynak listesi",
       "en": "A list of shadcn/ui resources"
@@ -1170,7 +1054,6 @@
     "title": "Front-End Checklist",
     "url": "https://frontendchecklist.io/",
     "category": "sites",
-    "image": "/media/bookmarks/frontendchecklist-io.webp",
     "description": {
       "tr": "Frontend kalite kuralları",
       "en": "Frontend quality rules"
@@ -1181,7 +1064,6 @@
     "title": "Conventional Commits",
     "url": "https://www.conventionalcommits.org/en/v1.0.0/",
     "category": "sites",
-    "image": "/media/bookmarks/conventionalcommits-org-en-v1-0-0.webp",
     "description": {
       "tr": "Commit mesajı standardı",
       "en": "Commit message standard"
@@ -1192,21 +1074,9 @@
     "title": "Component Party",
     "url": "https://component-party.dev/",
     "category": "sites",
-    "image": "/media/bookmarks/component-party-dev.webp",
     "description": {
       "tr": "Framework bileşen karşılaştırması",
       "en": "Components compared across frameworks"
-    }
-  },
-  {
-    "id": "tailwind-colors-meidev-co",
-    "title": "Tailwind Colors",
-    "url": "https://tailwind-colors.meidev.co/",
-    "category": "sites",
-    "image": "/media/bookmarks/tailwind-colors-meidev-co.webp",
-    "description": {
-      "tr": "Tailwind renk paleti aracı",
-      "en": "Tailwind color palette tool"
     }
   },
   {
@@ -1214,7 +1084,6 @@
     "title": "Tailwind Grid Generator",
     "url": "https://www.tailwindgen.com/",
     "category": "sites",
-    "image": "/media/bookmarks/tailwindgen-com.webp",
     "description": {
       "tr": "Tailwind grid oluşturucu",
       "en": "Tailwind grid generator"
@@ -1225,7 +1094,6 @@
     "title": "shadcn Form Builder",
     "url": "https://shadcn-form-build.vercel.app/",
     "category": "sites",
-    "image": "/media/bookmarks/shadcn-form-build-vercel-app.webp",
     "description": {
       "tr": "Görsel shadcn form builder",
       "en": "Visual shadcn form builder"
@@ -1236,7 +1104,6 @@
     "title": "Origin UI",
     "url": "https://originui.com/",
     "category": "sites",
-    "image": "/media/bookmarks/originui-com.webp",
     "description": {
       "tr": "Modern UI bileşen kütüphanesi",
       "en": "Modern UI component library"
@@ -1247,7 +1114,6 @@
     "title": "Magic UI",
     "url": "https://magicui.design/",
     "category": "sites",
-    "image": "/media/bookmarks/magicui-design.webp",
     "description": {
       "tr": "Landing page bileşen ve şablonları",
       "en": "Landing page components and templates"
@@ -1258,7 +1124,6 @@
     "title": "Aceternity UI",
     "url": "https://ui.aceternity.com/",
     "category": "sites",
-    "image": "/media/bookmarks/ui-aceternity-com.webp",
     "description": {
       "tr": "Animasyonlu UI bileşenleri",
       "en": "Animated UI components"

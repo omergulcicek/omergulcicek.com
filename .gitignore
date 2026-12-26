@@ -24,6 +24,10 @@ __unconfig*
 # production
 /build
 
+# unpublished posts (pnpm drafts:pull)
+/content-drafts
+/content-drafts-media
+
 # misc
 .DS_Store
 *.pem
@@ -53,6 +57,3 @@ yarn-error.log*
 
 # paraglide (generated on install)
 /src/paraglide
-
-# local notes, roadmap and post drafts (posts live in Supabase)
-/docs

@@ -1,0 +1,83 @@
+/*
+ * The drawn shelves of the library page. A spine takes its color from the book's cover, dims when
+ * a filter leaves the book out and grows out of the shelf under the pointer, its neighbors less.
+ *
+ * `.book-spine` is the area that belongs to the book: as tall as the shelf and touching its
+ * neighbors, so the pointer is always on a book. The spine you see is drawn inside it.
+ */
+@layer components {
+  .book-shelf {
+    display: flex;
+    height: --spacing(10);
+    border-bottom: 2px solid oklch(0.29 0.006 70);
+
+    @media (width >= 40rem) {
+      height: --spacing(11);
+    }
+  }
+
+  .book-spine {
+    position: relative;
+    flex-basis: 0;
+    min-width: 0;
+    transition: opacity 500ms ease-out;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: 0;
+      width: calc(100% - 1px);
+      height: var(--tall);
+      border-radius: 1px 1px 0 0;
+      background:
+        linear-gradient(oklch(0 0 0 / 0.28), oklch(0 0 0 / 0.28)) 0 14% / 100% 1px no-repeat,
+        linear-gradient(oklch(0 0 0 / 0.28), oklch(0 0 0 / 0.28)) 0 84% / 100% 1px no-repeat,
+        linear-gradient(to right, oklch(1 0 0 / 0.14), transparent 35% 65%, oklch(0 0 0 / 0.25)),
+        var(--spine);
+      transform-origin: bottom;
+      transition: scale 200ms ease-out;
+      /* A grown spine must not cover the area of the next book. */
+      pointer-events: none;
+    }
+
+    /* Covers the board of the shelf and the space above the label too. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 --spacing(-2);
+    }
+
+    &[data-lit="false"] {
+      opacity: 0.16;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        z-index: 2;
+        opacity: 1;
+
+        &::before {
+          scale: 1.8 1.3;
+        }
+      }
+
+      &:hover + .book-spine,
+      &:has(+ .book-spine:hover) {
+        z-index: 1;
+
+        &::before {
+          scale: 1.25 1.12;
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &::before {
+        transition: none;
+      }
+    }
+  }
+}

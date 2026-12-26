@@ -1,0 +1,1661 @@
+/*
+ * The small drawings beside the posts of 2025 and before. The frame, the shared tones, the tempo and
+ * the easings are the ones of `post-thumbnails.css`. Each movement shows what its post is about and
+ * ends in the picture it started from.
+ */
+@layer components {
+  .corner-shape-thumbnail {
+    --accent: oklch(0.55 0.2 300);
+    .corner {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+  }
+
+  .next-turbo-thumbnail {
+    --accent: oklch(0.65 0.24 15);
+    --second: oklch(0.62 0.2 255);
+    .lines {
+      transform-origin: 10px 22px;
+    }
+  }
+
+  .password-eye-thumbnail {
+    --accent: oklch(0.68 0.15 200);
+    --second: oklch(0.66 0.22 25);
+    .line {
+      stroke-dasharray: 1 2;
+    }
+  }
+
+  .input-mask-thumbnail {
+    --accent: oklch(0.68 0.17 150);
+    .dash {
+      transform-origin: 22px 19.5px;
+    }
+  }
+
+  .css-attr-thumbnail {
+    --accent: oklch(0.7 0.19 45);
+    .box {
+      transform-origin: 22px 22px;
+    }
+  }
+
+  .tailwind-v4-thumbnail {
+    --accent: #38bdf8;
+  }
+
+  .virtual-list-thumbnail {
+    --accent: oklch(0.72 0.14 215);
+  }
+
+  .optimistic-heart-thumbnail {
+    --accent: oklch(0.65 0.23 15);
+    --second: oklch(0.66 0.17 150);
+    .heart {
+      transform-origin: 20px 21px;
+    }
+  }
+
+  .shadcn-thumbnail {
+    .tone-line {
+      stroke: oklch(0.2 0 0);
+      stroke-linecap: round;
+    }
+  }
+
+  .css-stats-thumbnail {
+    --accent: oklch(0.62 0.19 255);
+  }
+
+  .grid-areas-thumbnail {
+    --accent: oklch(0.62 0.2 295);
+    --second: oklch(0.82 0.16 85);
+  }
+
+  .object-view-box-thumbnail {
+    --accent: oklch(0.75 0.12 230);
+    --second: oklch(0.6 0.14 155);
+    .shade {
+      fill: oklch(0.15 0 0 / 0.62);
+    }
+  }
+
+  .styled-components-thumbnail .paint {
+    fill: #db7093;
+  }
+
+  .container-query-thumbnail {
+    --accent: oklch(0.7 0.16 340);
+    --second: oklch(0.7 0.16 340);
+    .outline-box {
+      transform-origin: 1.5px 22px;
+    }
+    .picture {
+      transform-origin: 14px 10px;
+    }
+  }
+
+  .selector-speed-thumbnail {
+    --accent: #f7df1e;
+    .ring {
+      stroke-dasharray: 1 2;
+    }
+  }
+
+  /* Heavier than the mark's own strokes, to stand beside the solid tile. */
+  .frontend-stack-thumbnail .react g {
+    stroke-width: 1.75;
+  }
+
+  .clamp-thumbnail {
+    --accent: oklch(0.68 0.2 35);
+  }
+
+  .color-contrast-thumbnail {
+    --accent: oklch(0.88 0.16 95);
+    --second: oklch(0.42 0.17 285);
+    .trace-dark {
+      stroke: oklch(0.22 0.02 285);
+    }
+  }
+
+  .logical-properties-thumbnail {
+    --accent: oklch(0.75 0.14 180);
+    .arrow {
+      transform-origin: 22px 38px;
+    }
+  }
+
+  .npm-package-thumbnail {
+    --accent: oklch(0.76 0.09 70);
+    --second: oklch(0.64 0.09 65);
+    .npm {
+      color: #cb3837;
+    }
+  }
+
+  .mail-template-thumbnail {
+    --accent: oklch(0.67 0.2 30);
+    --second: oklch(0.5 0.16 30);
+  }
+
+  .new-tab-thumbnail {
+    --accent: oklch(0.6 0.2 260);
+  }
+
+  .focus-within-thumbnail {
+    --accent: oklch(0.68 0.18 245);
+    .ring {
+      transform-origin: 22px 22px;
+    }
+  }
+
+  .fast-fonts-thumbnail {
+    --accent: oklch(0.8 0.17 80);
+    .letter {
+      stroke: oklch(0.52 0.2 262);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .srcset-thumbnail {
+    --accent: oklch(0.64 0.2 350);
+    .picture {
+      transform-origin: 0 44px;
+    }
+  }
+
+  .logo-align-thumbnail {
+    --accent: oklch(0.63 0.18 160);
+    --second: oklch(0.65 0.2 40);
+    .tone-third {
+      fill: oklch(0.55 0.2 285);
+    }
+  }
+
+  .jsx-thumbnail {
+    --accent: #58c4dc;
+    --second: #f7df1e;
+    .value {
+      transform-origin: 22px 22px;
+    }
+  }
+
+  .bind-thumbnail {
+    --accent: #f7df1e;
+    --second: oklch(0.7 0.15 230);
+  }
+
+  .lazy-image-thumbnail {
+    --accent: oklch(0.66 0.16 235);
+    --second: oklch(0.7 0.17 55);
+    .loaded {
+      opacity: 0;
+    }
+  }
+
+  .git-stats-api-thumbnail {
+    --accent: oklch(0.72 0.18 150);
+    .github {
+      color: oklch(0.95 0 0);
+    }
+    .share {
+      stroke-dasharray: 1 2;
+    }
+  }
+
+  .git-stats-thumbnail {
+    .level-1 {
+      fill: oklch(0.38 0.07 155);
+    }
+    .level-2 {
+      fill: oklch(0.5 0.12 152);
+    }
+    .level-3 {
+      fill: oklch(0.63 0.17 150);
+    }
+    .level-4 {
+      fill: oklch(0.78 0.2 148);
+    }
+  }
+
+  .debugger-thumbnail {
+    --accent: oklch(0.66 0.23 25);
+    --second: oklch(0.52 0.17 255);
+    .panel {
+      fill: oklch(0.3 0.03 260);
+    }
+  }
+
+  .photopea-thumbnail {
+    --accent: #18a497;
+  }
+
+  .jquery-important-thumbnail {
+    --accent: #0769ad;
+    --second: oklch(0.64 0.23 25);
+    .tile {
+      transform-origin: 19px 19px;
+    }
+  }
+
+  .sticky-bar-thumbnail {
+    --accent: oklch(0.58 0.16 195);
+  }
+
+  .tab-title-thumbnail {
+    --accent: oklch(0.68 0.19 45);
+
+    .hand {
+      transform-origin: 14px 22px;
+    }
+  }
+
+  .drop-shadow-thumbnail {
+    .shadow {
+      fill: oklch(0.62 0.03 250);
+      stroke: oklch(0.62 0.03 250);
+    }
+    .shape {
+      fill: #1976d2;
+      stroke: #1976d2;
+    }
+  }
+
+  .framework-poll-thumbnail {
+    --accent: oklch(0.5 0.2 300);
+    --second: oklch(0.64 0.18 150);
+    .lid {
+      fill: oklch(0.63 0.19 300);
+    }
+  }
+
+  .reading-time-thumbnail {
+    --accent: oklch(0.62 0.17 165);
+    .line {
+      stroke-dasharray: 1 2;
+    }
+    .hand {
+      transform-origin: 32px 32px;
+    }
+  }
+
+  .turkuaz-thumbnail {
+    .stem {
+      transform-origin: 22px 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-playing] .corner-shape-thumbnail .corner {
+      animation: corner-shape-square 1500ms;
+    }
+
+    [data-playing] .next-turbo-thumbnail .logo {
+      animation: next-turbo-lunge 1300ms;
+    }
+
+    [data-playing] .next-turbo-thumbnail .lines {
+      animation: next-turbo-stretch 1300ms;
+    }
+
+    [data-playing] .password-eye-thumbnail .line {
+      animation: password-eye-show 1600ms;
+    }
+
+    [data-playing] .input-mask-thumbnail .left {
+      animation: input-mask-left 1500ms;
+    }
+
+    [data-playing] .input-mask-thumbnail .right {
+      animation: input-mask-right 1500ms;
+    }
+
+    [data-playing] .input-mask-thumbnail .dash {
+      animation: input-mask-dash 1500ms;
+    }
+
+    [data-playing] .input-mask-thumbnail .check {
+      animation: input-mask-valid 1500ms;
+    }
+
+    [data-playing] .css-attr-thumbnail .box {
+      animation: css-attr-size 1600ms;
+    }
+
+    [data-playing] .css-attr-thumbnail .open {
+      animation: css-attr-open 1600ms;
+    }
+
+    [data-playing] .css-attr-thumbnail .close {
+      animation: css-attr-close 1600ms;
+    }
+
+    [data-playing] .tailwind-v4-thumbnail .upper {
+      animation: tailwind-v4-breeze 1700ms;
+    }
+
+    [data-playing] .tailwind-v4-thumbnail .lower {
+      animation: tailwind-v4-breeze 1700ms 150ms;
+    }
+
+    [data-playing] .virtual-list-thumbnail .rows {
+      animation: virtual-list-scroll 1700ms;
+    }
+
+    [data-playing] .optimistic-heart-thumbnail .heart {
+      animation: optimistic-heart-like 1700ms;
+    }
+
+    [data-playing] .optimistic-heart-thumbnail .server {
+      animation: optimistic-heart-confirm 1700ms;
+    }
+
+    [data-playing] .shadcn-thumbnail .long {
+      animation: shadcn-long 1400ms;
+    }
+
+    [data-playing] .shadcn-thumbnail .short {
+      animation: shadcn-short 1400ms;
+    }
+
+    [data-playing] .grid-areas-thumbnail .sidebar {
+      animation: grid-areas-sidebar 1700ms;
+    }
+
+    [data-playing] .grid-areas-thumbnail .content {
+      animation: grid-areas-content 1700ms;
+    }
+
+    [data-playing] .object-view-box-thumbnail .corner {
+      animation: object-view-box-frame 1700ms;
+    }
+
+    [data-playing] .object-view-box-thumbnail .shade {
+      animation: object-view-box-shade 1700ms;
+    }
+
+    [data-playing] .styled-components-thumbnail .paint {
+      animation: styled-components-polish 2000ms;
+    }
+
+    [data-playing] .container-query-thumbnail .outline-box {
+      animation: container-query-narrow 1800ms;
+    }
+
+    [data-playing] .container-query-thumbnail .picture {
+      animation: container-query-picture 1800ms;
+    }
+
+    [data-playing] .container-query-thumbnail .text {
+      animation: container-query-text 1800ms;
+    }
+
+    [data-playing] .selector-speed-thumbnail .button {
+      animation: selector-speed-press 1500ms;
+    }
+
+    [data-playing] .selector-speed-thumbnail .ring {
+      animation: selector-speed-time 1500ms;
+    }
+
+    [data-playing] .clamp-thumbnail .left {
+      animation: clamp-left 1600ms;
+    }
+
+    [data-playing] .clamp-thumbnail .right {
+      animation: clamp-right 1600ms;
+    }
+
+    [data-playing] .color-contrast-thumbnail .side {
+      animation: color-contrast-meet 1800ms;
+    }
+
+    [data-playing] .color-contrast-thumbnail .still {
+      animation: color-contrast-still 1800ms;
+    }
+
+    [data-playing] .logical-properties-thumbnail .edge {
+      animation: logical-properties-edge 1900ms;
+    }
+
+    [data-playing] .logical-properties-thumbnail .first {
+      animation: logical-properties-first 1900ms;
+    }
+
+    [data-playing] .logical-properties-thumbnail .second {
+      animation: logical-properties-second 1900ms;
+    }
+
+    [data-playing] .logical-properties-thumbnail .third {
+      animation: logical-properties-third 1900ms;
+    }
+
+    [data-playing] .logical-properties-thumbnail .arrow {
+      animation: logical-properties-arrow 1900ms;
+    }
+
+    [data-playing] .npm-package-thumbnail .component {
+      animation: npm-package-pack 1600ms;
+    }
+
+    [data-playing] .mail-template-thumbnail .letter {
+      animation: mail-template-slide 1600ms;
+    }
+
+    [data-playing] .new-tab-thumbnail .arrow {
+      animation: new-tab-leave 1300ms;
+    }
+
+    [data-playing] .focus-within-thumbnail .ring {
+      animation: focus-within-within 1700ms;
+    }
+
+    [data-playing] .fast-fonts-thumbnail .bolt {
+      animation: fast-fonts-strike 1500ms;
+    }
+
+    [data-playing] .fast-fonts-thumbnail .letter {
+      animation: fast-fonts-weight 1500ms;
+    }
+
+    [data-playing] .srcset-thumbnail .picture {
+      animation: srcset-sizes 2000ms;
+    }
+
+    [data-playing] .jsx-thumbnail .left {
+      animation: jsx-left 1400ms;
+    }
+
+    [data-playing] .jsx-thumbnail .right {
+      animation: jsx-right 1400ms;
+    }
+
+    [data-playing] .jsx-thumbnail .value {
+      animation: jsx-value 1400ms;
+    }
+
+    [data-playing] .bind-thumbnail .left {
+      animation: bind-left 1300ms;
+    }
+
+    [data-playing] .bind-thumbnail .right {
+      animation: bind-right 1300ms;
+    }
+
+    [data-playing] .lazy-image-thumbnail .window {
+      animation: lazy-image-scroll 1900ms;
+    }
+
+    [data-playing] .lazy-image-thumbnail .loaded {
+      animation: lazy-image-load 1900ms;
+    }
+
+    [data-playing] .git-stats-api-thumbnail .share {
+      animation: git-stats-api-count 1500ms;
+    }
+
+    [data-playing] .git-stats-api-thumbnail .mark {
+      animation: git-stats-api-pull 1500ms;
+    }
+
+    [data-playing] .git-stats-thumbnail .day {
+      animation: git-stats-shade 900ms calc(var(--level) * 130ms);
+    }
+
+    [data-playing] .debugger-thumbnail .step {
+      animation: debugger-step 1800ms;
+    }
+
+    [data-playing] .jquery-important-thumbnail .important {
+      animation: jquery-important-land 1300ms;
+    }
+
+    [data-playing] .jquery-important-thumbnail .tile {
+      animation: jquery-important-dent 1300ms;
+    }
+
+    [data-playing] .sticky-bar-thumbnail .page {
+      animation: sticky-bar-scroll 2000ms;
+    }
+
+    [data-playing] .sticky-bar-thumbnail .bar {
+      animation: sticky-bar-stick 2000ms;
+    }
+
+    [data-playing] .tab-title-thumbnail .hand {
+      animation: tab-title-tick 1800ms;
+    }
+
+    [data-playing] .tab-title-thumbnail .title {
+      animation: tab-title-change 1800ms;
+    }
+
+    [data-playing] .drop-shadow-thumbnail .shape {
+      animation: drop-shadow-lift 1500ms;
+    }
+
+    [data-playing] .drop-shadow-thumbnail .shadow {
+      animation: drop-shadow-fall 1500ms;
+    }
+
+    [data-playing] .framework-poll-thumbnail .ballot {
+      animation: framework-poll-vote 1500ms;
+    }
+
+    [data-playing] .reading-time-thumbnail .line {
+      animation: reading-time-read 1900ms;
+    }
+
+    [data-playing] .reading-time-thumbnail .later {
+      animation: reading-time-read-on 1900ms;
+    }
+
+    [data-playing] .reading-time-thumbnail .hand {
+      animation: reading-time-pass 1900ms;
+    }
+
+    [data-playing] .turkuaz-thumbnail .stem {
+      animation: turkuaz-bend 1600ms;
+    }
+  }
+}
+
+@keyframes corner-shape-square {
+  from {
+    transform: scale(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  30%,
+  55% {
+    transform: scale(0.25);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes next-turbo-lunge {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  22% {
+    transform: translateX(-3px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  45% {
+    transform: translateX(4px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes next-turbo-stretch {
+  from {
+    transform: scaleX(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  22% {
+    transform: scaleX(0.5);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  45% {
+    transform: scaleX(1.25);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes password-eye-show {
+  from {
+    stroke-dashoffset: 0;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  32%,
+  62% {
+    stroke-dashoffset: 1.35;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes input-mask-left {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28%,
+  45% {
+    transform: translateX(2.5px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  70%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes input-mask-right {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28%,
+  45% {
+    transform: translateX(-2.5px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  70%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes input-mask-dash {
+  from {
+    transform: scaleX(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  24%,
+  48% {
+    transform: scaleX(0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  72%,
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes input-mask-valid {
+  from {
+    fill: var(--accent);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  24%,
+  66% {
+    fill: oklch(0.6 0 0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  86%,
+  to {
+    fill: var(--accent);
+  }
+}
+
+@keyframes css-attr-size {
+  from {
+    transform: scale(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28%,
+  46% {
+    transform: scale(0.45);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  78% {
+    transform: scale(1.06);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes css-attr-open {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28%,
+  46% {
+    transform: translateX(6px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  80%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes css-attr-close {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28%,
+  46% {
+    transform: translateX(-6px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  80%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes tailwind-v4-breeze {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  30% {
+    transform: translateX(4.5px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  62% {
+    transform: translateX(-2px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes virtual-list-scroll {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  45%,
+  55% {
+    transform: translateY(-18px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes optimistic-heart-like {
+  from {
+    transform: scale(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  12% {
+    transform: scale(0.84);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  26% {
+    transform: scale(1.1);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  42%,
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes optimistic-heart-confirm {
+  from {
+    fill: var(--second);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  12%,
+  70% {
+    fill: oklch(0.55 0 0);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  86%,
+  to {
+    fill: var(--second);
+  }
+}
+
+@keyframes shadcn-long {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  35% {
+    transform: translate(18px, -18px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes shadcn-short {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  35% {
+    transform: translate(-22px, 22px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes grid-areas-sidebar {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  36%,
+  58% {
+    transform: translateX(31px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes grid-areas-content {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  36%,
+  58% {
+    transform: translateX(-16px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes object-view-box-frame {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  30%,
+  48% {
+    transform: translate(var(--x), var(--y));
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes object-view-box-shade {
+  from {
+    opacity: 1;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  30%,
+  48% {
+    opacity: 0;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes styled-components-polish {
+  from {
+    fill: #db7093;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28%,
+  40% {
+    fill: oklch(0.72 0.15 290);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  62%,
+  74% {
+    fill: oklch(0.78 0.14 195);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    fill: #db7093;
+  }
+}
+
+@keyframes container-query-narrow {
+  from {
+    transform: scaleX(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  35%,
+  60% {
+    transform: scaleX(0.61);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes container-query-picture {
+  from {
+    transform: scaleY(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  35%,
+  60% {
+    transform: scaleY(0.46);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes container-query-text {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  35%,
+  60% {
+    transform: translate(-17.5px, 8.5px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes selector-speed-press {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  12% {
+    transform: translateY(3px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  26%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes selector-speed-time {
+  from {
+    stroke-dashoffset: 0;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  26% {
+    stroke-dashoffset: 0.96;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  85%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes clamp-left {
+  from {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  32%,
+  56% {
+    transform: translateX(-6px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes clamp-right {
+  from {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  32%,
+  56% {
+    transform: translateX(6px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes color-contrast-meet {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  32% {
+    transform: translateX(-15px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  70% {
+    transform: translateX(12px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes color-contrast-still {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  32% {
+    transform: translateX(15px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  70% {
+    transform: translateX(-12px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes logical-properties-edge {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  32%,
+  62% {
+    transform: translateX(36px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes logical-properties-first {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  32%,
+  62% {
+    transform: translateX(-10px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes logical-properties-second {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  32%,
+  62% {
+    transform: translateX(-1px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes logical-properties-third {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  32%,
+  62% {
+    transform: translateX(-6px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes logical-properties-arrow {
+  from {
+    transform: scaleX(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  32%,
+  62% {
+    transform: scaleX(-1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes npm-package-pack {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  14% {
+    transform: translateY(-2px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  44%,
+  54% {
+    transform: translateY(15px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes mail-template-slide {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  42%,
+  52% {
+    transform: translateY(11px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes new-tab-leave {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  24% {
+    transform: translate(-3px, 3px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  48% {
+    transform: translate(3px, -3px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes focus-within-within {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  32%,
+  55% {
+    transform: translateY(-6.5px) scale(0.61, 0.27);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fast-fonts-strike {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28% {
+    transform: translate(2.5px, -5px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  46% {
+    transform: translate(-0.5px, 1px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  62%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fast-fonts-weight {
+  from {
+    stroke-width: 5px;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  24%,
+  44% {
+    stroke-width: 2px;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  66%,
+  to {
+    stroke-width: 5px;
+  }
+}
+
+@keyframes srcset-sizes {
+  from {
+    transform: scale(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  22%,
+  32% {
+    transform: scale(1.46);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  54%,
+  66% {
+    transform: scale(1.91);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes jsx-left {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  22% {
+    transform: translateX(2px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  52% {
+    transform: translateX(-1.5px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes jsx-right {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  22% {
+    transform: translateX(-2px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  52% {
+    transform: translateX(1.5px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes jsx-value {
+  from {
+    transform: scale(1);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  22% {
+    transform: scale(0.5);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  52% {
+    transform: scale(1.6);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes bind-left {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  34% {
+    transform: translateX(-4.5px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  56% {
+    transform: translateX(1px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  72%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes bind-right {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  34% {
+    transform: translateX(4.5px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  56% {
+    transform: translateX(-1px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+  72%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes lazy-image-scroll {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  34%,
+  60% {
+    transform: translateY(23px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes lazy-image-load {
+  from,
+  28% {
+    opacity: 0;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  44%,
+  64% {
+    opacity: 1;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes git-stats-api-count {
+  from {
+    stroke-dashoffset: 0;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  30% {
+    stroke-dashoffset: 0.9;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  85%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes git-stats-api-pull {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  30% {
+    transform: translateY(2.5px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  60%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes git-stats-shade {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  40% {
+    fill: oklch(0.88 0.19 148);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+@keyframes debugger-step {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  20%,
+  34% {
+    transform: translateY(8.5px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  54%,
+  68% {
+    transform: translateY(17px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes jquery-important-land {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  32% {
+    transform: translate(2px, -9px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  60% {
+    transform: translateY(-1.5px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  70%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes jquery-important-dent {
+  from,
+  48% {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  58% {
+    transform: rotate(3deg) translateY(1px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  80%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes sticky-bar-scroll {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  34% {
+    transform: translateY(14px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes sticky-bar-stick {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  34% {
+    transform: translateY(14px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.75);
+  }
+  63%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes tab-title-tick {
+  from {
+    transform: rotate(0deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  16%,
+  28% {
+    transform: rotate(30deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  44%,
+  60% {
+    transform: rotate(60deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes tab-title-change {
+  from,
+  12% {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  34%,
+  64% {
+    transform: translateY(-19px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  90%,
+  to {
+    transform: none;
+  }
+}
+
+@keyframes drop-shadow-lift {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  38%,
+  52% {
+    transform: translate(-2px, -3px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes drop-shadow-fall {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  38%,
+  52% {
+    transform: translate(1px, 1px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes framework-poll-vote {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  20% {
+    transform: translateY(-2.5px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  46%,
+  56% {
+    transform: translateY(13px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes reading-time-read {
+  from {
+    stroke-dashoffset: 0;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  16% {
+    stroke-dashoffset: 1.2;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  48%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes reading-time-read-on {
+  from {
+    stroke-dashoffset: 0;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  16%,
+  46% {
+    stroke-dashoffset: 1.2;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  80%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes reading-time-pass {
+  from,
+  16% {
+    transform: rotate(0deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  80% {
+    transform: rotate(60deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes turkuaz-bend {
+  from {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28% {
+    transform: skewX(-6deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  64% {
+    transform: skewX(3deg);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  to {
+    transform: none;
+  }
+}

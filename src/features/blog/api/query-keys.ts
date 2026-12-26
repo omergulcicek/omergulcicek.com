@@ -1,10 +1,11 @@
-import type { BlogCategory } from "@/features/blog/schemas/blog-post.schema"
+import type { PostCategory } from "@/features/blog/schemas/post.schema"
+import type { Locale } from "@/paraglide/runtime.js"
 
-export const blogKeys = {
-  all: ["blog"] as const,
-  lists: () => [...blogKeys.all, "list"] as const,
-  list: (filters: { category: BlogCategory }) => [...blogKeys.lists(), filters] as const,
-  search: (category: BlogCategory) => [...blogKeys.all, "search", category] as const,
-  details: () => [...blogKeys.all, "detail"] as const,
-  detail: (category: BlogCategory, slug: string) => [...blogKeys.details(), category, slug] as const
+export const postKeys = {
+  all: ["posts"] as const,
+  home: (locale: Locale) => [...postKeys.all, "home", locale] as const,
+  list: (category: PostCategory, locale: Locale) =>
+    [...postKeys.all, "list", category, locale] as const,
+  detail: (category: PostCategory, slug: string) =>
+    [...postKeys.all, "detail", category, slug] as const
 }

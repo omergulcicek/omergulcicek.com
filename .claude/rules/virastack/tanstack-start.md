@@ -5,6 +5,8 @@ paths:
   - "src/router.tsx"
   - "src/start.ts"
   - "src/features/**/api/**/*.ts"
+  - "src/features/**/server/**/*.ts"
+  - "src/server/**/*.ts"
 ---
 <!-- Managed by @virastack/ai -->
 
@@ -17,6 +19,7 @@ USE WHEN: Working on TanStack Start routes, loaders, server functions, middlewar
 - `createFileRoute` with a path that matches the file. Never edit the generated `src/routeTree.gen.ts`.
 - Parent routes render `<Outlet />`.
 - Validate search params with `validateSearch` and a Zod schema. Route data that depends on them goes through `loaderDeps`. Use `.default().catch()` so `Link` needs no `search` and a bad URL falls back; `stripSearchParams` keeps defaults out of the URL. The router parses `?q=123` as a number, so a text param accepts numbers too.
+- Write route options in the order TanStack Router infers types: `params` and `validateSearch`, `loaderDeps`, `context`, `beforeLoad`, `loader`, then `head` and the other lifecycle options. A `head` above `loader` loses the `loaderData` type. `@tanstack/eslint-plugin-router` enforces this order and fixes it with `--fix`.
 - `beforeLoad` handles auth redirects for page UX only. It does not protect data: enforce auth in every server function and server route that reads or writes private data.
 - `pendingComponent`, `errorComponent` and `notFoundComponent` where a route can wait, fail or miss. Metadata in `head()`.
 - Navigate with typed `Link` and `useNavigate`, never string-built URLs.
@@ -28,10 +31,11 @@ USE WHEN: Working on TanStack Start routes, loaders, server functions, middlewar
 
 ## Server functions
 
-- `createServerFn` from `@tanstack/react-start`, exported from the feature's `api/` folder, never defined in components or routes.
+- `createServerFn` from `@tanstack/react-start`, exported from `*.functions.ts` files in the feature's `api/` folder (`users.functions.ts`), never defined in components or routes. Calls that need the database, a secret or the session go through one; loaders and hooks use it as `queryFn`.
 - Validate input with `.validator(zodSchema)`, not `.inputValidator()`.
 - Functions that change state use `{ method: "POST" }`.
 - Check auth in `createMiddleware` or at the top of the handler.
+- The handler calls `server/` functions and never writes queries inline. Read the request with `getRequest()` or `getRequestHeader()` from `@tanstack/react-start/server`, only in a handler or `server/`. Import `server/` statically in the `*.functions.ts` file and reference it only inside `.handler()` (or a server route): the compiler drops it from the client bundle there, and import protection fails the build anywhere else. Never `await import()` it. A dev warning can be a false positive; the build decides.
 - In code consumed by Query or Router, throw on failure: `redirect()`, `notFound()` or an error with a safe message, because thrown messages reach the client. A resolved `{ data, error }` counts as success there.
 - Secrets stay in server code; `VITE_` env vars are public.
 - `src/start.ts` must keep `createCsrfMiddleware`: defining this file turns off the automatic one. Non-GET server routes need their own same-origin check.

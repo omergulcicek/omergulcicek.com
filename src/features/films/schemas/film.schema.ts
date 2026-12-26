@@ -1,25 +1,30 @@
 import { z } from "zod"
 
-import { localizedSchema } from "@/schemas/me.schema"
-import { oneOf } from "@/schemas/one-of.schema"
+const idSchema = z.string().regex(/^[a-z0-9-]+$/)
 
-/** Order here is the order of the page sections. */
-export const FILM_KINDS = ["film", "series", "video"] as const
-
-export const filmsSchema = z.array(
+/** Films and series. The poster is at `/media/films/<id>.webp`. */
+export const titlesSchema = z.array(
   z.strictObject({
-    id: z.string().regex(/^[a-z0-9-]+$/),
+    id: idSchema,
     title: z.string().min(1),
-    kind: oneOf(FILM_KINDS),
+    kind: z.enum(["film", "series"]),
     url: z.url(),
-    image: z.string().startsWith("/media/films/"),
-    /** IMDb rating out of 10; videos have none. */
-    rating: z.number().min(0).max(10).nullable(),
-    /** The YouTube channel of a video. */
-    channel: z.string().min(1).nullable(),
-    description: localizedSchema.nullable()
+    /** The one he likes most of its kind; it leads the posters. */
+    isFavorite: z.boolean()
   })
 )
 
-export type Film = z.infer<typeof filmsSchema>[number]
-export type FilmKind = (typeof FILM_KINDS)[number]
+/** YouTube videos. The picture is at `/media/films/<id>.webp`. */
+export const videosSchema = z.array(
+  z.strictObject({
+    id: idSchema,
+    /** His own label for the video, not the name it has on YouTube. */
+    title: z.strictObject({ tr: z.string().min(1), en: z.string().min(1) }),
+    topic: z.enum(["football", "esports", "sports", "screen"]),
+    channel: z.string().min(1),
+    url: z.url()
+  })
+)
+
+export type FilmTitle = z.infer<typeof titlesSchema>[number]
+export type Video = z.infer<typeof videosSchema>[number]

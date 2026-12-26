@@ -1,29 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { cn } from "cn"
 
+import { MAIN_CONTENT_ID } from "@/constants/site-nav.constants"
+import { SITE_PAGES } from "@/constants/site-pages.constants"
 import { pageHead } from "@/config/seo.config"
 
-import { PageHeader } from "@/components/shared/PageHeader"
-import { readingWidthClass } from "@/components/shared/surface.styles"
-import { AboutFavorites } from "@/features/about/components/AboutFavorites"
-import { AboutInterests } from "@/features/about/components/AboutInterests"
-import { AboutIntro } from "@/features/about/components/AboutIntro"
-import * as m from "@/paraglide/messages.js"
+import { AboutMe } from "@/features/profile/components/AboutMe"
 
 export const Route = createFileRoute("/{-$lang}/about")({
-  head: () =>
-    pageHead({ path: "/about", title: m.about_title(), description: m.about_description() }),
-  component: AboutPage
+  head: () => pageHead(SITE_PAGES.about),
+  component: About
 })
 
-function AboutPage() {
+function About() {
   return (
-    // Reading width, like the other text pages: photos run full width, text below them.
-    <div className={cn("flex flex-col gap-12", readingWidthClass)}>
-      <PageHeader title={m.about_title()} description={m.about_description()} />
-      <AboutIntro />
-      <AboutInterests />
-      <AboutFavorites />
-    </div>
+    <main
+      id={MAIN_CONTENT_ID}
+      className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-20 px-4 py-12 sm:gap-24 sm:px-6 md:px-0"
+    >
+      <AboutMe />
+    </main>
   )
 }

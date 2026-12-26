@@ -1,0 +1,93 @@
+[
+  {
+    "id": "tt1831164",
+    "title": "Leyla ile Mecnun",
+    "kind": "series",
+    "url": "https://www.imdb.com/title/tt1831164/",
+    "isFavorite": true
+  },
+  {
+    "id": "tt0167260",
+    "title": "The Lord of the Rings",
+    "kind": "film",
+    "url": "https://www.imdb.com/title/tt0167260/",
+    "isFavorite": true
+  },
+  {
+    "id": "tt4154796",
+    "title": "Avengers",
+    "kind": "film",
+    "url": "https://www.imdb.com/title/tt4154796/",
+    "isFavorite": false
+  },
+  {
+    "id": "tt0468569",
+    "title": "The Dark Knight",
+    "kind": "film",
+    "url": "https://www.imdb.com/title/tt0468569/",
+    "isFavorite": false
+  },
+  {
+    "id": "tt7286456",
+    "title": "Joker",
+    "kind": "film",
+    "url": "https://www.imdb.com/title/tt7286456/",
+    "isFavorite": false
+  },
+  {
+    "id": "tt1475582",
+    "title": "Sherlock",
+    "kind": "series",
+    "url": "https://www.imdb.com/title/tt1475582/",
+    "isFavorite": false
+  },
+  {
+    "id": "tt1795096",
+    "title": "Behzat Ç.",
+    "kind": "series",
+    "url": "https://www.imdb.com/title/tt1795096/",
+    "isFavorite": false
+  },
+  {
+    "id": "tt7920978",
+    "title": "Şahsiyet",
+    "kind": "series",
+    "url": "https://www.imdb.com/title/tt7920978/",
+    "isFavorite": false
+  },
+  {
+    "id": "tt7949218",
+    "title": "See",
+    "kind": "series",
+    "url": "https://www.imdb.com/title/tt7949218/",
+    "isFavorite": false
+  },
+  {
+    "id": "tt31323988",
+    "title": "Mehmed: Fetihler Sultanı",
+    "kind": "series",
+    "url": "https://www.imdb.com/title/tt31323988/",
+    "isFavorite": false
+  },
+  {
+    "id": "tt0252488",
+    "title": "Hababam Sınıfı Sınıfta Kaldı",
+    "kind": "film",
+    "url": "https://www.imdb.com/title/tt0252488/",
+    "isFavorite": false
+  },
+  {
+    "id": "tt10431500",
+    "title": "Yedinci Koğuştaki Mucize",
+    "kind": "film",
+    "url": "https://www.imdb.com/title/tt10431500/",
+    "isFavorite": false
+  },
+  {
+    "id": "tt6316138",
+    "title": "Ayla",
+    "kind": "film",
+    "url": "https://www.imdb.com/title/tt6316138/",
+    "isFavorite": false
+  }
+]

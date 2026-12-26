@@ -1,143 +1,102 @@
+import { Fragment } from "react"
+
 import { cn } from "cn"
 
-import { me } from "@/constants/me.constants"
-import type { Me } from "@/schemas/me.schema"
-
-import { ExperienceCompany } from "@/features/experiences/components/ExperienceCompany"
-import { ExperienceHighlightList } from "@/features/experiences/components/ExperienceHighlightList"
+import { EmphasizedText } from "@/components/shared/EmphasizedText"
+import { SectionHeader } from "@/components/shared/SectionHeader"
+import { CompanyLink } from "@/features/experiences/components/CompanyLink"
 import { ExperienceLogo } from "@/features/experiences/components/ExperienceLogo"
-import { ExperiencePeriod } from "@/features/experiences/components/ExperiencePeriod"
-import { describeExperience } from "@/features/experiences/helpers/describe-experience"
+import { getExperiences } from "@/features/experiences/constants/experiences.constants"
+import { formatMonth } from "@/features/experiences/helpers/format-month"
+import type { Experience } from "@/features/experiences/types/experience.types"
 import * as m from "@/paraglide/messages.js"
+import { getLocale } from "@/paraglide/runtime.js"
 
-type Experience = Me["experiences"][number]
+type TitleLevel = "h2" | "h3"
 
-/*
- * A timeline instead of cards: one line down the left, each company's logo sitting on it.
- * Roles with highlights (from the CV) get the full entry; the early ones, without, sit under
- * "Earlier" on one compact line each, so the recent work carries the page.
- */
+/** The recent roles with what came of them, then the early ones in a compact list of their own. */
 export function ExperienceList() {
-  const featured = me.experiences.filter((experience) => experience.highlights.length > 0)
-  const earlier = me.experiences.filter((experience) => experience.highlights.length === 0)
+  const experiences = getExperiences()
 
   return (
-    <div className="flex flex-col gap-12">
-      <ol className="flex flex-col">
-        {featured.map((experience, index) => (
-          <FeaturedEntry
-            key={experience.id}
-            experience={experience}
-            last={index === featured.length - 1}
-          />
-        ))}
-      </ol>
-      {earlier.length > 0 ? (
-        <section aria-labelledby="experiences-earlier" className="flex flex-col gap-6">
-          <h2 id="experiences-earlier" className="text-xl font-semibold text-foreground">
-            {m.experiences_earlier()}
-          </h2>
-          <ol className="flex flex-col">
-            {earlier.map((experience, index) => (
-              <CompactEntry
-                key={experience.id}
-                experience={experience}
-                last={index === earlier.length - 1}
-              />
-            ))}
-          </ol>
-        </section>
-      ) : null}
+    <div className="flex flex-col gap-16">
+      <Timeline experiences={experiences.filter(({ summary }) => summary)} titleAs="h2" />
+      <section aria-labelledby="experiences-earlier" className="flex flex-col gap-7">
+        <SectionHeader id="experiences-earlier" title={m.experiences_earlier()} />
+        <Timeline experiences={experiences.filter(({ summary }) => !summary)} titleAs="h3" />
+      </section>
     </div>
   )
 }
 
-type EntryProps = { experience: Experience; last: boolean }
+type TimelineProps = { experiences: Experience[]; titleAs: TitleLevel }
 
-/**
- * The line segment from one logo to the next; the last entry of each list has none.
- * It uses the border token like every other line on the site.
- */
-function TimelineLine({ last, top }: { last: boolean; top: string }) {
-  if (last) return null
-
+/** The companies on one line, from the newest to the first. */
+function Timeline({ experiences, titleAs }: TimelineProps) {
   return (
-    <span
-      aria-hidden
-      className={cn("absolute bottom-1 left-5 w-px -translate-x-1/2 bg-border", top)}
-    />
-  )
-}
-
-function FeaturedEntry({ experience, last }: EntryProps) {
-  const text = describeExperience(experience)
-
-  return (
-    <li className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 pb-8 last:pb-0">
-      <TimelineLine last={last} top="top-12" />
-      <ExperienceLogo logo={experience.logo} size="md" />
-      <article className="flex flex-col gap-3">
-        <header className="flex flex-col gap-1">
-          <div className="flex flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <ExperienceCompany
-              as="h2"
-              company={text.company}
-              parent={text.parent}
-              href={experience.href}
-            />
-            <span className="shrink-0 text-xs text-muted-foreground">
-              <ExperiencePeriod
-                startDate={experience.startDate}
-                endDate={experience.endDate}
-                start={text.start}
-                end={text.end}
-              />
-            </span>
-          </div>
-          <p className="text-sm">
-            <span className="font-medium">{text.role}</span>
-            <span className="text-muted-foreground">
-              {" · "}
-              {text.duration} · {text.location}
-            </span>
-          </p>
-        </header>
-        <ExperienceHighlightList highlights={experience.highlights} />
-        <p className="text-xs text-muted-foreground">{experience.technologies.join(" · ")}</p>
-      </article>
-    </li>
-  )
-}
-
-function CompactEntry({ experience, last }: EntryProps) {
-  const text = describeExperience(experience)
-
-  return (
-    <li className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 pb-6 last:pb-0">
-      <TimelineLine last={last} top="top-9" />
-      {/* A smaller logo, centered on the same line as the featured ones. */}
-      <ExperienceLogo logo={experience.logo} size="sm" className="mx-auto" />
-      <article className="flex flex-col gap-1">
-        <div className="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
-          <ExperienceCompany
-            as="h3"
-            company={text.company}
-            parent={text.parent}
-            href={experience.href}
+    <ol className="flex flex-col">
+      {experiences.map((experience) => (
+        <li
+          key={experience.id}
+          className={cn(
+            "group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 last:pb-0",
+            experience.summary ? "pb-12" : "pb-8"
+          )}
+        >
+          {/* From one logo to the next, with the same gap at both ends. */}
+          <span
+            aria-hidden
+            className="absolute top-12 bottom-2 left-5 w-px -translate-x-1/2 bg-border group-last:hidden"
           />
-          <span className="shrink-0 text-xs text-muted-foreground">
-            <ExperiencePeriod
-              startDate={experience.startDate}
-              endDate={experience.endDate}
-              start={text.start}
-              end={text.end}
-            />
-          </span>
-        </div>
-        <p className="text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">{text.role}</span> · {text.summary}
+          <ExperienceLogo logos={experience.logos} />
+          <ExperienceItem experience={experience} titleAs={titleAs} />
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+type ExperienceItemProps = { experience: Experience; titleAs: TitleLevel }
+
+function ExperienceItem({ experience, titleAs: Title }: ExperienceItemProps) {
+  const { company, href: companyHref, brands = [], role, startDate, endDate, summary } = experience
+
+  return (
+    <article className="grid gap-x-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline">
+      {/* The early companies are set lighter, so the title of their list stands above them. */}
+      <Title className={cn("leading-snug text-balance", summary ? "font-medium" : "font-normal")}>
+        <CompanyLink href={companyHref}>{company}</CompanyLink>
+        {brands.length > 0 && " "}
+        {/* Two brands do not fit beside the company on the phone and take a line of their own. */}
+        <span
+          className={cn(
+            "font-normal text-muted-foreground",
+            brands.length > 1 && "max-sm:block max-sm:[&>:first-child]:hidden"
+          )}
+        >
+          {brands.map(({ name, href }, index) => (
+            <Fragment key={name}>
+              <span>{index > 0 && " "}· </span>
+              <CompanyLink href={href}>{name}</CompanyLink>
+            </Fragment>
+          ))}
+        </span>
+      </Title>
+      <p className="mt-0.5 text-sm text-foreground/85 sm:col-span-2">{role}</p>
+      <p className="mt-0.5 font-mono text-mono-sm text-muted-foreground sm:col-start-2 sm:row-start-1 sm:mt-0">
+        <time dateTime={startDate}>{formatMonth(startDate, getLocale())}</time>
+        {" - "}
+        {endDate ? (
+          <time dateTime={endDate}>{formatMonth(endDate, getLocale())}</time>
+        ) : (
+          m.experiences_present()
+        )}
+      </p>
+      {summary && (
+        <p className="mt-3 max-w-[35rem] leading-relaxed text-balance text-muted-foreground sm:col-span-2">
+          <EmphasizedText message={summary} />
         </p>
-      </article>
-    </li>
+      )}
+    </article>
   )
 }

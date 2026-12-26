@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { feedResponse } from "@/features/blog/api/feed-response"
+import { feedResponse } from "@/features/blog/server/feed.server"
 
-/** The notes' RSS feed; v10's /notlar/feed.xml moves here through the notlar redirect. */
+/** The notes, which are only written in Turkish. */
 export const Route = createFileRoute("/notes/feed.xml")({
-  server: { handlers: { GET: () => feedResponse("personal") } }
+  server: { handlers: { GET: () => feedResponse("notes", "tr") } }
 })

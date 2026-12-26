@@ -1,0 +1,34 @@
+---
+title: "Reading Time Paketi"
+description: "Blog yazılarına tahmini okuma süresi eklemek için geliştirdiğim reading-time paketinin kullanımı ve motivasyonu."
+summary: "Okuma süresini saniye, dakika ya da saat olarak hesaplar."
+tags: ["Proje"]
+published_at: "2017-07-25T12:00:00+00:00"
+updated_at: "2026-10-19T10:50:46.106157+00:00"
+featured_rank: null
+series: null
+series_order: null
+translation_slug: null
+project: "reading-time"
+---
+
+Merhaba!
+
+Sitemin arayüzünü yenilerken başka bir blog sitesinde, yazılan makalelerin üstünde tahmini olarak okunma süresinin yazdığını gördüm. Makaleyi daha okumadan, okunma süresini okuyucuya göstermenin iyi olacağını düşündüm ve bu fikri beğendim. Daha sonra buna diğer sitelerde de dikkat etmeye başladığımda WebTekno'nun, makalelerinde bunu kullandığını farkettim.
+
+Ardından bu uygulamayı sitemde kullanmaya karar verdim. Ve bu kodu GitHub üzerinden open source olarak paylaşıp başkalarının da yararlanmasını istedim.
+
+Rastladığım bu okunma süreleri hep dakika bazında sonuç veriyordu. Ben yazdığım kod ile kısa makalelerin okunma süresini 10 ve 10'un katı şeklinde saniye bazında, normal uzunluktaki makaleleri dakika bazında ve çok uzun makaleleri saat bazında okunma süresini hesaplayan bir kod yazdım.
+
+### Kullanımı
+
+Kullanımı oldukça basit. Sitenize makalelerinizi çekerken, makale içeriğini **readingTime();** fonksiyonuna parametre olarak atmanız yeterli. Çıktı olarak ekrana _"40 saniye, 2 dakika, 1 saat"_ vb çıktılar verecektir.
+
+Varsayılan okunma hızını 1 saniyede 2 kelime olarak belirledim. Zaten küsüratlı süreleri yukarı doğru yuvarladığım için bu süre yeterli geliyor. Yani bir makale içeriğinin tahmini okunma süresi 1.30 dk hesaplanmış ise bunu ekrana 2 dakika olarak yazacak. Yine de okunma süresini arttırmak ya da azaltmak isterseniz bu oldukça kolay. **readingTime();** fonksiyonuna 2. parametre olarak integer bir sayı (_saniyede kaç kelime okunacağını_) göndermek yeterlidir.
+
+Örnek olarak; `readingTime($icerik, 3);`
+
+Bu fonksiyon _$icerik_ değerinin _saniyede 3 kelime okunma hızı_ ile toplamda ne kadar sürede okunacağını hesaplayacaktır.
+
+GitHub üzerinden kodu indirebilir, kullanabilir, geliştirip destek olabilirsiniz. 
+Projelerime [GitHub profilim](https://github.com/omergulcicek) ya da [projelerim](/projects) sayfası üzerinden göz atabilirsiniz.

@@ -1,0 +1,28 @@
+/* The forest on the footer's line. Its colors follow the time in Sakarya. */
+@layer components {
+  .footer-forest {
+    --far: oklch(0.27 0.025 200);
+    --near: oklch(0.36 0.04 185);
+    --light: oklch(0.88 0.03 95);
+
+    mask-image: linear-gradient(to right, #000 75%, transparent);
+
+    &[data-day="true"] {
+      --far: oklch(0.35 0.055 155);
+      --near: oklch(0.49 0.09 152);
+      --light: oklch(0.83 0.15 80);
+    }
+
+    .far {
+      fill: var(--far);
+    }
+
+    .near {
+      fill: var(--near);
+    }
+
+    .light {
+      fill: var(--light);
+    }
+  }
+}

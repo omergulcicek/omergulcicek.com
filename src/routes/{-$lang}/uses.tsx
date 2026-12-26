@@ -1,27 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { cn } from "cn"
 
+import { MAIN_CONTENT_ID } from "@/constants/site-nav.constants"
+import { SITE_PAGES } from "@/constants/site-pages.constants"
 import { pageHead } from "@/config/seo.config"
 
-import { PageHeader } from "@/components/shared/PageHeader"
-import { readingWidthClass } from "@/components/shared/surface.styles"
-import { UsesSections } from "@/features/uses/components/UsesSections"
-import { UsesUpdated } from "@/features/uses/components/UsesUpdated"
-import * as m from "@/paraglide/messages.js"
+import { AllUses } from "@/features/uses/components/AllUses"
 
 export const Route = createFileRoute("/{-$lang}/uses")({
-  head: () => pageHead({ path: "/uses", title: m.uses_title(), description: m.uses_description() }),
-  component: UsesPage
+  head: () => pageHead(SITE_PAGES.uses),
+  component: Uses
 })
 
-function UsesPage() {
+function Uses() {
   return (
-    <div className={cn("flex flex-col gap-8", readingWidthClass)}>
-      <div className="flex flex-col gap-4">
-        <PageHeader title={m.uses_title()} description={m.uses_description()} />
-        <UsesUpdated />
-      </div>
-      <UsesSections />
-    </div>
+    <main
+      id={MAIN_CONTENT_ID}
+      className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-14 px-4 py-12 sm:gap-20 sm:px-6 md:px-0"
+    >
+      <AllUses />
+    </main>
   )
 }

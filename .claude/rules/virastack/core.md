@@ -17,7 +17,9 @@ USE WHEN: Always. Working agreement, naming, exports and error handling for ever
 
 - Code, types and identifiers are in English.
 - Files and folders: `kebab-case` (`query-client.ts`). Components: `PascalCase.tsx` (`UserList.tsx`). UI primitives: `button.tsx`. Hooks: `use-users.ts` exports `useUsers`.
-- Suffixes: `*.api.ts`, `*.action.ts`, `*.queries.ts`, `*.schema.ts`, `*.store.ts`, `*.types.ts`, `*.constants.ts`, `*.test.ts(x)`.
+- Suffixes: `*.api.ts`, `*.action.ts`, `*.queries.ts`, `*.schema.ts`, `*.server.ts`, `*.store.ts`, `*.types.ts`, `*.constants.ts`, `*.test.ts(x)`.
+- Server function files: `*.functions.ts` in `api/`.
+- A folder keeps its plain name and its files carry the suffix: every file in `server/` ends in `.server.ts` (`server/get-user.server.ts`).
 - Types: `User`, never `IUser`, `TUser` or `UserType`.
 - Named exports only; default exports only where a framework requires them. No barrel files in application code: import from the defining file.
 

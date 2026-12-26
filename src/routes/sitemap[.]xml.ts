@@ -1,82 +1,56 @@
 import { createFileRoute } from "@tanstack/react-router"
 
-import { getSitePages } from "@/constants/site-nav.constants"
+import { SITE_PAGES } from "@/constants/site-pages.constants"
 
-import { localizedUrl } from "@/helpers/localized-url"
+import { buildSitemap } from "@/helpers/build-sitemap"
+import type { SitemapEntry } from "@/helpers/build-sitemap"
+import { hreflangLinks, localizedUrl } from "@/helpers/localized-url"
 
-import { getSitemapPosts } from "@/features/blog/api/get-sitemap-posts.api"
-import { baseLocale, locales } from "@/paraglide/runtime.js"
+import { getPostAlternates, getPostUrl } from "@/features/blog/helpers/post-links"
+import { sortPosts } from "@/features/blog/helpers/sort-posts"
+import { readPosts } from "@/features/blog/server/posts"
+import { locales } from "@/paraglide/runtime.js"
+import type { Locale } from "@/paraglide/runtime.js"
 
-const POST_FOLDERS = { technical: "/blog", personal: "/notes" } as const
-
-const escapeXml = (value: string) =>
-  value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
-
-function urlEntry(loc: string, extra: string) {
-  return `  <url>\n    <loc>${escapeXml(loc)}</loc>\n${extra}  </url>`
+/** The pages that list posts change with every new one. The last change of the others is not known. */
+function getLastModified(path: string, locale: Locale) {
+  if (path !== SITE_PAGES.home.path && path !== SITE_PAGES.blog.path && path !== "/notes") {
+    return undefined
+  }
+  return sortPosts(readPosts(path === "/notes" ? "notes" : "blog", locale))[0]?.publishedAt
 }
 
-/** Both language versions of a page point at each other, plus x-default for the base locale. */
-function pageEntries(path: string) {
-  const alternates = [
-    ...locales.map(
-      (locale) =>
-        `    <xhtml:link rel="alternate" hreflang="${locale}" href="${escapeXml(localizedUrl(path, locale))}"/>\n`
-    ),
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(localizedUrl(path, baseLocale))}"/>\n`
-  ].join("")
+/** Every page in both languages, then every published post once, in the language it is written in. */
+function getEntries(): SitemapEntry[] {
+  const pages = Object.values(SITE_PAGES).flatMap(({ path }) =>
+    locales.map((locale) => ({
+      url: localizedUrl(path, locale),
+      lastModified: getLastModified(path, locale),
+      alternates: hreflangLinks(path)
+    }))
+  )
+  const posts = [
+    ...locales.flatMap((locale) => sortPosts(readPosts("blog", locale))),
+    ...sortPosts(readPosts("notes", "tr"))
+  ].map((post) => ({
+    url: getPostUrl(post),
+    lastModified: post.updatedAt ?? undefined,
+    alternates: getPostAlternates(post)
+  }))
 
-  return locales.map((locale) => urlEntry(localizedUrl(path, locale), alternates))
+  return [...pages, ...posts]
 }
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
-        // Each post is listed once, at its own language's URL.
-        const posts = await getSitemapPosts().catch((error: unknown) => {
-          console.warn("Sitemap posts could not be loaded:", error)
-          return []
-        })
-        const postPath = (category: keyof typeof POST_FOLDERS, slug: string) =>
-          `${POST_FOLDERS[category]}${slug.startsWith("/") ? slug : `/${slug}`}`
-        const postEntries = posts.map((post) => {
-          const path = postPath(post.category, post.slug)
-          const lastmod = post.updated_at ?? post.published_at
-          // A translated post lists both versions, like the pages do.
-          const translation = post.translation_slug
-            ? posts.find((other) => other.slug === post.translation_slug)
-            : undefined
-          const alternates = translation
-            ? [post, translation]
-                .map(
-                  (version) =>
-                    `    <xhtml:link rel="alternate" hreflang="${version.locale}" href="${escapeXml(localizedUrl(postPath(version.category, version.slug), version.locale))}"/>\n`
-                )
-                .join("")
-            : ""
-          return urlEntry(
-            localizedUrl(path, post.locale),
-            `${lastmod ? `    <lastmod>${new Date(lastmod).toISOString()}</lastmod>\n` : ""}${alternates}`
-          )
-        })
-
-        // Every menu page, in both languages.
-        const pagePaths = getSitePages().map(({ path }) => path)
-
-        const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...pagePaths.flatMap(pageEntries), ...postEntries].join("\n")}
-</urlset>
-`
-
-        return new Response(body, {
+      GET: () =>
+        new Response(buildSitemap(getEntries()), {
           headers: {
             "Content-Type": "application/xml; charset=utf-8",
             "Cache-Control": "public, max-age=3600"
           }
         })
-      }
     }
   }
 })

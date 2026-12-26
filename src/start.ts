@@ -1,37 +1,13 @@
 import { createCsrfMiddleware, createMiddleware, createStart } from "@tanstack/react-start"
 
-/**
- * Baseline security headers (parity with the Next.js template's `headers()`).
- * Extend or replace when you add CSP / auth middleware.
- */
-const securityHeadersMiddleware = createMiddleware().server(async ({ next }) => {
-  const result = await next()
+import { getLegacyRedirect } from "@/helpers/get-legacy-redirect"
 
-  result.response.headers.set("X-Frame-Options", "DENY")
-  result.response.headers.set("X-Content-Type-Options", "nosniff")
-  result.response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin")
-  result.response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+/** The addresses of earlier versions of the site move for good before any route sees them. */
+const legacyRedirectMiddleware = createMiddleware().server(({ next, request }) => {
+  const target = getLegacyRedirect(new URL(request.url))
+  if (target === null) return next()
 
-  return result
-})
-
-/**
- * Lets Vercel's CDN keep rendered pages, so a visit no longer waits on a fresh server render and
- * a Supabase round trip (0.7–1.1s TTFB before). Safe because a page's HTML is the same for every
- * visitor: the URL alone picks the language, and theme and analytics run in the browser. A
- * deploy clears the cache; a new post shows within ten minutes, the stale copy being served
- * while the CDN fetches the fresh one. Browsers still revalidate on every visit.
- */
-const pageCacheMiddleware = createMiddleware().server(async ({ next, request }) => {
-  const result = await next()
-  const { response } = result
-  const isPage = response.headers.get("Content-Type")?.startsWith("text/html")
-
-  if (request.method === "GET" && response.status === 200 && isPage) {
-    response.headers.set("CDN-Cache-Control", "max-age=600, stale-while-revalidate=86400")
-  }
-
-  return result
+  return new Response(null, { status: 301, headers: { Location: target } })
 })
 
 /** A custom `src/start.ts` turns off TanStack Start's automatic CSRF protection, so it is added here. */
@@ -40,5 +16,5 @@ const csrfMiddleware = createCsrfMiddleware({
 })
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [securityHeadersMiddleware, pageCacheMiddleware, csrfMiddleware]
+  requestMiddleware: [legacyRedirectMiddleware, csrfMiddleware]
 }))

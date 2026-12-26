@@ -1,92 +1,78 @@
-import { describe, expect, it } from "vitest"
+import { expect, it } from "vitest"
 
 import { siteConfig } from "@/config/site.config"
 
-import { postDetail } from "@/features/blog/helpers/blog-test-fixtures"
-import { postHead } from "@/features/blog/helpers/post-head"
+import { getPostHead } from "@/features/blog/helpers/post-head"
+import type { PostDetail } from "@/features/blog/schemas/post.schema"
 
-const meta = (head: ReturnType<typeof postHead>, key: string) =>
-  head.meta.find((tag) => ("property" in tag ? tag.property : tag.name) === key)?.content
+const post: PostDetail = {
+  slug: "gitscout",
+  category: "blog",
+  locale: "tr",
+  title: "Gitscout",
+  description: "Açıklama",
+  tags: [],
+  publishedAt: "2026-12-02T09:00:00Z",
+  updatedAt: "2026-12-05T09:00:00Z",
+  readingMinutes: 1,
+  project: null,
+  translationSlug: null,
+  headings: [],
+  html: "",
+  series: null,
+  related: [],
+  previous: null,
+  next: null
+}
+const url = (path: string) => `${siteConfig.url}${path}`
 
-const ld = (head: ReturnType<typeof postHead>) =>
-  JSON.parse(head.scripts[0]?.children ?? "{}") as Record<string, unknown>
+it("names only its own address when there is no translation", () => {
+  expect(getPostHead(post).links).toEqual([
+    { rel: "canonical", href: url("/blog/gitscout") },
+    { rel: "alternate", type: "text/markdown", href: url("/blog/gitscout.md") }
+  ])
+})
 
-describe("postHead", () => {
-  it("points an English post at its English URL even under the Turkish prefix", () => {
-    const head = postHead("/blog/barrel-files", postDetail({ locale: "en" }))
-
-    expect(head.links[0]).toEqual({
-      rel: "canonical",
-      href: `${siteConfig.url}/en/blog/barrel-files`
-    })
-    expect(meta(head, "og:url")).toBe(`${siteConfig.url}/en/blog/barrel-files`)
-    expect(meta(head, "og:locale")).toBe("en_US")
-    expect(meta(head, "og:image")).toBe(`${siteConfig.url}/og/en/blog/barrel-files`)
+it("points a translated post at both languages, with Turkish as the default", () => {
+  const { links } = getPostHead({
+    ...post,
+    slug: "gitscout-en",
+    locale: "en",
+    translationSlug: "gitscout"
   })
 
-  it("declares a translation in the same folder, with x-default on the Turkish one", () => {
-    const head = postHead(
-      "/notes/kitap-notlari",
-      postDetail({ locale: "tr", translation_slug: "/book-notes" })
-    )
+  expect(links).toEqual([
+    { rel: "canonical", href: url("/en/blog/gitscout-en") },
+    { rel: "alternate", hrefLang: "en", href: url("/en/blog/gitscout-en") },
+    { rel: "alternate", hrefLang: "tr", href: url("/blog/gitscout") },
+    { rel: "alternate", hrefLang: "x-default", href: url("/blog/gitscout") },
+    { rel: "alternate", type: "text/markdown", href: url("/en/blog/gitscout-en.md") }
+  ])
+})
 
-    expect(head.links.filter((link) => link.rel === "alternate" && "hrefLang" in link)).toEqual([
-      { rel: "alternate", hrefLang: "tr", href: `${siteConfig.url}/notes/kitap-notlari` },
-      { rel: "alternate", hrefLang: "en", href: `${siteConfig.url}/en/notes/book-notes` },
-      { rel: "alternate", hrefLang: "x-default", href: `${siteConfig.url}/notes/kitap-notlari` }
-    ])
+it("tells search engines who wrote the post and when", () => {
+  const [script] = getPostHead({ ...post, title: "</script> & co" }).scripts
+
+  expect(script?.children).not.toContain("</script>")
+  const { "@graph": graph } = JSON.parse(script?.children ?? "")
+  expect(graph[0]).toMatchObject({
+    "@type": "BlogPosting",
+    headline: "</script> & co",
+    url: url("/blog/gitscout"),
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    author: { "@id": graph[1]["@id"] }
   })
+  expect(graph[2].itemListElement.map(({ item }: { item: string }) => item)).toEqual([
+    url("/"),
+    url("/blog"),
+    url("/blog/gitscout")
+  ])
+})
 
-  it("declares no language alternates for a post without a translation", () => {
-    const head = postHead("/blog/barrel-file", postDetail({ translation_slug: null }))
-
-    expect(head.links.some((link) => "hrefLang" in link)).toBe(false)
-  })
-
-  it("links the Markdown version at the post's own language", () => {
-    const head = postHead("/blog/barrel-files", postDetail({ locale: "en" }))
-
-    expect(head.links).toContainEqual({
-      rel: "alternate",
-      type: "text/markdown",
-      href: `${siteConfig.url}/en/blog/barrel-files.md`
-    })
-  })
-
-  it("describes the post as a BlogPosting with its dates and tags", () => {
-    const head = postHead(
-      "/blog/barrel-file",
-      postDetail({
-        tags: ["React", "Mimari"],
-        published_at: "2026-10-31T09:00:00Z",
-        updated_at: "2026-11-02T09:00:00Z"
-      })
-    )
-
-    expect(ld(head)).toMatchObject({
-      "@type": "BlogPosting",
-      headline: "Barrel File",
-      inLanguage: "tr",
-      keywords: "React, Mimari",
-      datePublished: "2026-10-31T09:00:00Z",
-      dateModified: "2026-11-02T09:00:00Z",
-      url: `${siteConfig.url}/blog/barrel-file`
-    })
-    expect(meta(head, "article:published_time")).toBe("2026-10-31T09:00:00Z")
-  })
-
-  it("leaves out dates a draft does not have, instead of writing null", () => {
-    const head = postHead("/blog/barrel-file", postDetail({ published_at: null, updated_at: null }))
-
-    expect(ld(head)).not.toHaveProperty("datePublished")
-    expect(ld(head)).not.toHaveProperty("dateModified")
-    expect(meta(head, "article:published_time")).toBeUndefined()
-  })
-
-  it("keeps a title with </script> from closing the JSON-LD tag", () => {
-    const head = postHead("/blog/x", postDetail({ title: "</script><script>alert(1)" }))
-
-    expect(head.scripts[0]?.children).not.toContain("</script>")
-    expect(ld(head).headline).toBe("</script><script>alert(1)")
+it("keeps a draft out of search results", () => {
+  expect(getPostHead({ ...post, publishedAt: null }).meta).toContainEqual({
+    name: "robots",
+    content: "noindex"
   })
 })

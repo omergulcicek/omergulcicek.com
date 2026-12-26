@@ -1,0 +1,141 @@
+---
+title: "Buton Hiyerarşisi: Tasarım Sistemleri Ne Öneriyor?"
+description: "Apple, Google, IBM, GitHub, Microsoft ve Adobe'nin tasarım sistemleri buton hiyerarşisi için ne öneriyor? Tek primary, sıra, yıkıcı işlemler ve etiketler."
+summary: "Çoğu sistem aynı kuralda birleşiyor: tek primary buton."
+tags: ["CSS"]
+published_at: "2026-11-14T20:02:44.489957+00:00"
+updated_at: "2026-11-14T20:17:02.759079+00:00"
+featured_rank: null
+series: null
+series_order: null
+translation_slug: "button-hierarchy-design-systems"
+---
+
+Bir sayfada üç tane primary buton yan yana duruyorsa, kullanıcıya üç ayrı "asıl işlem" sunuyorsun demektir. Kullanıcı hangisine basacağını düşünmek zorunda kalır, çünkü arayüz ona bir sonraki adımı söylemiyor.
+
+Buton hiyerarşisi tam olarak bunu çözer: butonları görsel ağırlıklarına göre sıralayıp kullanıcıya **hangi işlemin asıl, hangisinin yan işlem olduğunu** gösterir. Bu yazıda Apple, Google, IBM, GitHub, Microsoft, Adobe, Atlassian, Shopify ve GOV.UK'nin tasarım sistemlerinin bu konuda ne önerdiğini bir araya getirdim. Amaç tek bir "doğru" sistem seçmek değil; kaynakların nerede birleştiğini, nerede ayrıldığını görüp ana fikri yakalamak.
+
+## Ağırlık Seviyeleri
+
+Her sistem seviyelere farklı isim veriyor, ama hepsi aynı fikri anlatıyor: bir butonun ne kadar dikkat çektiği, işlemin ne kadar önemli olduğunu söyler.
+
+<ButtonVariants />
+
+| Sistem | Güçlüden zayıfa |
+| :--- | :--- |
+| Google · Material 3[^m3-button] | Filled, tonal, elevated, outlined, text |
+| IBM · Carbon[^carbon] | Primary, secondary, tertiary, ghost |
+| Atlassian[^atlassian-button] | Primary, default, subtle |
+| Shopify · Polaris[^polaris-button] | Primary, secondary, tertiary |
+| GitHub · Primer[^primer-button] | Primary, secondary (en sık kullanılan) |
+| Apple HIG[^apple] | Prominent stil ve primary rolü, diğerleri normal |
+
+Ağırlık renk, dolgu ve kenarlıkla kurulur. Dolgulu bir buton en çok dikkati çeker, yalnızca kenarlığı olan buton daha az, sadece metinden oluşan buton en az. Apple burada önemli bir ayrıntı ekliyor: tercih edilen seçeneği **boyutla değil, stille** ayır. Aynı gruptaki butonlar aynı boyutta olmalı; farkı stil göstermeli.[^apple]
+
+Bir de çoğu kişinin gözden kaçırdığı şey var: Primer'a göre butonların çoğu secondary olmalı.[^primer-button] Primary bir istisnadır, varsayılan değil.
+
+## Kaynakların Birleştiği Kural: Tek Primary
+
+Hemen her kaynak aynı şeyi söylüyor: bir alanda tek bir asıl işlem olur. Farklı olan, "alan"ın ne kadar büyük olduğu.
+
+| Sistem | Kural |
+| :--- | :--- |
+| IBM · Carbon[^carbon] | Ekranda tek primary; uygulama başlığı, modal ve yan panel bu sayıya girmez |
+| GitHub · Primer[^primer-button] | Mümkünse sayfada tek primary |
+| Atlassian[^atlassian-button] | Her alanda tek primary |
+| Microsoft · Fluent 2[^fluent] | Her düzende tek primary |
+| GOV.UK[^govuk] | Sayfanın ana çağrısı için tek buton |
+| Shopify · Polaris[^polaris-button] | Primary az kullanılır |
+| Apple HIG[^apple] | Bir görünümde en fazla bir iki öne çıkan buton |
+| Adobe · Spectrum[^spectrum] | Bir görünümde en fazla 3 accent buton |
+
+Apple ve Spectrum'un daha esnek olması kuralı bozmuyor; ikisi de sınırı hiyerarşiyi korumak için koyuyor. Apple gerekçeyi açıkça söylüyor: öne çıkan buton sayısı arttıkça kullanıcı seçim yapmak için daha çok düşünür.[^apple]
+
+Fluent burada akılda kalacak bir şey söylüyor: ikiden fazla buton eşit önemdeyse, hiçbirini primary yapma; **hepsini nötr bırak**.[^fluent] Primary, "bu daha önemli" demenin yoludur. Daha önemli bir işlem yoksa, primary de olmaz.
+
+GOV.UK ise sorunun kökünü gösteriyor: bir sayfada çok fazla çağrı varsa, çözüm daha fazla buton stili değil; sayfayı sadeleştirmek ya da bölmek.[^govuk]
+
+## Secondary Neyin Yeridir?
+
+Secondary'yi "ikinci önemli buton" diye düşünmek yaygın, ama Carbon daha net bir tanım veriyor: secondary, primary'nin **karşıtı olan işlemdir**. İptal, Geri, Vazgeç. Bu yüzden Carbon'a göre secondary tek başına kullanılmaz ve olumlu bir işlem için kullanılmaz.[^carbon] Atlassian da İptal gibi yan işlemler için primary'nin yanına sade (subtle) bir buton öneriyor.[^atlassian-button]
+
+Önemsiz ama bağımsız işlemler, örneğin bir sayfa başlığındaki "Dışa aktar", daha zayıf seviyelere gider: Carbon'da tertiary ya da ghost,[^carbon] Material'de text butonu.[^m3-button]
+
+## Kaynakların Ayrıldığı Yer: Sıra
+
+Asıl tartışma primary butonun nerede durduğu. Aşağıda aynı iki işlemi, her sistemin kendi kuralıyla, bir sayfada ve bir dialog'da görebilirsin. Bir sistemin bir bağlam için kural koymadığı yerde demo bunu söylüyor; boşlukları tahminle doldurmadım.
+
+<ButtonHierarchyDemo />
+
+Görüldüğü gibi dialog'larda çoğunluk primary'yi sağa koyuyor: Apple,[^apple-alerts] Material,[^m3-dialog] Carbon,[^carbon] Primer,[^primer-dialog] Atlassian[^atlassian-modal] ve Spectrum.[^spectrum-group] Windows ise tersini yapıyor; Tamam, İptal'in solunda.[^nng] Sayfa içinde ise Carbon, Fluent, GOV.UK ve Spectrum primary'yi sola, içeriğin hizasına koyuyor.
+
+Bu ayrılığın arkasında iki farklı mantık var:
+
+- **Okuma sırası:** Sola hizalı bir formda göz soldan başlar, bu yüzden asıl işlem ilk sırada durur. Spectrum bunu açıkça kural yapıyor: sıra metin hizasını izler; sola hizalı düzende en önemli buton solda, sağa ya da ortaya hizalıda en sağda.[^spectrum-group]
+- **Akışın sonu:** Dialog ve sihirbazlarda kullanıcı "ileri" gider, ileri de sağdadır. Bu yüzden onaylayan buton sona konur.
+
+NN/g bu tartışmaya iyi bir nokta koyuyor: Tamam ile İptal'in sırası, kullanılabilirliği nadiren etkileyen küçük bir ayrıntı. Masaüstünde platformun kuralına uy, web'de kullanıcılarının en çok kullandığı platformunkine. Asıl hata, aynı ürünün farklı ekranlarında farklı sıra kullanmak.[^nng]
+
+## Yıkıcı İşlemler
+
+Silme gibi geri alınamayan işlemler ayrı bir dikkat istiyor ve kaynaklar burada birbirini tamamlıyor:
+
+- **Apple:** Yıkıcı bir işleme, en olası seçim olsa bile primary rolü verme. İnsanlar öne çıkan butona bazen okumadan basar.[^apple]
+- **GOV.UK:** Uyarı butonunu yalnızca ciddi ve kolayca geri alınamayan işlemler için kullan. İlk adımda normal bir buton, son onayda uyarı butonu olsun. Tehlikeyi yalnızca kırmızıyla anlatma; butonun metni sonucu açıkça söylesin.[^govuk]
+- **Carbon:** Akışın zorunlu ya da ana adımı olan yıkıcı işlem primary danger stilini alır; birkaç seçenekten biri olan ise tertiary ya da ghost danger stilini.[^carbon]
+- **Shopify · Polaris:** Kritik tonu yalnızca geri alınması zor ya da imkânsız yıkıcı işlemler için kullan.[^polaris-button]
+
+Adam Silver da sık yapılan bir hatayı düzeltiyor: onay adımına götüren bir "Kaldır" linkinin **bulunması zor olmamalı; asıl işlemin yanlışlıkla tetiklenmesi zor olmalı**. Linki sayfanın dibine saklamak kullanıcıyı korumaz, sadece işini zorlaştırır. Koruma onay adımından gelir.[^silver]
+
+## Etiketler
+
+Kaynakların hepsi butonun ne yaptığını söyleyen bir etiket istiyor. "Tamam" yerine işlemin kendisi:
+
+- **Apple:** Bir fiille başla, örneğin "Sepete Ekle".[^apple]
+- **GOV.UK:** "Kaydet ve devam et", "Taslak olarak kaydet" gibi işlemi anlatan fiiller.[^govuk]
+- **Carbon:** Fiil ve isim; İptal ya da Sil gibi yaygın işlemler tek kelime kalabilir.[^carbon]
+- **Fluent:** Dialog butonları başlıkla eşleşsin: "Bu dosya silinsin mi?" başlığının butonu "Sil" olur.[^fluent]
+
+## Pasif Butonlar
+
+GOV.UK disabled butonları kullanmamayı öneriyor: kontrastları düşük ve kullanıcıyı şaşırtıyorlar.[^govuk] Primer ise ara bir yol sunuyor: soluk görünen ama tıklanınca neden çalışmadığını anlatan "inactive" bir buton.[^primer-button] İkisinin ortak noktası, kullanıcıyı açıklamasız bir duvarla bırakmamak.
+
+## Ana Fikir
+
+Bütün bu kuralları tek bir soruya indirebiliriz: **bu ekranda kullanıcının yapmasını en çok istediğim şey ne?**
+
+1. Cevap tek bir işlemse, o primary olur.
+2. Diğer işlemler onun karşıtıysa (İptal, Geri) secondary olur.
+3. Bağımsız ve önemsizse tertiary, ghost ya da metin butonu olur.
+4. Cevap "ikisi de eşit"se, ikisi de nötr kalır.
+5. İşlem yıkıcıysa primary olmaz, onay adımıyla korunur.
+6. Sıra için platformun ve ürünün kendi kuralı seçilir, sonra her yerde aynı tutulur.
+
+Hiyerarşi bir stil kararı değil, bir öncelik kararı. Butonun rengi bu kararın sonucu.
+
+## Özet
+
+- Buton hiyerarşisi, kullanıcıya bir sonraki adımı söyler.
+- Neredeyse bütün sistemler bir alanda tek primary öneriyor; Apple bir iki, Spectrum üç accent butona izin veriyor.
+- Secondary, primary'nin karşıtı olan işlemdir; tek başına kullanılmaz.
+- Eşit önemdeki işlemler nötr kalır.
+- Primary'nin solda mı sağda mı durduğu sistemden sisteme değişir; önemli olan tutarlılık.
+- Yıkıcı işlemler primary olmaz ve bir onay adımıyla korunur.
+- Etiket, butonun ne yaptığını söyleyen bir fiildir.
+
+[^m3-button]: [Android Developers: Buttons (Material 3)](https://developer.android.com/jetpack/compose/components/button)
+[^carbon]: [IBM Carbon: Button usage](https://carbondesignsystem.com/components/button/usage)
+[^atlassian-button]: [Atlassian Forge UI Kit: Button](https://developer.atlassian.com/platform/forge/ui-kit/components/button)
+[^polaris-button]: [Shopify Polaris: Button](https://shopify.dev/docs/api/app-home/polaris-web-components/actions/button)
+[^primer-button]: [GitHub Primer: Button guidelines](https://primer.style/product/components/button/guidelines/)
+[^apple]: [Apple Human Interface Guidelines: Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)
+[^fluent]: [Microsoft Fluent 2: Button usage](https://fluent2.microsoft.design/components/web/react/core/button/usage)
+[^govuk]: [GOV.UK Design System: Button](https://design-system.service.gov.uk/components/button/)
+[^spectrum]: [Adobe Spectrum: Button](https://spectrum.adobe.com/web/rsp/components/button)
+[^apple-alerts]: [Apple Human Interface Guidelines: Alerts](https://developer.apple.com/design/human-interface-guidelines/alerts)
+[^m3-dialog]: [Android Developers: Dialog (Material 3)](https://developer.android.com/develop/ui/compose/components/dialog)
+[^primer-dialog]: [GitHub Primer: Dialog guidelines](https://primer.style/product/components/dialog/guidelines/)
+[^atlassian-modal]: [Atlassian: Modal dialog usage](https://atlassian.design/components/modal-dialog/usage)
+[^spectrum-group]: [Adobe Spectrum: Button group](https://spectrum.adobe.com/web/rsp/components/button-group)
+[^nng]: [NN/g: OK–Cancel or Cancel–OK?](https://www.nngroup.com/articles/ok-cancel-or-cancel-ok/)
+[^silver]: [Adam Silver: Should destructive buttons be hard to find?](https://adamsilver.io/blog/should-destructive-buttons-be-hard-to-find/)

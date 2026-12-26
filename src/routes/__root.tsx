@@ -1,85 +1,57 @@
-import { useEffect } from "react"
-
-import { TanStackDevtools } from "@tanstack/react-devtools"
 import type { QueryClient } from "@tanstack/react-query"
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from "@tanstack/react-router"
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
-import geistLatinExt from "@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2?url"
-import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url"
+import geistMonoCss from "@fontsource-variable/geist-mono/index.css?url"
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url"
+import interCss from "@fontsource-variable/inter/index.css?url"
 
-import { me } from "@/constants/me.constants"
-import { seoHeadMeta } from "@/config/seo.config"
+import { ICONS } from "@/constants/icons.constants"
+import { feedLinks, seoHeadMeta } from "@/config/seo.config"
 
 import appCss from "@/styles/tailwind.css?url"
 
-import TanStackQueryDevtools from "@/providers/devtools"
-import { Providers } from "@/providers/Providers"
-
+import { SiteFooter } from "@/components/layout/SiteFooter"
+import { SiteHeader } from "@/components/layout/SiteHeader"
 import { DefaultCatchBoundary } from "@/components/shared/DefaultCatchBoundary"
 import { GoogleAnalytics } from "@/components/shared/GoogleAnalytics"
 import { NotFound } from "@/components/shared/NotFound"
-import { SiteFooter } from "@/components/shared/SiteFooter"
-import { SiteHeader } from "@/components/shared/SiteHeader"
-import { SiteSidebar } from "@/components/shared/SiteSidebar"
-import { SkipLink } from "@/components/shared/SkipLink"
-import * as m from "@/paraglide/messages.js"
-import { getLocale, localizeHref } from "@/paraglide/runtime.js"
-import { SiteSearch } from "@/routes/-site-search"
-
-/**
- * A route that threw notFound(), or, when no route matched the URL at all, the match the router
- * marks with `_notFound` (typed on RouteMatch, though underscored) to render the 404 in.
- */
-function isNotFound(match: { status: string; _notFound?: boolean }) {
-  return match.status === "notFound" || match._notFound === true
-}
+import { RouteAnnouncer } from "@/components/shared/RouteAnnouncer"
+import { getLocale } from "@/paraglide/runtime.js"
+import { SiteSearch } from "@/routes/-SiteSearch"
 
 interface RouterContext {
   queryClient: QueryClient
 }
+
+/** A route that found nothing, or the root itself when no route has the address. */
+const isNotFound = (match: { status: string; _notFound?: boolean }) =>
+  match.status === "notFound" || match._notFound === true
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      ...seoHeadMeta(),
-      // A 404 gets its own title and stays out of the index; later entries win over the ones above.
-      ...(matches.some(isNotFound)
-        ? [
-            { title: `${m.not_found_title()} · ${me.name}` },
-            { name: "robots", content: "noindex, nofollow" }
-          ]
-        : [])
+      ...seoHeadMeta({ isNotFound: matches.some(isNotFound) })
     ],
     links: [
+      { rel: "stylesheet", href: interCss },
+      // Not preloaded: its fallback is just as wide, so the swap moves nothing.
+      { rel: "stylesheet", href: geistMonoCss },
       { rel: "stylesheet", href: appCss },
-      // Turkish text needs both files (ş, ğ, ı and İ live in latin-ext); preloading them keeps the swap from shifting the first paint.
-      ...[geistLatin, geistLatinExt].map((href) => ({
+      // Preloading the Latin file keeps the swap from shifting the first paint.
+      {
         rel: "preload",
-        href,
+        href: interLatin,
         as: "font",
         type: "font/woff2",
-        crossOrigin: "anonymous" as const
-      })),
-      // All drawn from the çintemani tile by `pnpm favicon`; the ICO is for browsers without SVG icons.
-      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "manifest", href: "/site.webmanifest" },
-      // Feed readers find the RSS feeds from any page.
-      {
-        rel: "alternate",
-        type: "application/rss+xml",
-        title: m.blog_title(),
-        href: localizeHref("/feed.xml")
+        crossOrigin: "anonymous"
       },
-      {
-        rel: "alternate",
-        type: "application/rss+xml",
-        title: m.notes_title(),
-        href: "/notes/feed.xml"
-      }
+      { rel: "icon", href: ICONS.ico, sizes: "16x16 32x32 48x48" },
+      { rel: "icon", href: ICONS.png32, type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: ICONS.png192, type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: ICONS.appleTouch, sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
+      ...feedLinks()
     ]
   }),
   errorComponent: DefaultCatchBoundary,
@@ -88,64 +60,27 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   component: RootComponent
 })
 
-const MAIN_ID = "main-content"
-
 function RootComponent() {
-  // The page entrance (see tailwind.css) plays on the first load only; after that, pages that
-  // open through client-side navigation appear at once.
-  useEffect(() => {
-    const timer = globalThis.setTimeout(() => {
-      document.documentElement.dataset.entered = ""
-    }, 800)
-    return () => globalThis.clearTimeout(timer)
-  }, [])
-
   return (
-    <Providers>
+    <>
       <GoogleAnalytics />
-      <SkipLink targetId={MAIN_ID} />
+      <RouteAnnouncer />
       <SiteHeader search={<SiteSearch />} />
-      <div className="flex flex-1">
-        <SiteSidebar />
-        {/* The sidebar stays at the left edge; content centers in the space beside it. */}
-        <div className="flex min-w-0 flex-1 flex-col">
-          {/* Focusable from the skip link only, so focus lands here and the next Tab goes on. */}
-          <main
-            id={MAIN_ID}
-            tabIndex={-1}
-            data-enter=""
-            className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-8 outline-none md:px-8 md:py-12"
-          >
-            <Outlet />
-          </main>
-          <SiteFooter />
-        </div>
-      </div>
-    </Providers>
+      <Outlet />
+      <SiteFooter />
+    </>
   )
 }
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   const lang = getLocale()
   return (
-    <html lang={lang} className="h-full" suppressHydrationWarning>
+    <html lang={lang} className="dark h-full scheme-dark" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body className="flex min-h-full flex-col font-sans antialiased" suppressHydrationWarning>
         {children}
-        {import.meta.env.DEV ? (
-          <TanStackDevtools
-            config={{ position: "bottom-right", triggerHidden: true }}
-            plugins={[
-              {
-                name: "TanStack Router",
-                render: <TanStackRouterDevtoolsPanel />
-              },
-              TanStackQueryDevtools
-            ]}
-          />
-        ) : null}
         <Scripts />
       </body>
     </html>

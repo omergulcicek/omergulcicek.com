@@ -1,23 +1,13 @@
-import { describe, expect, it } from "vitest"
+import { expect, it } from "vitest"
 
 import { getAdjacentPosts } from "@/features/blog/helpers/get-adjacent-posts"
 
-const posts = [{ slug: "/newest" }, { slug: "/middle" }, { slug: "/oldest" }]
+const [newest, middle, oldest] = [{ slug: "c" }, { slug: "b" }, { slug: "a" }]
+const posts = [newest, middle, oldest]
 
-describe("getAdjacentPosts", () => {
-  it("returns the older post as previous and the newer one as next", () => {
-    expect(getAdjacentPosts(posts, "middle")).toEqual({
-      previous: { slug: "/oldest" },
-      next: { slug: "/newest" }
-    })
-  })
-
-  it("has no next for the newest post and no previous for the oldest", () => {
-    expect(getAdjacentPosts(posts, "newest").next).toBeUndefined()
-    expect(getAdjacentPosts(posts, "oldest").previous).toBeUndefined()
-  })
-
-  it("returns neither for an unknown slug", () => {
-    expect(getAdjacentPosts(posts, "missing")).toEqual({ previous: undefined, next: undefined })
-  })
+it("finds the older and the newer post, and none past the ends or for a draft", () => {
+  expect(getAdjacentPosts(posts, "b")).toEqual({ previous: oldest, next: newest })
+  expect(getAdjacentPosts(posts, "c")).toEqual({ previous: middle, next: null })
+  expect(getAdjacentPosts(posts, "a")).toEqual({ previous: null, next: middle })
+  expect(getAdjacentPosts(posts, "draft")).toEqual({ previous: null, next: null })
 })

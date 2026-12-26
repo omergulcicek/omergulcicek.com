@@ -1,0 +1,134 @@
+---
+title: "State of JS 2026: Frontend highlights"
+description: "Frontend highlights from State of JS 2026: React and Vue.js keep growing, Astro climbs fast and TanStack Start debuts in fifth place."
+summary: "Next.js: top meta-framework in usage, last in satisfaction."
+tags: ["JavaScript"]
+published_at: "2026-12-17T18:01:00.460129+00:00"
+updated_at: "2026-12-17T18:01:01.347105+00:00"
+featured_rank: null
+series: null
+series_order: null
+translation_slug: "state-of-js-2026"
+---
+
+[State of JS](https://2026.stateofjs.com/en-US/) is a yearly survey that asks JavaScript developers which tools they use and how happy they are with them. The 2026 results are out.[^intro]
+
+The clearest thing I noticed in this year's report is that popular doesn't mean loved. <Icon name="nextjs" variant="inline">**Next.js**</Icon> is a meta-framework that 60% of respondents have used, yet only 49% of its users are happy with it.[^libraries] Only three tools reached both at least 70% usage and at least 95% satisfaction: <Icon name="vite" variant="inline">**Vite**</Icon>, <Icon name="vitest" variant="inline">**Vitest**</Icon> and <Icon name="playwright" variant="inline">**Playwright**</Icon>.[^libraries] Two of them are testing tools, one is a build tool.
+
+![The JavaScript logo surrounded by React, Vue, Angular, Svelte and other framework logos](/blog/2026/12-17/state-of-js-2026-hero.webp)
+
+## Satisfaction tiers
+
+One of the best charts in the report is the tier list. It ranks satisfaction: the share of a tool's users who are happy with it.[^libraries]
+
+<TierList
+  title="Front-end frameworks"
+  description="Satisfaction among users, 2026"
+  tiers={[
+    { tier: "S", items: [{ name: "Solid", logo: "solid", display: "91%" }] },
+    {
+      tier: "A",
+      items: [
+        { name: "Svelte", logo: "svelte", display: "87%" },
+        { name: "Vue.js", logo: "vue", display: "83%" }
+      ]
+    },
+    {
+      tier: "B",
+      items: [
+        { name: "Preact", logo: "preact", display: "78%" },
+        { name: "HTMX", logo: "htmx", display: "71%" },
+        { name: "Lit", logo: "lit", display: "71%" },
+        { name: "React", logo: "react", display: "70%" }
+      ]
+    },
+    { tier: "C", items: [{ name: "Angular", logo: "angular", display: "39%" }] }
+  ]}
+/>
+
+<TierList
+  title="Meta-frameworks"
+  description="Satisfaction among users, 2026"
+  tiers={[
+    {
+      tier: "S",
+      items: [
+        { name: "Astro", logo: "astro", display: "95%" },
+        { name: "TanStack Start", logo: "tanstack", display: "90%" }
+      ]
+    },
+    { tier: "A", items: [{ name: "SvelteKit", logo: "svelte", display: "89%" }] },
+    {
+      tier: "B",
+      items: [
+        { name: "Nuxt", logo: "nuxt", display: "76%" },
+        { name: "Docusaurus", logo: "docusaurus", display: "60%" }
+      ]
+    },
+    {
+      tier: "C",
+      items: [
+        { name: "Remix", logo: "remix", display: "56%" },
+        { name: "Next.js", logo: "nextjs", display: "49%" }
+      ]
+    }
+  ]}
+/>
+
+<Icon name="react" variant="inline">**React**</Icon> and <Icon name="nextjs" variant="inline">**Next.js**</Icon>, the most used tools in their categories, are not near the top here. The more people use a tool, the harder it is to keep them all happy. Still, Next.js falling to last place among meta-frameworks stands out.[^meta]
+
+## Front-end frameworks
+
+<BarChart
+  title="Front-end framework usage, 2026"
+  description="Share of respondents who have used it"
+  max={100}
+  data={[
+    { label: "React", value: 87, display: "87%" },
+    { label: "Vue.js", value: 56, display: "56%" },
+    { label: "Angular", value: 48, display: "48%" },
+    { label: "Svelte", value: 31, display: "31%" },
+    { label: "Preact", value: 19, display: "19%" }
+  ]}
+/>
+
+<Icon name="react" variant="inline">**React**</Icon> has been first for years, and 87% of respondents used it this year.[^frontend] Its satisfaction, though, has slipped a little every year for 10 years and now sits at 70%.[^frontend]
+
+<Icon name="vue" variant="inline">**Vue.js**</Icon> took second place from <Icon name="angular" variant="inline">**Angular**</Icon> in 2023 and has held it since. This year the gap is 8 points: Vue.js 56%, Angular 48%.[^frontend]
+
+## Meta-frameworks
+
+<BarChart
+  title="Meta-framework usage, 2026"
+  description="Share of respondents who have used it"
+  max={100}
+  data={[
+    { label: "Next.js", value: 60, display: "60%" },
+    { label: "Astro", value: 34, display: "34%" },
+    { label: "Nuxt", value: 24, display: "24%" },
+    { label: "SvelteKit", value: 20, display: "20%" },
+    { label: "TanStack Start", value: 14, display: "14%" }
+  ]}
+/>
+
+<Icon name="nextjs" variant="inline">**Next.js**</Icon> is far ahead in usage: 60% of respondents have used it. <Icon name="astro" variant="inline">**Astro**</Icon>, in second place, is at 34%.[^meta]
+
+<Icon name="astro" variant="inline">**Astro**</Icon> grew the most of any meta-framework this year. It was at 3% in 2021, rose every year since and reached 34% this year. Its 95% satisfaction is the highest on the list.[^meta]
+
+<Icon name="tanstack" variant="inline">**TanStack Start**</Icon> joined the survey for the first time this year and went straight to fifth place in usage.[^meta] It is also the meta-framework that developers who haven't used it yet are most interested in.[^meta] I use TanStack Start in my own projects. I think it will reach the top three within the next few years.
+
+## Tools that changed places
+
+<Icon name="vite" variant="inline">**Vite**</Icon> passed webpack to become the most used build tool, the first change at the top in over a decade.[^build]
+
+<Icon name="vitest" variant="inline">**Vitest**</Icon> came very close to <Icon name="jest" variant="inline">**Jest**</Icon> in testing: Jest 78%, Vitest 75%. Three years ago Vitest was at 33%.[^testing]
+
+<Icon name="playwright" variant="inline">**Playwright**</Icon> won this year's Most Adopted Technology award. Its usage went from 50% to 72% in one year.[^awards] [^testing]
+
+[^intro]: [State of JavaScript 2026](https://2026.stateofjs.com/en-US/)
+[^libraries]: [State of JavaScript 2026: Libraries](https://2026.stateofjs.com/en-US/libraries/)
+[^frontend]: [State of JavaScript 2026: Front-end Frameworks](https://2026.stateofjs.com/en-US/libraries/front-end-frameworks/)
+[^meta]: [State of JavaScript 2026: Meta-Frameworks](https://2026.stateofjs.com/en-US/libraries/meta-frameworks/)
+[^build]: [State of JavaScript 2026: Build Tools](https://2026.stateofjs.com/en-US/libraries/build-tools/)
+[^testing]: [State of JavaScript 2026: Testing](https://2026.stateofjs.com/en-US/libraries/testing/)
+[^awards]: [State of JavaScript 2026: Awards](https://2026.stateofjs.com/en-US/awards/)

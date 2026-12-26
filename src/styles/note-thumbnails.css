@@ -1,0 +1,1493 @@
+/*
+ * The small drawings beside the notes. The frame, the tempo and the easings are the ones of
+ * `post-thumbnails.css`. Every moving part leaves its resting place for `--away` and comes back.
+ */
+@layer components {
+  .note-part {
+    --away-opacity: 1;
+  }
+
+  /* ---------- Calendar devices: one calendar on a laptop and a phone ---------- */
+
+  .note-calendar-devices-thumbnail {
+    .case {
+      fill: oklch(0.43 0.014 264);
+    }
+
+    .base {
+      fill: oklch(0.68 0.016 268);
+    }
+
+    /* Keeps the phone apart from the laptop behind it. */
+    .gap {
+      fill: var(--card);
+    }
+
+    .page {
+      fill: oklch(0.96 0.007 88);
+    }
+
+    .header,
+    .marked {
+      fill: oklch(0.63 0.193 23);
+    }
+
+    .day {
+      fill: oklch(0.83 0.009 268);
+    }
+
+    .marked {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .note-part {
+      --away: translateY(-3px);
+    }
+  }
+
+  /* ---------- AI chat: messages with the logos of the AIs ---------- */
+
+  .note-ai-chat-thumbnail {
+    .bubble {
+      fill: oklch(0.38 0.013 267);
+    }
+
+    .cursor .bubble {
+      fill: oklch(0.52 0.102 168);
+    }
+
+    /* The four come closer to the middle, just enough to close the gap they leave by shrinking. */
+    .message {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .openai {
+      --away: translate(1.5px, 1.5px) scale(0.9);
+    }
+
+    .claude {
+      --away: translate(-1.5px, 1.5px) scale(0.9);
+    }
+
+    .gemini {
+      --away: translate(1.5px, -1.5px) scale(0.9);
+    }
+
+    .cursor {
+      --away: translate(-1.5px, -1.5px) scale(0.9);
+    }
+  }
+
+  /* ---------- Flags: Turkey and Israel ---------- */
+
+  .note-flags-thumbnail {
+    .israel {
+      color: #0038b8;
+    }
+  }
+
+  .turkish-flag {
+    .waving {
+      visibility: hidden;
+    }
+
+    .shade {
+      fill: oklch(0.2 0.05 25);
+      opacity: 0;
+    }
+  }
+
+  /* ---------- Türkiye today: the flag over the year ---------- */
+
+  .note-turkey-year-thumbnail .year {
+    stroke: oklch(0.95 0.01 85);
+    stroke-width: 2.4px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ---------- Blitz: the king and the queen ---------- */
+
+  .note-blitz-thumbnail {
+    .king {
+      fill: oklch(0.92 0.022 85);
+    }
+
+    .queen {
+      fill: oklch(0.68 0.135 57);
+      /* The corner of the foot on the king's side. */
+      transform-box: fill-box;
+      transform-origin: 0% 100%;
+    }
+  }
+
+  /* ---------- Apex: a climber on the ridge of a sharp peak ---------- */
+
+  .note-apex-thumbnail {
+    .light,
+    .shade,
+    .snow {
+      fill: var(--rock);
+      stroke: var(--rock);
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+
+    .light {
+      --rock: oklch(0.59 0.118 258);
+    }
+
+    .shade {
+      --rock: oklch(0.47 0.107 259);
+    }
+
+    .snow {
+      --rock: oklch(0.97 0.008 254);
+    }
+
+    .limbs {
+      stroke: oklch(0.73 0.178 43);
+      stroke-width: 3.2px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .head {
+      fill: oklch(0.89 0.07 60);
+    }
+
+    .pack {
+      fill: oklch(0.84 0.14 85);
+    }
+
+    .peak {
+      --away: translateY(4px);
+    }
+
+    /* Down along the ridge. */
+    .climber {
+      --away: translate(-3px, 4.6px);
+    }
+  }
+
+  /* ---------- Footy: a football and the answers of a quiz ---------- */
+
+  .note-footy-thumbnail {
+    .leather {
+      fill: oklch(0.97 0.003 106);
+    }
+
+    .patches {
+      fill: oklch(0.27 0.01 261);
+    }
+
+    .seams {
+      stroke: oklch(0.27 0.01 261);
+      stroke-width: 1.1px;
+    }
+
+    .right .answer {
+      fill: oklch(0.62 0.144 152);
+    }
+
+    .right .line {
+      fill: oklch(1 0 0);
+    }
+
+    .right .mark {
+      stroke: oklch(1 0 0);
+      stroke-width: 2.2px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .other .answer {
+      fill: oklch(0.36 0.01 261);
+    }
+
+    .other .line {
+      fill: oklch(0.65 0.013 264);
+    }
+
+    .other .mark {
+      stroke: oklch(0.65 0.013 264);
+      stroke-width: 1.6px;
+    }
+  }
+
+  /* ---------- Calendar events: one click on an event ---------- */
+
+  .note-calendar-events-thumbnail {
+    .page {
+      fill: oklch(0.33 0.013 267);
+    }
+
+    .days {
+      stroke: oklch(0.42 0.016 267);
+    }
+
+    .blue {
+      fill: oklch(0.66 0.182 261);
+    }
+
+    .yellow {
+      fill: oklch(0.82 0.15 81);
+    }
+
+    .pink {
+      fill: oklch(0.66 0.193 355);
+    }
+
+    .green {
+      fill: oklch(0.69 0.141 158);
+    }
+
+    .violet {
+      fill: oklch(0.65 0.211 294);
+    }
+
+    .orange {
+      fill: oklch(0.73 0.176 41);
+    }
+
+    .violet {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .pointer {
+      fill: oklch(1 0 0);
+      stroke: var(--card);
+      stroke-width: 1.8px;
+      stroke-linejoin: round;
+      paint-order: stroke;
+      transform-box: fill-box;
+      transform-origin: 0% 0%;
+    }
+  }
+
+  /* ---------- Screen light: an empty head in front of a phone ---------- */
+
+  .note-screen-light-thumbnail {
+    .head {
+      fill: oklch(0.58 0.026 264);
+    }
+
+    .nothing {
+      fill: oklch(0.25 0.01 268);
+    }
+
+    .beam {
+      fill: oklch(0.93 0.055 215);
+    }
+
+    .screen {
+      fill: oklch(0.82 0.145 215);
+    }
+
+    .body {
+      fill: oklch(0.46 0.03 264);
+    }
+  }
+
+  /* ---------- Ghost: a writer nobody sees ---------- */
+
+  .note-ghost-thumbnail {
+    .window {
+      fill: oklch(0.42 0.054 285);
+    }
+
+    .bar {
+      fill: oklch(0.55 0.085 285);
+    }
+
+    .button {
+      fill: oklch(0.86 0.048 288);
+    }
+
+    .sheet {
+      fill: oklch(0.96 0.009 293);
+    }
+
+    .eye {
+      fill: oklch(0.27 0.017 290);
+    }
+
+    .ghost {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+  }
+
+  /* ---------- Ramadan: a crescent and its lantern ---------- */
+
+  .note-ramadan-thumbnail {
+    .crescent {
+      fill: oklch(0.84 0.145 87);
+    }
+
+    .hook {
+      stroke: oklch(0.84 0.145 87);
+      stroke-width: 2px;
+      stroke-linecap: round;
+    }
+
+    .cord,
+    .frame {
+      stroke: oklch(0.68 0.137 75);
+      stroke-width: 1.8px;
+    }
+
+    .cap {
+      fill: oklch(0.68 0.137 75);
+    }
+
+    .rim {
+      fill: oklch(0.79 0.144 82);
+    }
+
+    .glass {
+      fill: oklch(0.92 0.1 92);
+    }
+
+    /* Both only show while the lantern swings. */
+    .glow {
+      --lit: 1;
+      fill: oklch(0.98 0.055 98);
+      opacity: 0;
+    }
+
+    .halo {
+      --lit: 0.3;
+      stroke: oklch(0.95 0.09 95);
+      stroke-width: 5px;
+      stroke-linejoin: round;
+      opacity: 0;
+    }
+
+    /* The cord's top end, where it hangs from the hook. */
+    .lantern {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+    }
+  }
+
+  /* ---------- See: an eye that must stay closed ---------- */
+
+  .note-see-thumbnail {
+    .white {
+      fill: oklch(0.97 0.01 181);
+    }
+
+    .iris {
+      fill: oklch(0.63 0.096 189);
+    }
+
+    .pupil {
+      fill: oklch(0.23 0.023 186);
+    }
+
+    .skin {
+      fill: oklch(0.63 0.096 189);
+    }
+
+    .edge,
+    .lashes {
+      stroke: oklch(0.85 0.081 186);
+      stroke-width: 2.9px;
+      stroke-linecap: round;
+    }
+
+    .edge {
+      stroke: oklch(0.45 0.07 190);
+    }
+
+    .lid {
+      --away: translateY(-25px);
+    }
+  }
+
+  /* ---------- Year review: a notebook between two years ---------- */
+
+  .note-year-review-thumbnail {
+    .under-past {
+      fill: oklch(0.66 0.012 268);
+    }
+
+    .under-next {
+      fill: oklch(0.86 0.029 45);
+    }
+
+    .past .page {
+      fill: oklch(0.8 0.012 270);
+    }
+
+    .next .page {
+      fill: oklch(0.96 0.016 47);
+    }
+
+    .list {
+      stroke: oklch(0.54 0.015 262);
+      stroke-width: 2.1px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ring {
+      fill: oklch(0.68 0.178 26);
+    }
+
+    .year {
+      stroke-width: 2.9px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .past .year {
+      stroke: oklch(0.36 0.022 265);
+    }
+
+    .next .year {
+      stroke: oklch(0.57 0.19 26);
+    }
+
+    /* The page stands up on the spine, then lies down again. */
+    .leaf {
+      --away: scaleX(0.06) skewY(-10deg);
+      transform-box: fill-box;
+      transform-origin: 0% 50%;
+    }
+
+    .past.leaf {
+      --away: scaleX(0.06) skewY(10deg);
+      transform-origin: 100% 50%;
+    }
+  }
+
+  /* ---------- Cinema seats: a cinema seat and a wheelchair, side by side ---------- */
+
+  .note-cinema-seats-thumbnail {
+    .red {
+      fill: oklch(0.58 0.185 21);
+    }
+
+    .arm {
+      fill: oklch(0.8 0.1 19);
+    }
+
+    .blue {
+      stroke: oklch(0.64 0.131 251);
+      stroke-width: 5.6px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tube {
+      stroke: oklch(0.84 0.018 259);
+      stroke-width: 3.2px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .wheel {
+      stroke: oklch(0.84 0.018 259);
+      stroke-width: 4px;
+    }
+  }
+
+  /* ---------- Map pin: one heart on a map ---------- */
+
+  .note-map-pin-thumbnail {
+    .land {
+      fill: oklch(0.8 0.101 149);
+    }
+
+    .land-shade {
+      fill: oklch(0.72 0.115 150);
+    }
+
+    .body {
+      fill: oklch(0.63 0.193 23);
+    }
+
+    .heart {
+      fill: oklch(1 0 0);
+    }
+  }
+
+  /* ---------- Code rating: three stars for a window of code ---------- */
+
+  .note-code-rating-thumbnail {
+    .window {
+      fill: oklch(0.44 0.109 264);
+    }
+
+    .bar {
+      fill: oklch(0.66 0.122 265);
+    }
+
+    .code {
+      stroke: oklch(1 0 0);
+      stroke-width: 3.6px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .star {
+      fill: oklch(0.82 0.157 82);
+      stroke: oklch(0.82 0.157 82);
+      stroke-width: 1px;
+      stroke-linejoin: round;
+    }
+  }
+
+  /* ---------- Sultan: Mehmed the Conqueror after Bellini's portrait ---------- */
+
+  .note-sultan-thumbnail {
+    .kaftan {
+      fill: oklch(0.53 0.187 24);
+    }
+
+    .skin {
+      fill: oklch(0.83 0.077 65);
+    }
+
+    .hair {
+      fill: oklch(0.29 0.039 49);
+    }
+
+    .turban {
+      fill: oklch(0.95 0.027 86);
+    }
+
+    .fold {
+      stroke: oklch(0.8 0.051 86);
+      stroke-width: 2px;
+      stroke-linecap: round;
+    }
+
+    .plume {
+      fill: oklch(0.72 0.087 182);
+    }
+
+    .gold {
+      fill: oklch(0.77 0.145 82);
+    }
+  }
+
+  /* ---------- Calendar subscribe: the same calendar with a plus ---------- */
+
+  .note-calendar-subscribe-thumbnail {
+    .page {
+      fill: oklch(0.96 0.007 88);
+    }
+
+    .header {
+      fill: oklch(0.63 0.193 23);
+    }
+
+    .day {
+      fill: oklch(0.83 0.009 268);
+    }
+
+    .gap {
+      fill: var(--card);
+    }
+
+    .badge {
+      fill: oklch(0.66 0.182 261);
+    }
+
+    .plus {
+      stroke: oklch(1 0 0);
+      stroke-width: 2.8px;
+      stroke-linecap: round;
+    }
+  }
+
+  /* ---------- Balloon: over the fairy chimneys ---------- */
+
+  .note-balloon-thumbnail {
+    .rock {
+      fill: oklch(0.8 0.078 63);
+    }
+
+    .far-rock {
+      fill: oklch(0.69 0.078 58);
+    }
+
+    .cap {
+      fill: oklch(0.51 0.072 45);
+    }
+
+    .door {
+      fill: oklch(0.42 0.066 41);
+    }
+
+    .yellow {
+      fill: oklch(0.81 0.154 83);
+    }
+
+    .blue {
+      fill: oklch(0.63 0.131 243);
+    }
+
+    .white {
+      fill: oklch(0.96 0.025 92);
+    }
+
+    .rope {
+      stroke: oklch(0.64 0.077 73);
+      stroke-width: 1.8px;
+    }
+
+    .basket {
+      fill: oklch(0.6 0.1 64);
+    }
+  }
+
+  /* ---------- Sailboat: a holiday by the sea ---------- */
+
+  .note-sailboat-thumbnail {
+    .sail {
+      fill: oklch(0.98 0.02 85);
+    }
+
+    .sail-shade {
+      fill: oklch(0.9 0.084 77);
+    }
+
+    .hull {
+      fill: oklch(0.69 0.173 28);
+    }
+
+    .sea {
+      fill: oklch(0.7 0.113 199);
+    }
+  }
+
+  /* ---------- Barbell: one lift ---------- */
+
+  .note-barbell-thumbnail {
+    .red {
+      --face: oklch(0.61 0.192 22);
+      --edge: oklch(0.46 0.153 21);
+    }
+
+    .yellow {
+      --face: oklch(0.83 0.146 83);
+      --edge: oklch(0.63 0.127 71);
+    }
+
+    .steel {
+      --face: oklch(0.89 0.012 260);
+      --edge: oklch(0.67 0.023 262);
+    }
+
+    .face {
+      fill: var(--face);
+    }
+
+    .edge {
+      fill: var(--edge);
+    }
+
+    .bar {
+      stroke: oklch(0.67 0.023 262);
+      stroke-width: 3.4px;
+    }
+
+    .bar-light {
+      stroke: oklch(0.92 0.009 258);
+      stroke-width: 1.8px;
+    }
+  }
+
+  /* ---------- Eye chart: from double to sharp ---------- */
+
+  .note-eye-chart-thumbnail {
+    .card {
+      fill: oklch(0.96 0.007 89);
+    }
+
+    .letter {
+      fill: oklch(0.26 0.016 264);
+    }
+
+    .small-letters {
+      stroke: oklch(0.67 0.021 263);
+      stroke-width: 4px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  /* ---------- Macbook: the lid opens ---------- */
+
+  .note-macbook-thumbnail {
+    .case {
+      fill: oklch(0.41 0.02 266);
+    }
+
+    .violet {
+      fill: oklch(0.53 0.197 288);
+    }
+
+    .pink {
+      fill: oklch(0.69 0.17 7);
+    }
+
+    .orange {
+      fill: oklch(0.82 0.136 68);
+    }
+
+    .base {
+      fill: oklch(0.84 0.012 265);
+    }
+
+    .notch {
+      fill: oklch(0.65 0.017 266);
+    }
+  }
+
+  /* ---------- Torii: the sun rises in its gate ---------- */
+
+  .note-torii-thumbnail {
+    .sun {
+      fill: oklch(0.9 0.084 77);
+    }
+
+    .gate {
+      fill: oklch(0.61 0.198 31);
+    }
+
+    .roof {
+      fill: oklch(0.45 0.13 29);
+    }
+  }
+
+  /* ---------- Queen on TV: chess as a series ---------- */
+
+  .note-queen-tv-thumbnail {
+    .antenna {
+      stroke: oklch(0.82 0.074 85);
+      stroke-width: 3.2px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .knobs {
+      stroke: oklch(0.89 0.077 84);
+      stroke-width: 4.4px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .set {
+      fill: oklch(0.57 0.104 50);
+    }
+
+    .screen {
+      fill: oklch(0.93 0.034 91);
+    }
+
+    .queen {
+      fill: oklch(0.54 0.093 164);
+    }
+  }
+
+  /* ---------- Enigma: a rotor clicks on by one notch ---------- */
+
+  .note-enigma-thumbnail {
+    .rotor {
+      fill: oklch(0.67 0.022 264);
+    }
+
+    .band {
+      fill: oklch(0.49 0.026 266);
+    }
+
+    .window {
+      fill: oklch(0.93 0.077 94);
+    }
+
+    .letter {
+      stroke: oklch(0.25 0.012 270);
+      stroke-width: 3px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  /* ---------- Circuit bulb: ideas that became computers ---------- */
+
+  .note-circuit-bulb-thumbnail {
+    .glass {
+      fill: oklch(0.88 0.142 88);
+    }
+
+    .circuit {
+      stroke: oklch(0.51 0.103 71);
+      stroke-width: 2.4px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nodes {
+      stroke: oklch(0.51 0.103 71);
+      stroke-width: 5.4px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .screw {
+      stroke: oklch(0.71 0.021 263);
+      stroke-width: 4px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  /* ---------- Briefcase: a first job ---------- */
+
+  .note-briefcase-thumbnail {
+    .sheet {
+      fill: oklch(0.96 0.011 90);
+    }
+
+    .case {
+      fill: oklch(0.58 0.101 54);
+    }
+
+    .flap {
+      fill: oklch(0.68 0.108 58);
+    }
+
+    .clasp {
+      fill: oklch(0.84 0.133 84);
+    }
+
+    .lines {
+      stroke: oklch(0.74 0.019 261);
+      stroke-width: 2.4px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  /* ---------- Inner voice: a bubble within a bubble ---------- */
+
+  .note-inner-voice-thumbnail {
+    .outer {
+      fill: oklch(0.59 0.15 289);
+    }
+
+    .inner {
+      fill: oklch(0.9 0.043 58);
+    }
+  }
+
+  /* ---------- Business card: a card on top of its back ---------- */
+
+  .note-business-card-thumbnail {
+    .blue {
+      fill: oklch(0.54 0.149 266);
+    }
+
+    .front {
+      fill: oklch(0.97 0.007 89);
+    }
+
+    .lines {
+      stroke: oklch(0.76 0.02 263);
+      stroke-width: 2.6px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-playing] .note-part {
+      animation: note-away-and-back var(--thumbnail-duration) backwards;
+      animation-delay: calc(var(--level) * var(--thumbnail-stagger));
+    }
+
+    /* The same day lights up on each device as it rises. */
+    [data-playing] .note-calendar-devices-thumbnail .marked {
+      animation: note-day-mark var(--thumbnail-duration) backwards;
+      animation-delay: calc(var(--level) * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .turkish-flag .waving {
+      visibility: visible;
+    }
+
+    [data-playing] .turkish-flag .still {
+      visibility: hidden;
+    }
+
+    [data-playing] .turkish-flag .strip {
+      animation: note-flag-wave var(--thumbnail-duration) var(--thumbnail-ease-away) backwards;
+      animation-delay: calc(var(--level) * 1.5 * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .turkish-flag .shade {
+      animation: note-flag-shade var(--thumbnail-duration) var(--thumbnail-ease-away) backwards;
+      animation-delay: calc(var(--level) * 1.5 * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .note-flags-thumbnail .israel {
+      animation: note-flag-grey calc(var(--thumbnail-duration) + 2 * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .note-blitz-thumbnail .queen {
+      animation: note-queen-lean calc(var(--thumbnail-duration) + 2 * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .note-footy-thumbnail .ball {
+      animation: note-ball-bounce calc(var(--thumbnail-duration) + 2 * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .note-footy-thumbnail .right .answer {
+      animation: note-answer-light calc(var(--thumbnail-duration) + 2 * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .note-ramadan-thumbnail .lantern {
+      animation: note-lantern-swing calc(var(--thumbnail-duration) + 2 * var(--thumbnail-stagger))
+        var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-ramadan-thumbnail :is(.glow, .halo) {
+      animation: note-lantern-light calc(var(--thumbnail-duration) + 2 * var(--thumbnail-stagger))
+        var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-cinema-seats-thumbnail .chair {
+      animation: note-chair-roll calc(var(--thumbnail-duration) * 1.6);
+    }
+
+    [data-playing] .note-map-pin-thumbnail .pin {
+      animation: note-pin-drop calc(var(--thumbnail-duration) * 1.3);
+    }
+
+    [data-playing] .note-code-rating-thumbnail .star {
+      animation: note-star-tilt calc(var(--thumbnail-duration) * 1.2) backwards;
+      animation-delay: calc(var(--level) * 2 * var(--thumbnail-stagger));
+    }
+
+    [data-playing] .note-sultan-thumbnail .plume {
+      animation: note-plume-sway calc(var(--thumbnail-duration) * 2) var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-calendar-subscribe-thumbnail .plus {
+      animation: note-plus-press calc(var(--thumbnail-duration) * 1.5);
+    }
+
+    [data-playing] .note-calendar-subscribe-thumbnail .added {
+      animation: note-day-added calc(var(--thumbnail-duration) * 1.5);
+    }
+
+    [data-playing] .note-calendar-events-thumbnail .pointer {
+      animation: note-pointer-click calc(var(--thumbnail-duration) * 1.7);
+    }
+
+    [data-playing] .note-calendar-events-thumbnail .violet {
+      animation: note-event-grow calc(var(--thumbnail-duration) * 1.7);
+    }
+
+    [data-playing] .note-ghost-thumbnail .ghost {
+      animation: note-ghost-float calc(var(--thumbnail-duration) * 2.2) var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-balloon-thumbnail .balloon {
+      animation: note-balloon-drift calc(var(--thumbnail-duration) * 2.4) var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-sailboat-thumbnail .boat {
+      animation: note-boat-pitch calc(var(--thumbnail-duration) * 2.2) var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-barbell-thumbnail .barbell {
+      animation: note-barbell-lift calc(var(--thumbnail-duration) * 2);
+    }
+
+    [data-playing] .note-barbell-thumbnail :is(.left, .right) {
+      animation: note-barbell-bend calc(var(--thumbnail-duration) * 2) var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-barbell-thumbnail .left {
+      --bend: -1;
+    }
+
+    [data-playing] .note-barbell-thumbnail .right {
+      --bend: 1;
+    }
+
+    [data-playing] .note-eye-chart-thumbnail .ghost-left {
+      animation: note-ghost-left calc(var(--thumbnail-duration) * 1.8) var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-eye-chart-thumbnail .ghost-right {
+      animation: note-ghost-right calc(var(--thumbnail-duration) * 1.8) var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-eye-chart-thumbnail .sharp {
+      animation: note-letter-fade calc(var(--thumbnail-duration) * 1.8) var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-macbook-thumbnail .lid {
+      animation: note-lid-open calc(var(--thumbnail-duration) * 1.6);
+    }
+
+    [data-playing] .note-torii-thumbnail .sun {
+      animation: note-sun-rise calc(var(--thumbnail-duration) * 2);
+    }
+
+    [data-playing] .note-queen-tv-thumbnail .queen {
+      animation: note-queen-grow calc(var(--thumbnail-duration) * 2);
+    }
+
+    [data-playing] .note-enigma-thumbnail .turning {
+      transform: translateY(var(--note-rotor-y));
+      animation: note-rotor-turn calc(var(--thumbnail-duration) * 1.8);
+    }
+
+    [data-playing] .note-screen-light-thumbnail .phone {
+      animation: note-phone-near calc(var(--thumbnail-duration) * 1.6);
+    }
+
+    [data-playing] .note-circuit-bulb-thumbnail .glass {
+      animation: note-bulb-dim calc(var(--thumbnail-duration) * 2) var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-briefcase-thumbnail .paper {
+      animation: note-paper-rise calc(var(--thumbnail-duration) * 1.4);
+    }
+
+    [data-playing] .note-inner-voice-thumbnail .inner {
+      animation: note-voice-breath calc(var(--thumbnail-duration) * 2) var(--thumbnail-ease-away);
+    }
+
+    [data-playing] .note-business-card-thumbnail .back {
+      animation: note-card-fan calc(var(--thumbnail-duration) * 1.6);
+    }
+  }
+}
+
+@keyframes note-away-and-back {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  30% {
+    opacity: var(--away-opacity);
+    transform: var(--away);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+@keyframes note-day-mark {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  30% {
+    transform: scale(1.35);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+/* A wave from the hoist, which stays still, to the free end, which moves the most. */
+@keyframes note-flag-wave {
+  26% {
+    transform: translateY(calc(var(--level) * -1.6px));
+  }
+  52% {
+    transform: translateY(calc(var(--level) * 0.3px));
+  }
+  76% {
+    transform: translateY(calc(var(--level) * -0.4px));
+  }
+}
+
+/* The side of the wave that turns away from the light. */
+@keyframes note-flag-shade {
+  26% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.28;
+  }
+  60% {
+    opacity: 0;
+  }
+}
+
+/* The blue fades to the grey of the same lightness, stays a moment, and comes back. */
+@keyframes note-flag-grey {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28%,
+  58% {
+    color: oklch(0.4 0 0);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+/* The queen leans to the king, waits a moment, and stands up again. */
+@keyframes note-queen-lean {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  32%,
+  46% {
+    transform: translateX(-0.8px) rotate(-7deg);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+/* One bounce: up, down onto the right answer, back to its place. */
+@keyframes note-ball-bounce {
+  from {
+    animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1);
+  }
+  28% {
+    transform: translateY(-5.5px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.75, 1);
+  }
+  52% {
+    transform: translateY(2.4px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+/* The answer lights up when the ball lands on it. */
+@keyframes note-answer-light {
+  0%,
+  46% {
+    fill: oklch(0.62 0.144 152);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  60% {
+    fill: oklch(0.76 0.19 150);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+@keyframes note-lantern-swing {
+  22% {
+    transform: rotate(-11deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+  76% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes note-lantern-light {
+  35%,
+  55% {
+    opacity: var(--lit);
+  }
+}
+
+@keyframes note-chair-roll {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  42% {
+    transform: translateX(4px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+/* The pin is pulled out, then stuck in again: it goes a little too deep and rises to its place. */
+@keyframes note-pin-drop {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  42% {
+    transform: translateY(-4.4px);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.6);
+  }
+  64% {
+    transform: scale(1.05, 0.9);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+/* One star after the other leans over, a little bigger, and settles. */
+@keyframes note-star-tilt {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  38% {
+    transform: scale(1.2) rotate(16deg);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+/* Only the feather moves, from the jewel that holds it. */
+@keyframes note-plume-sway {
+  28% {
+    transform: rotate(-16deg);
+  }
+  60% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes note-plus-press {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28% {
+    transform: scale(0.68);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+/* The day that the subscription adds takes the color of the plus. */
+@keyframes note-day-added {
+  0%,
+  22% {
+    fill: oklch(0.83 0.009 268);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  42%,
+  62% {
+    fill: oklch(0.66 0.182 261);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+}
+
+/* To the violet event, one click, and back. */
+@keyframes note-pointer-click {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  28% {
+    transform: translate(-6px, -4px);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  38% {
+    transform: translate(-6px, -4px) scale(0.84);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  50%,
+  58% {
+    transform: translate(-6px, -4px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+@keyframes note-event-grow {
+  0%,
+  36% {
+    transform: none;
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  54% {
+    transform: scale(1.24, 1.16);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+@keyframes note-ghost-float {
+  28% {
+    transform: translate(-1.6px, -3px) rotate(-4deg);
+  }
+  58% {
+    transform: translate(1.6px, -2.4px) rotate(4deg);
+  }
+}
+
+@keyframes note-balloon-drift {
+  30% {
+    transform: translate(-3px, -2.6px) rotate(-3deg);
+  }
+  65% {
+    transform: translate(2.4px, -1px) rotate(2.5deg);
+  }
+}
+
+/* The boat climbs a wave, then slides down its other side. */
+@keyframes note-boat-pitch {
+  30% {
+    transform: translateY(-3px) rotate(-6deg);
+  }
+  65% {
+    transform: translateY(1px) rotate(4deg);
+  }
+}
+
+/* Up with effort, a moment at the top, and down under control. */
+@keyframes note-barbell-lift {
+  from {
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  44%,
+  52% {
+    transform: translateY(-6px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+}
+
+/* The plates lag behind the hands: the ends hang on the way up, and rise a little on the way down. */
+@keyframes note-barbell-bend {
+  20% {
+    transform: rotate(calc(var(--bend) * 3.5deg));
+  }
+  48% {
+    transform: rotate(calc(var(--bend) * 1deg));
+  }
+  68% {
+    transform: rotate(calc(var(--bend) * -2deg));
+  }
+  84% {
+    transform: rotate(calc(var(--bend) * 1.5deg));
+  }
+}
+
+@keyframes note-ghost-left {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  35%,
+  50% {
+    opacity: 0.4;
+    transform: translate(-3px, -0.6px);
+  }
+}
+
+@keyframes note-ghost-right {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  35%,
+  50% {
+    opacity: 0.4;
+    transform: translate(3px, 0.6px);
+  }
+}
+
+@keyframes note-letter-fade {
+  35%,
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* The lid tips toward the keyboard: lower, and a little wider at the front. */
+@keyframes note-lid-open {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  40% {
+    transform: scale(1.05, 0.66);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+@keyframes note-sun-rise {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  40% {
+    transform: translateY(5.4px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+/* The queen comes forward in two steps. */
+@keyframes note-queen-grow {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  20%,
+  30% {
+    transform: scale(1.07);
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  50%,
+  62% {
+    transform: scale(1.14);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+/*
+ * One letter on, a short wait, and back. Animates a number instead of the transform itself: a moving
+ * transform gets a layer of its own that draws the letter half a pixel off, so it would jump at the end.
+ */
+@property --note-rotor-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes note-rotor-turn {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  38%,
+  52% {
+    --note-rotor-y: -20px;
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+@keyframes note-phone-near {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  40%,
+  50% {
+    transform: translateX(-6px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+@keyframes note-bulb-dim {
+  40%,
+  52% {
+    fill: oklch(0.66 0.11 77);
+  }
+}
+
+@keyframes note-paper-rise {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  42% {
+    transform: translateY(-6px);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}
+
+@keyframes note-voice-breath {
+  25% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(0.96);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes note-card-fan {
+  from {
+    animation-timing-function: var(--thumbnail-ease-away);
+  }
+  40% {
+    transform: rotate(-11deg);
+    animation-timing-function: var(--thumbnail-ease-back);
+  }
+}

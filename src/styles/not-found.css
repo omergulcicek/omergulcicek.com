@@ -1,0 +1,114 @@
+/*
+ * The cover of the page that does not exist. The missing page falls out of the row once and stays
+ * out; without motion it is already gone. A page lifts while its link below is pointed at.
+ */
+@layer components {
+  .not-found-cover {
+    background: oklch(0.155 0.004 260);
+
+    .page {
+      transform-box: fill-box;
+      transition: translate 250ms ease-out;
+    }
+
+    .sheet {
+      fill: oklch(0.235 0.004 260);
+      stroke: oklch(1 0 0 / 9%);
+    }
+
+    .line {
+      fill: none;
+      stroke: oklch(0.62 0.004 260);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    .faint {
+      stroke: oklch(0.42 0.004 260);
+    }
+
+    .blank {
+      fill: oklch(0.32 0.004 260);
+    }
+
+    .paper {
+      fill: oklch(0.93 0.004 90);
+    }
+
+    .green {
+      fill: oklch(0.6 0.15 150);
+    }
+
+    .teal {
+      fill: oklch(0.68 0.12 182);
+    }
+
+    .gold {
+      fill: oklch(0.8 0.13 88);
+    }
+
+    .blue {
+      fill: oklch(0.65 0.14 245);
+    }
+
+    .pink {
+      fill: oklch(0.65 0.19 0);
+    }
+
+    .gap {
+      fill: none;
+      stroke: oklch(0.45 0 0);
+      stroke-width: 1.25;
+      stroke-dasharray: 5 4;
+    }
+
+    .code {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 20px;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    [data-page="missing"] {
+      transform-origin: 12% 0;
+      transform: translateY(240px) rotate(16deg);
+      animation: missing-page 1.3s 0.8s backwards;
+    }
+  }
+
+  .not-found {
+    &:has(a[data-page="home"]:is(:hover, :focus-visible)) g[data-page="home"],
+    &:has(a[data-page="projects"]:is(:hover, :focus-visible)) g[data-page="projects"],
+    &:has(a[data-page="blog"]:is(:hover, :focus-visible)) g[data-page="blog"],
+    &:has(a[data-page="about"]:is(:hover, :focus-visible)) g[data-page="about"] {
+      translate: 0 -10px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page {
+        animation: none;
+        transition: none;
+      }
+    }
+  }
+}
+
+/* It comes loose at one corner, hangs for a moment and drops. */
+@keyframes missing-page {
+  0% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  35% {
+    transform: rotate(9deg);
+    animation-timing-function: ease-in-out;
+  }
+  50% {
+    transform: rotate(6deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+  }
+  100% {
+    transform: translateY(240px) rotate(16deg);
+  }
+}

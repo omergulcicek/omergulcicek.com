@@ -1,32 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { cn } from "cn"
 
+import { MAIN_CONTENT_ID } from "@/constants/site-nav.constants"
+import { SITE_PAGES } from "@/constants/site-pages.constants"
 import { pageHead } from "@/config/seo.config"
 
-import { PageHeader } from "@/components/shared/PageHeader"
-import { readingWidthClass } from "@/components/shared/surface.styles"
-import { CvPreview } from "@/features/experiences/components/CvPreview"
-import { ExperienceList } from "@/features/experiences/components/ExperienceList"
-import * as m from "@/paraglide/messages.js"
+import { AllExperiences } from "@/features/experiences/components/AllExperiences"
 
 export const Route = createFileRoute("/{-$lang}/experiences")({
-  head: () =>
-    pageHead({
-      path: "/experiences",
-      title: m.experiences_title(),
-      description: m.experiences_description()
-    }),
-  component: ExperiencesPage
+  head: () => pageHead(SITE_PAGES.experiences),
+  component: Experiences
 })
 
-function ExperiencesPage() {
+function Experiences() {
   return (
-    <div className={cn("flex flex-col gap-8", readingWidthClass)}>
-      <div className="flex flex-col gap-6">
-        <PageHeader title={m.experiences_title()} description={m.experiences_description()} />
-        <CvPreview />
-      </div>
-      <ExperienceList />
-    </div>
+    <main
+      id={MAIN_CONTENT_ID}
+      className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-20 px-4 py-12 sm:gap-24 sm:px-6 md:px-0"
+    >
+      <AllExperiences />
+    </main>
   )
 }
