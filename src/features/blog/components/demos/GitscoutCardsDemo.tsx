@@ -22,7 +22,6 @@ const OLD_BADGES = [
  */
 export function GitscoutCardsDemo({ locale }: { locale: Locale }) {
   const tiltRef = useCardTilt()
-  const chip = m.gitscout_gold({}, { locale })
   const figureClass = "gs-card-size flex flex-col items-center gap-3"
   const captionClass = "text-sm text-muted-foreground"
 
@@ -34,7 +33,7 @@ export function GitscoutCardsDemo({ locale }: { locale: Locale }) {
             <GitscoutCardFace
               locale={locale}
               variant="old"
-              chip={chip}
+              chip={m.gitscout_gold({}, { locale })}
               identity={
                 <>
                   <p className="text-xl leading-tight font-semibold">Ömer Gülçiçek</p>
@@ -71,7 +70,6 @@ export function GitscoutCardsDemo({ locale }: { locale: Locale }) {
               <GitscoutCardFace
                 locale={locale}
                 variant="new"
-                chip={chip}
                 identity={<GitscoutIdentity locale={locale} />}
                 footer={<GitscoutSignature locale={locale} />}
               />

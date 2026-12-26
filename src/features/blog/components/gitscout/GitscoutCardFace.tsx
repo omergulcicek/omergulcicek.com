@@ -9,7 +9,7 @@ type GitscoutCardFaceProps = {
   locale: Locale
   variant: "old" | "new" | "new-year"
   /** The label in the corner. */
-  chip: ReactNode
+  chip?: ReactNode
   /** The lines under the photo. */
   identity: ReactNode
   /** The line at the bottom. */
@@ -68,9 +68,11 @@ export function GitscoutCardFace({
             </span>
             <TurkishFlag />
           </div>
-          <span className="gs-card-chip inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase">
-            {chip}
-          </span>
+          {chip ? (
+            <span className="gs-card-chip inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase">
+              {chip}
+            </span>
+          ) : null}
         </div>
 
         <img

@@ -20,6 +20,7 @@ import { ButtonVariants } from "@/features/blog/components/mdx/ButtonVariants"
 import { CardFan } from "@/features/blog/components/mdx/CardFan"
 import { ChatGroup, ChatMessage, ChatSystem } from "@/features/blog/components/mdx/ChatGroup"
 import { CodeBlock } from "@/features/blog/components/mdx/CodeBlock"
+import { GitscoutFlow } from "@/features/blog/components/mdx/GitscoutFlow"
 import { Island } from "@/features/blog/components/mdx/Island"
 import { LineChart } from "@/features/blog/components/mdx/LineChart"
 import { Lineup } from "@/features/blog/components/mdx/Lineup"
@@ -93,6 +94,7 @@ export function getMdxComponents(locale: Locale, getImage: GetPostImage) {
     ChatMessage,
     ChatSystem,
     EqualColumns,
+    GitscoutFlow: () => <GitscoutFlow locale={locale} />,
     Icon: PostIcon,
     ImagesCarousel: (props: Omit<ComponentProps<typeof ImageStrip>, Bound>) => (
       <ImageStrip {...props} {...bound} />

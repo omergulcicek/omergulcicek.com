@@ -4,7 +4,7 @@ description: "Futbol kartı merakımı GitHub’a nasıl taşıdığım, Gitscou
 summary: "İlk gün 547 kart, sonra kullanıcıyı geri getirme derdi."
 tags: ["Proje","Performans"]
 published_at: "2026-12-02T16:38:51.844+00:00"
-updated_at: "2026-12-18T12:28:03.063773+00:00"
+updated_at: "2026-12-25T13:05:20.069124+00:00"
 featured_rank: null
 series: null
 series_order: null
@@ -14,7 +14,7 @@ project: "gitscout"
 
 **[Gitscout](https://gitscout.io)**, GitHub profilini oyuncu kartına çeviren açık kaynak projem. Kullanıcı adını yazıyorsun, kartın ve puanın çıkıyor. Fikri ise GitHub'dan değil, **futboldan** geldi.
 
-<CardFan alt="Gitscout'un özel kartlarından beşi: Cadılar Bayramı, Programcılar Günü, doğum günü, Cumhuriyet Bayramı ve Trabzonspor" images={["/blog/2026/11-30/gitscout-kart-cadilar-bayrami.webp", "/blog/2026/11-30/gitscout-kart-programcilar-gunu.webp", "/blog/2026/11-30/gitscout-kart-dogum-gunu.webp", "/blog/2026/11-30/gitscout-kart-cumhuriyet-bayrami.webp", "/blog/2026/11-30/gitscout-kart-trabzonspor.webp"]} />
+<GitscoutFlow />
 
 ## Fikir Nereden Çıktı?
 
@@ -40,7 +40,9 @@ Paylaşılan şey kart olunca **tasarımına da yeniden el attım.** *İki kart�
 
 En büyük problemi kısa sürede gördüm: **İnsanlar siteye giriyor, kartını oluşturuyor, çıkıyor ve bir daha gelmiyordu.** Sayfa loglarına bakınca çoğunun ana sayfa ile kendi kartı arasında gidip geldiğini, lig, kapışma ve ülke sayfalarına neredeyse kimsenin ulaşmadığını gördüm. Bu sayfaları menüye ve altbilgiye ekledim, ana sayfaya da her birine kapı açan bölümler koydum.
 
-Asıl soru, insanları nasıl geri getireceğimdi. İlk cevabım **özel kartlar** oldu. Kadınlar Günü, Programcılar Günü, Cumhuriyet Bayramı, Cadılar Bayramı ve yılbaşında ilgili kişilerin kartı kendiliğinden o güne bürünüyor. Paylaşıldığında göze çarpsın istedim; yazının başındaki deste de bunlardan.
+Asıl soru, insanları nasıl geri getireceğimdi. İlk cevabım **özel kartlar** oldu. Kadınlar Günü, Programcılar Günü, Cumhuriyet Bayramı, Cadılar Bayramı ve yılbaşında ilgili kişilerin kartı kendiliğinden o güne bürünüyor. Paylaşıldığında göze çarpsın istedim.
+
+<CardFan alt="Gitscout'un özel kartlarından beşi: Cadılar Bayramı, Programcılar Günü, doğum günü, Cumhuriyet Bayramı ve Trabzonspor" images={["/blog/2026/11-30/gitscout-kart-cadilar-bayrami.webp", "/blog/2026/11-30/gitscout-kart-programcilar-gunu.webp", "/blog/2026/11-30/gitscout-kart-dogum-gunu.webp", "/blog/2026/11-30/gitscout-kart-cumhuriyet-bayrami.webp", "/blog/2026/11-30/gitscout-kart-trabzonspor.webp"]} />
 
 İkincisi **[2026 özeti](https://gitscout.io/tr/season)**: Herkes yılını kendi kartıyla özetleyecek. Gitscout'u Kasım'ın sonunda yayına almam **güzel bir tesadüf** oldu. Yıllık özet doğal olarak Aralık'ta paylaşılıyor; yani proje daha birkaç haftalıkken insanlara yeniden paylaşacakları bir şey verebiliyorum. Bu da ilginin diri, Gitscout'un güncel kalmasını sağlıyor. Bunu her yıl tekrarlamayı hedefliyorum.
 
@@ -54,14 +56,16 @@ Bir başka sorun onaylı hesaplardı. İlk haftanın sonunda 1.600'e yakın kart
 
 Giriş sayfasını, hesabını onaylarsan nelerin açılacağını maddeler ve görsellerle anlatacak şekilde yeniden tasarladım; aynı maddeleri kartın açıldığı ana da koydum. Onaylı hesapların isminin yanına **mavi tik** geldi, özel kartlara **futbol takımlarını** ekledim. Hesabını onaylayan, takımının kartını profilinde kalıcı olarak kullanabiliyor.
 
-Lansman heyecanı geçince siteye gelenler azaldı ama gelenler daha istekliydi. Her dönem verilere bakıp bir eksik seçtim, çözümünü uygulayıp sonucunu izledim:
+Lansman heyecanı geçince siteye gelenler azaldı ama gelenler daha istekliydi. Her hafta verilere bakıp bir eksik seçtim, çözümünü uygulayıp sonucunu izledim. Bunlardan biri girişin kendisiydi: İnsanlar GitHub'ın izin ekranında, onaylayınca tanımadıkları bir adrese yönlendirileceklerini görüp vazgeçiyordu. Girişi doğrudan GitHub'a bağladım.
 
-- Kartını oluşturup hesap açanlar: **%4,4 → %13**
-- Profilini tamamen dolduranlar: **%7 → %17**
-- E-posta bildirimlerine izin verenler: **%7 → %17**
-- GitHub girişini tamamlayanlar: **%19 → %70**
+<EqualColumns>
 
-Girişteki sorun GitHub'ın izin ekranıydı: İnsanlar, onaylayınca tanımadıkları bir Supabase adresine yönlendirileceklerini görüp vazgeçiyordu. Girişi doğrudan GitHub'a bağladım, dönüş artık gitscout.io'ya oluyor.
+| | Önce | Şimdi |
+| :--- | :--- | :--- |
+| Giriş akışı | Gitscout → GitHub → Supabase → Gitscout | Gitscout → GitHub → Gitscout |
+| İzin ekranındaki adres | `…supabase.co` | `gitscout.io` |
+
+</EqualColumns>
 
 ## Kartı Sitenin Dışına Taşımak
 
@@ -79,7 +83,64 @@ Paylaşım bir kez görülüp kayboluyordu. Bu yüzden GitHub profiline eklenebi
 
 Asıl şaşırtan trafik oldu. 6 günde **787 bin istek** gelmişti, gerçek ziyaretçi ise haftada **720** kişiydi. Her yeni oyuncu iki dilde birer profil sayfası ve bir kart görseli demekti. GPTBot, Meta ve Amazon'un botları bu binlerce sayfayı tek tek tarıyor, neredeyse hiçbiri cache'ten karşılanmıyordu.
 
-Önizleme build'lerini kapattım, merge'leri belli günlere topladım. Google, Bing, yapay zekâ arama botları ve paylaşım önizlemeleri dışındaki botları engelledim. Profil sayfaları artık CDN'de bir ay kalıyor, yalnızca sahibi bir şey değiştirince yenileniyor; Ocak'tan itibaren kartlar da ayda bir güncellenecek. Etkisini ilk gün gördüm: Günlük maliyet **~$2,5'ten $0,38'e** indi, yani yaklaşık **%85**. Sunucu çağrıları **78 binden 12,7 bine**, origin trafiği **5,76 GB'tan 582 MB'a** düştü; firewall tek günde **55 bin** isteği kapıda durdurdu. **Bunları önden planlamamak benim hatamdı.** Hedefim, planın içindeki krediyle yetinmek.
+<BarChart
+  title="Siteyi en çok tarayan botlar"
+  description="Aralık'ın ilk haftasında gelen istek sayısı"
+  data={[
+    { label: "GoogleOther", value: 60, display: "60 bin" },
+    { label: "GPTBot", value: 56, display: "56 bin" },
+    { label: "Meta", value: 54, display: "54 bin" },
+    { label: "Amazonbot", value: 51, display: "51 bin" },
+    { label: "Googlebot", value: 25, display: "25 bin" },
+    { label: "AhrefsBot", value: 21, display: "21 bin" },
+    { label: "ClaudeBot", value: 15, display: "15 bin" }
+  ]}
+/>
+
+Önizleme build'lerini kapattım, merge'leri belli günlere topladım. Google, Bing, yapay zekâ arama botları ve paylaşım önizlemeleri dışındaki botları engelledim. Profil sayfaları artık CDN'de bir ay kalıyor, yalnızca sahibi bir şey değiştirince yenileniyor; Ocak'tan itibaren kartlar da ayda bir güncellenecek.
+
+Etkisini ilk gün gördüm:
+
+<EqualColumns>
+
+| Günlük | Önce | İlk gün |
+| :--- | ---: | ---: |
+| Maliyet | ~$2,5 | **$0,38** |
+| Sunucu çağrısı | 78 bin | **12,7 bin** |
+| Origin trafiği | 5,76 GB | **582 MB** |
+| Firewall'un engellediği istek | - | **55 bin** |
+
+</EqualColumns>
+
+**Bunları önden planlamamak benim hatamdı.** Hedefim, planın içindeki krediyle yetinmek.
+
+## İlk Ayın Sonunda
+
+Gitscout bir ayını doldurdu. En büyük değişim onaylanma oranında; dört haftada yaklaşık **5,6 katına** çıktı.
+
+<BarChart
+  title="Kartını oluşturup hesabını onaylayanlar"
+  description="Haftalık oran, 25 Kasım - 22 Aralık"
+  max={20}
+  data={[
+    { label: "1. hafta", value: 3.3, display: "%3,3" },
+    { label: "2. hafta", value: 10.8, display: "%10,8" },
+    { label: "3. hafta", value: 13.8, display: "%13,8" },
+    { label: "4. hafta", value: 18.7, display: "%18,7" }
+  ]}
+/>
+
+Kart oluşturanlar arasında, lansman haftasından 4. haftaya:
+
+- README rozetinin kodunu kopyalayan: **%0,8 → %5,7**
+- Kartını indiren: **%9,3 → %2,4**
+
+Hesabını onaylayanlar arasında:
+
+- Takım kartını açan: **%6 → %30**
+- E-posta bildirimine izin veren: **%13 → %26**
+
+Kart indirme ise düştü. 2027 ile birlikte kartlar yeni tasarımlarına geçecek, sitenin tasarımı da baştan yenilenecek. İndirmedeki düşüşü biraz da bu yeni tasarımla toparlamayı planlıyorum.
 
 ## Kendi Kartım: 78 → 80
 
@@ -87,6 +148,6 @@ Benim kartım 78 çıktı. Dürüst olmak gerekirse kendimi *84-85* gibi hayal e
 
 Gitscout'a gelen PR'ları review etmem, projeye gelen yıldızlar ve attığım commit'ler sayesinde puanım **80**'e yükseldi.
 
-2027'de bu eksiklerin daha çok üzerine gidip **puanımı yükseltmeyi** hedefliyorum. **Senin kartın kaç?**
+2027'de bu eksiklerin daha çok üzerine gidip **puanımı yükseltmeyi** hedefliyorum. **Senin kartın kaç?** [gitscout.io](https://gitscout.io)'ya beklerim. Projeyi seversen [GitHub'da](https://github.com/omergulcicek/gitscout) bir *star* bırakman beni çok mutlu eder.
 
 [^egress]: [Supabase: Manage Egress usage](https://supabase.com/docs/guides/platform/manage-your-usage/egress)

@@ -211,3 +211,43 @@
     zoom: 0.88;
   }
 }
+
+/* `<GitscoutFlow>` plays once on load: the username types, the card rises, then its features. */
+@media (prefers-reduced-motion: no-preference) {
+  .gs-flow-typed {
+    animation: gs-flow-type 1100ms steps(12, end) 300ms backwards;
+  }
+
+  .gs-flow-card {
+    animation: gs-flow-rise 500ms cubic-bezier(0.23, 1, 0.32, 1) 1600ms backwards;
+  }
+
+  .gs-flow-feature {
+    animation: gs-flow-rise 400ms cubic-bezier(0.23, 1, 0.32, 1) 2300ms backwards;
+  }
+
+  .gs-flow-feature:nth-child(2) {
+    animation-delay: 2450ms;
+  }
+
+  .gs-flow-feature:nth-child(3) {
+    animation-delay: 2600ms;
+  }
+}
+
+@keyframes gs-flow-type {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 12ch;
+  }
+}
+
+@keyframes gs-flow-rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
