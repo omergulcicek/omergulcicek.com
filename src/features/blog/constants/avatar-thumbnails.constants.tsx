@@ -2,9 +2,8 @@ import type { ReactNode } from "react"
 
 import { Portre } from "portre/react"
 
-import { PORTRE_ID } from "@/constants/portre.constants"
-
-const avatar = <Portre id={PORTRE_ID} size={48} popOut blink={false} reactions={false} />
+/** `brand` is the ghost of Portre itself. */
+const avatar = <Portre id="brand" size={48} popOut blink={false} reactions={false} />
 
 /**
  * Posts with a live avatar in place of a drawing, by slug. It is no svg drawing and has a
