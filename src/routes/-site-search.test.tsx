@@ -49,7 +49,7 @@ beforeEach(() => {
 describe("SiteSearch", () => {
   it("lists the pages first and opens the chosen one with Enter", async () => {
     const { user, input, history } = await openSearch()
-    expect(options()).toHaveLength(11)
+    expect(options()).toHaveLength(12)
 
     search(input, "deneyim")
     expect(options()[0]).toBe("Deneyimler")

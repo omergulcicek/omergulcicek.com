@@ -94,5 +94,12 @@ export const SITE_PAGES = {
     description: (locale) => m.meta_bookmarks_description({}, { locale }),
     label: (locale) => m.bookmarks_title({}, { locale }),
     type: "CollectionPage"
+  },
+  brand: {
+    path: "/brand",
+    title: (locale) => m.meta_brand_title({}, { locale }),
+    description: (locale) => m.meta_brand_description({}, { locale }),
+    label: (locale) => m.nav_brand({}, { locale }),
+    type: "WebPage"
   }
 } as const satisfies Record<string, SitePage>

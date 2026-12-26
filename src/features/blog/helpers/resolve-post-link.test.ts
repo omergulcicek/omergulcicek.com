@@ -48,6 +48,6 @@ it("turns the label of a tag into its slug", () => {
 })
 
 it("goes straight to the page that replaced a retired one", () => {
-  expect(resolve("/brand")).toBe("/about")
-  expect(resolve("/brand", "en")).toBe("/en/about")
+  expect(resolve("/services")).toBe("/about")
+  expect(resolve("/services", "en")).toBe("/en/about")
 })

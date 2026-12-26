@@ -9,8 +9,6 @@ it.each([
   ["/en/workspace", "/en/uses"],
   ["/stack/", "/uses"],
   ["/services?ref=x", "/about?ref=x"],
-  ["/brand", "/about"],
-  ["/en/brand", "/en/about"],
   ["/virastack", "https://virastack.com"],
   ["/en/virastack", "https://virastack.com"],
   ["/notlar", "/notes"],

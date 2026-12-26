@@ -65,6 +65,9 @@ importers:
       nitro:
         specifier: 3.0.261103-rc
         version: 3.0.261103-rc
+      portre:
+        specifier: ^1.0.2
+        version: 1.0.2(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -3903,6 +3906,17 @@ packages:
   pkg-up@3.1.0:
     resolution: {integrity: sha512-nDywThFk1i4BQK4twPQ6TA4RT8bDY96yeuCVBWL3ePARCiEKDRSrNGbFIgUJpLp+XeIR65v8ra7WuJOFUBtkMA==}
     engines: {node: '>=8'}
+
+  portre@1.0.2:
+    resolution: {integrity: sha512-f6si6EmKwK4/i3fSZb9l/lA3KlajHRcX4YDgG8/mA0hU8jbi+uv2g1mP7muQp+ZubVXXSo1SzynmNT9w/03LRA==}
+    peerDependencies:
+      react: '>=18'
+      vue: '>=3.5'
+    peerDependenciesMeta:
+      react:
+        optional: true
+      vue:
+        optional: true
 
   postcss-selector-parser@7.2.1:
     resolution: {integrity: sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==}
@@ -8637,6 +8651,10 @@ snapshots:
   pkg-up@3.1.0:
     dependencies:
       find-up: 3.0.0
+
+  portre@1.0.2(react@19.3.1):
+    optionalDependencies:
+      react: 19.3.1
 
   postcss-selector-parser@7.2.1:
     dependencies:

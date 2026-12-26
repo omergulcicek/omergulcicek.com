@@ -1,13 +1,8 @@
 import type { ReactNode } from "react"
 
-import { Link } from "@tanstack/react-router"
-
 import { MAIN_CONTENT_ID } from "@/constants/site-nav.constants"
-import { siteConfig } from "@/config/site.config"
 
-import avatar from "@/assets/avatar.svg"
-import { getLangParam } from "@/helpers/localized-url"
-
+import { SiteLogo } from "@/components/layout/SiteLogo"
 import { SiteNav } from "@/components/layout/SiteNav"
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher"
 import * as m from "@/paraglide/messages.js"
@@ -28,21 +23,7 @@ export function SiteHeader({ search }: SiteHeaderProps) {
       </a>
 
       <div className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-2 px-4 sm:px-6 md:px-0">
-        <Link
-          to="/{-$lang}"
-          params={{ lang: getLangParam() }}
-          activeOptions={{ exact: true }}
-          aria-label={m.nav_home_label({ name: siteConfig.name })}
-          className="shrink-0 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-        >
-          <img
-            src={avatar}
-            alt=""
-            width={28}
-            height={28}
-            className="size-7 rounded-md outline -outline-offset-1 outline-foreground/10"
-          />
-        </Link>
+        <SiteLogo />
         {/* The narrow gaps let the whole row fit on a 375px screen. */}
         <div className="flex min-w-0 items-center gap-3 sm:gap-6">
           <SiteNav />

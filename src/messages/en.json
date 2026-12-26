@@ -32,6 +32,7 @@
   "nav_blog": "Blog",
   "nav_notes": "Notes",
   "nav_about": "About",
+  "nav_brand": "Brand",
   "footer_local_time": "It's {time} in Sakarya, Türkiye",
   "footer_built_with": "Built with *ViraStack Start*.",
   "footer_links_label": "Site links",
@@ -419,8 +420,13 @@
   "meta_journey_description": "From university and Turkuaz, my first open-source project, to my first software job and ViraStack: the milestones in my work and life.",
   "meta_uses_title": "Uses: my hardware, tools and stack",
   "meta_uses_description": "MacBook Pro, Cursor, Claude Code, TypeScript and React. I list the hardware, tools and technologies I use every day, with short notes.",
+  "brand_description": "I drew the character in my logo with *Portre*. It lets you make your own avatar that blinks, follows the pointer and reacts to clicks. It is *free* and *open source*.",
+  "brand_try": "This one is live: *come closer*, *click*, *press and hold*.",
+  "brand_links_label": "Portre links",
   "meta_bookmarks_title": "Bookmarks: blogs, packages and sites",
   "meta_bookmarks_description": "I collect the blogs I follow, the packages I use and the sites I come back to, each with a line on what it is about.",
+  "meta_brand_title": "Brand: the character in the logo",
+  "meta_brand_description": "The character in the logo of this site, from head to toe. I drew it with Portre: it blinks, follows the pointer and reacts to clicks.",
   "meta_home_title": "Ömer Gülçiçek · Software Engineer",
   "person_job_title": "Software Engineer"
 }

@@ -32,6 +32,7 @@
   "nav_blog": "Blog",
   "nav_notes": "Notlar",
   "nav_about": "Hakkımda",
+  "nav_brand": "Marka",
   "footer_local_time": "Sakarya'da saat {time}",
   "footer_built_with": "*ViraStack Start* ile geliştirildi.",
   "footer_links_label": "Site bağlantıları",
@@ -391,8 +392,13 @@
   "meta_journey_description": "Üniversiteden ilk açık kaynak projem Turkuaz'a, ilk yazılım işimden ViraStack'e kadar işimde ve hayatımda öne çıkanları yıl yıl sıraladım.",
   "meta_uses_title": "Kullandıklarım: donanım ve araçlar",
   "meta_uses_description": "MacBook Pro, Cursor, Claude Code, TypeScript ve React. Her gün kullandığım donanımı, araçları ve teknolojileri kısa notlarla listeledim.",
+  "brand_description": "Logomdaki karakteri *Portre* ile çizdim. Portre'de göz kırpan, imleci izleyen ve tıklayınca tepki veren kendi avatarını oluşturuyorsun. *Ücretsiz* ve *açık kaynak*.",
+  "brand_try": "Bu karakter canlı: *yaklaş*, *tıkla*, *basılı tut*.",
+  "brand_links_label": "Portre bağlantıları",
   "meta_bookmarks_title": "Yer imleri: bloglar, paketler, siteler",
   "meta_bookmarks_description": "Takip ettiğim blogları, projelerimde kullandığım paketleri ve dönüp baktığım siteleri kısa açıklamalarıyla topladım.",
+  "meta_brand_title": "Marka: logodaki karakter",
+  "meta_brand_description": "Sitenin logosundaki karakterin tam boy hâli. Portre ile çizdim: göz kırpıyor, imleci izliyor ve tıklayınca tepki veriyor.",
   "meta_home_title": "Ömer Gülçiçek · Yazılım Mühendisi",
   "person_job_title": "Yazılım Mühendisi"
 }

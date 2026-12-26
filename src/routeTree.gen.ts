@@ -22,6 +22,7 @@ import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/i
 import { Route as Char123LangChar125AboutRouteImport } from './routes/{-$lang}/about'
 import { Route as Char123LangChar125BlogRouteImport } from './routes/{-$lang}/blog'
 import { Route as Char123LangChar125BookmarksRouteImport } from './routes/{-$lang}/bookmarks'
+import { Route as Char123LangChar125BrandRouteImport } from './routes/{-$lang}/brand'
 import { Route as Char123LangChar125ExperiencesRouteImport } from './routes/{-$lang}/experiences'
 import { Route as Char123LangChar125FilmsRouteImport } from './routes/{-$lang}/films'
 import { Route as Char123LangChar125JourneyRouteImport } from './routes/{-$lang}/journey'
@@ -100,6 +101,11 @@ const Char123LangChar125BookmarksRoute =
     path: '/bookmarks',
     getParentRoute: () => Char123LangChar125Route,
   } as any)
+const Char123LangChar125BrandRoute = Char123LangChar125BrandRouteImport.update({
+  id: '/brand',
+  path: '/brand',
+  getParentRoute: () => Char123LangChar125Route,
+} as any)
 const Char123LangChar125ExperiencesRoute =
   Char123LangChar125ExperiencesRouteImport.update({
     id: '/experiences',
@@ -177,6 +183,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/blog': typeof Char123LangChar125BlogRoute
   '/{-$lang}/bookmarks': typeof Char123LangChar125BookmarksRoute
+  '/{-$lang}/brand': typeof Char123LangChar125BrandRoute
   '/{-$lang}/experiences': typeof Char123LangChar125ExperiencesRoute
   '/{-$lang}/films': typeof Char123LangChar125FilmsRoute
   '/{-$lang}/journey': typeof Char123LangChar125JourneyRoute
@@ -202,6 +209,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/blog': typeof Char123LangChar125BlogRoute
   '/{-$lang}/bookmarks': typeof Char123LangChar125BookmarksRoute
+  '/{-$lang}/brand': typeof Char123LangChar125BrandRoute
   '/{-$lang}/experiences': typeof Char123LangChar125ExperiencesRoute
   '/{-$lang}/films': typeof Char123LangChar125FilmsRoute
   '/{-$lang}/journey': typeof Char123LangChar125JourneyRoute
@@ -229,6 +237,7 @@ export interface FileRoutesById {
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/blog': typeof Char123LangChar125BlogRoute
   '/{-$lang}/bookmarks': typeof Char123LangChar125BookmarksRoute
+  '/{-$lang}/brand': typeof Char123LangChar125BrandRoute
   '/{-$lang}/experiences': typeof Char123LangChar125ExperiencesRoute
   '/{-$lang}/films': typeof Char123LangChar125FilmsRoute
   '/{-$lang}/journey': typeof Char123LangChar125JourneyRoute
@@ -257,6 +266,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/about'
     | '/{-$lang}/blog'
     | '/{-$lang}/bookmarks'
+    | '/{-$lang}/brand'
     | '/{-$lang}/experiences'
     | '/{-$lang}/films'
     | '/{-$lang}/journey'
@@ -282,6 +292,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/about'
     | '/{-$lang}/blog'
     | '/{-$lang}/bookmarks'
+    | '/{-$lang}/brand'
     | '/{-$lang}/experiences'
     | '/{-$lang}/films'
     | '/{-$lang}/journey'
@@ -308,6 +319,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/about'
     | '/{-$lang}/blog'
     | '/{-$lang}/bookmarks'
+    | '/{-$lang}/brand'
     | '/{-$lang}/experiences'
     | '/{-$lang}/films'
     | '/{-$lang}/journey'
@@ -427,6 +439,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125BookmarksRouteImport
       parentRoute: typeof Char123LangChar125Route
     }
+    '/{-$lang}/brand': {
+      id: '/{-$lang}/brand'
+      path: '/brand'
+      fullPath: '/{-$lang}/brand'
+      preLoaderRoute: typeof Char123LangChar125BrandRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
     '/{-$lang}/experiences': {
       id: '/{-$lang}/experiences'
       path: '/experiences'
@@ -511,6 +530,7 @@ interface Char123LangChar125RouteChildren {
   Char123LangChar125AboutRoute: typeof Char123LangChar125AboutRoute
   Char123LangChar125BlogRoute: typeof Char123LangChar125BlogRoute
   Char123LangChar125BookmarksRoute: typeof Char123LangChar125BookmarksRoute
+  Char123LangChar125BrandRoute: typeof Char123LangChar125BrandRoute
   Char123LangChar125ExperiencesRoute: typeof Char123LangChar125ExperiencesRoute
   Char123LangChar125FilmsRoute: typeof Char123LangChar125FilmsRoute
   Char123LangChar125JourneyRoute: typeof Char123LangChar125JourneyRoute
@@ -529,6 +549,7 @@ const Char123LangChar125RouteChildren: Char123LangChar125RouteChildren = {
   Char123LangChar125AboutRoute: Char123LangChar125AboutRoute,
   Char123LangChar125BlogRoute: Char123LangChar125BlogRoute,
   Char123LangChar125BookmarksRoute: Char123LangChar125BookmarksRoute,
+  Char123LangChar125BrandRoute: Char123LangChar125BrandRoute,
   Char123LangChar125ExperiencesRoute: Char123LangChar125ExperiencesRoute,
   Char123LangChar125FilmsRoute: Char123LangChar125FilmsRoute,
   Char123LangChar125JourneyRoute: Char123LangChar125JourneyRoute,

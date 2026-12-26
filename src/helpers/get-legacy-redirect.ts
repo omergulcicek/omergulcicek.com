@@ -3,8 +3,7 @@ export const MOVED_PATHS: Readonly<Partial<Record<string, string>>> = {
   "/setup": "/uses",
   "/workspace": "/uses",
   "/stack": "/uses",
-  "/services": "/about",
-  "/brand": "/about"
+  "/services": "/about"
 }
 
 /**
