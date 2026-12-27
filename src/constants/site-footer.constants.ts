@@ -1,6 +1,7 @@
 import type { LinkProps } from "@tanstack/react-router"
 
 import { FEED_PATHS, LLMS_TXT_PATH } from "@/constants/site-files.constants"
+import { siteConfig } from "@/config/site.config"
 
 import * as m from "@/paraglide/messages.js"
 import { localizeHref } from "@/paraglide/runtime.js"
@@ -45,7 +46,7 @@ export const getSiteFooterGroups = (): SiteFooterGroup[] => [
       { id: "llms", href: LLMS_TXT_PATH, label: "llms.txt" },
       {
         id: "source",
-        href: "https://github.com/omergulcicek/omergulcicek.com",
+        href: siteConfig.links.repo,
         label: m.footer_source_code(),
         external: true
       }

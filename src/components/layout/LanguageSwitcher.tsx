@@ -1,7 +1,9 @@
 import { useLocation } from "@tanstack/react-router"
+import { LanguagesIcon } from "lucide-react"
 
 import { alternateLocaleHref } from "@/helpers/localized-url"
 
+import { headerButtonClass } from "@/components/layout/header-button.styles"
 import * as m from "@/paraglide/messages.js"
 
 /**
@@ -19,9 +21,9 @@ export function LanguageSwitcher() {
       lang={locale}
       // In the language of the target page, for the people who look for it.
       aria-label={m.language_switch_label({}, { locale })}
-      // The `after` box widens the touch area without moving the text off the column's edge.
-      className="relative shrink-0 rounded-sm py-1 font-mono text-mono-sm text-muted-foreground transition-colors duration-150 ease-out outline-none after:absolute after:top-1/2 after:left-1/2 after:size-10 after:-translate-1/2 hover:text-foreground focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className={headerButtonClass}
     >
+      <LanguagesIcon aria-hidden className="hidden size-4 sm:block" />
       {locale.toUpperCase()}
     </a>
   )

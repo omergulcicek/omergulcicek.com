@@ -129,6 +129,8 @@
   --color-brand-github: oklch(0.21 0.002 17);
   --color-brand-linkedin: oklch(0.51 0.16 255);
 
+  /* The star of the count in the header, as in Gitscout. */
+  --color-github-star: oklch(0.85 0.17 90);
   /* A star that is given; dark enough for the light button. */
   --color-star: oklch(0.72 0.17 70);
   /* The letters of a tier list, in the colors such lists usually have. */

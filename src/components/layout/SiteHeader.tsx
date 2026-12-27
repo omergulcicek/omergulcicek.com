@@ -2,9 +2,10 @@ import type { ReactNode } from "react"
 
 import { MAIN_CONTENT_ID } from "@/constants/site-nav.constants"
 
+import { GithubStarButton } from "@/components/layout/GithubStarButton"
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher"
 import { SiteLogo } from "@/components/layout/SiteLogo"
 import { SiteNav } from "@/components/layout/SiteNav"
-import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher"
 import * as m from "@/paraglide/messages.js"
 
 type SiteHeaderProps = {
@@ -25,10 +26,14 @@ export function SiteHeader({ search }: SiteHeaderProps) {
       <div className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between gap-2 px-4 sm:px-6 md:px-0">
         <SiteLogo />
         {/* The narrow gaps let the whole row fit on a 375px screen. */}
-        <div className="flex min-w-0 items-center gap-3 sm:gap-6">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-4">
           <SiteNav />
-          {search}
-          <LanguageSwitcher />
+          {/* The last button is as wide as its text on the column's edge. */}
+          <div className="-mr-1.5 flex items-center sm:-mr-2 sm:gap-1">
+            <GithubStarButton />
+            <LanguageSwitcher />
+            {search}
+          </div>
         </div>
       </div>
 

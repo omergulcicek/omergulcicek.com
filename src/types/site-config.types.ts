@@ -11,6 +11,8 @@ export type SiteConfig = {
     github: string
     linkedin: string
     npm: string
+    /** The code of this site. */
+    repo: string
     x: string
   }
 }

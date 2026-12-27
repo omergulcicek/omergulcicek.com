@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useState } from "react"
 import { ScriptOnce } from "@tanstack/react-router"
 import { SearchIcon } from "lucide-react"
 
+import { headerButtonClass } from "@/components/layout/header-button.styles"
 import * as m from "@/paraglide/messages.js"
 
 const loadPanel = () => import("@/routes/-SiteSearchPanel")
@@ -42,18 +43,17 @@ export function SiteSearch() {
         aria-keyshortcuts="Meta+K Control+K"
         onPointerEnter={() => void loadPanel()}
         onClick={() => setOpen(true)}
-        // The `after` box widens the touch area, as on the language link beside it.
-        className="relative shrink-0 rounded-sm py-1 text-muted-foreground transition-colors duration-150 ease-out outline-none after:absolute after:top-1/2 after:left-1/2 after:size-10 after:-translate-1/2 hover:text-foreground focus-visible:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className={headerButtonClass}
       >
-        <SearchIcon aria-hidden className="size-4 sm:hidden" />
-        <span aria-hidden className="hidden items-baseline gap-1.5 text-sm sm:flex">
-          {m.search_hint()}
-          {/* `aria-keyshortcuts` says the same. Only for devices that are likely to have the keys. */}
-          <kbd className="hidden font-mono text-xs opacity-80 [@media(hover:hover)]:inline">
-            <span className="[[data-keyboard=pc]_&]:hidden">⌘K</span>
-            <span className="hidden [[data-keyboard=pc]_&]:inline">Ctrl K</span>
-          </kbd>
-        </span>
+        <SearchIcon aria-hidden className="size-4" />
+        {/* `aria-keyshortcuts` says the same. Only for devices that are likely to have the keys. */}
+        <kbd
+          aria-hidden
+          className="hidden font-mono text-xs opacity-80 sm:[@media(hover:hover)]:inline"
+        >
+          <span className="[[data-keyboard=pc]_&]:hidden">⌘K</span>
+          <span className="hidden [[data-keyboard=pc]_&]:inline">Ctrl K</span>
+        </kbd>
       </button>
       {open && (
         <Suspense fallback={null}>

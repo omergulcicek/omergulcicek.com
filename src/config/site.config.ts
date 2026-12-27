@@ -14,6 +14,7 @@ export const siteConfig: SiteConfig = {
     github: "https://github.com/omergulcicek",
     linkedin: "https://linkedin.com/in/omergulcicek",
     npm: "https://www.npmjs.com/~omergulcicek",
+    repo: "https://github.com/omergulcicek/omergulcicek.com",
     x: "https://x.com/omergulcicek"
   }
 }
