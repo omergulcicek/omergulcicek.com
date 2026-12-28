@@ -1,9 +1,9 @@
 /**
- * The character of the header (`PORTRE_ID`), its head above the background as there. Only the Apple
- * icon fills its square, since iOS cuts the corners itself. Browsers keep favicons for a long time:
- * raise the version whenever the image changes.
+ * The logo of the header on its blue tile. Only the Apple icon fills its square, since iOS cuts the
+ * corners itself. Browsers keep favicons for a long time: raise the version whenever the image
+ * changes.
  */
-const VERSION = 4
+const VERSION = 5
 
 export const ICONS = {
   ico: `/favicon.ico?v=${VERSION}`,

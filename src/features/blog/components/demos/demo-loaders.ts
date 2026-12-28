@@ -16,6 +16,7 @@ export const DEMO_LOADERS: Record<DemoName, () => Promise<Demo>> = {
   "corner-shape": async () => (await loadCssDemos()).CornerShapeDemo,
   "gitscout-cards": async () =>
     (await import("@/features/blog/components/demos/GitscoutCardsDemo")).GitscoutCardsDemo,
+  "logo-story": async () => (await import("@/components/shared/LogoStory")).LogoStory,
   mask: async () => (await import("@/features/blog/components/demos/MaskDemo")).MaskDemo,
   password: async () =>
     (await import("@/features/blog/components/demos/PasswordDemo")).PasswordDemo,

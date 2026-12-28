@@ -1,0 +1,306 @@
+/*
+ * The logo: four curly brackets that make a rose, the corners of a viewfinder and a dot.
+ * It keeps its colors in both themes, as the icons on a phone's home screen do.
+ */
+@layer components {
+  .logo-mark,
+  .logo-story,
+  .logo-pattern {
+    /* `--brand` of the light theme. The rest are made to go with it. */
+    --logo-ground: oklch(0.52 0.19 258);
+    --logo-petal: oklch(1 0 0);
+    --logo-corner: oklch(0.8 0.11 256);
+    --logo-dot: oklch(0.68 0.21 27);
+  }
+
+  .logo-ground {
+    fill: var(--logo-ground);
+  }
+
+  .logo-petal,
+  .logo-corner {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .logo-petal {
+    stroke: var(--logo-petal);
+    stroke-width: 14;
+  }
+
+  .logo-corner {
+    stroke: var(--logo-corner);
+    stroke-width: 8.5;
+  }
+
+  .logo-dot {
+    fill: var(--logo-dot);
+  }
+
+  /* ---------- One part at a time ---------- */
+
+  .logo-mark[data-part] :is(.logo-petal, .logo-corner, .logo-dot) {
+    opacity: 0.25;
+  }
+
+  .logo-mark:is([data-part="code"], [data-part="rose"]) .logo-petal-side,
+  .logo-mark[data-part="rose"] .logo-petal-turned,
+  .logo-mark[data-part="frame"] .logo-corner,
+  .logo-mark[data-part="dot"] .logo-dot {
+    opacity: 1;
+  }
+
+  /* ---------- In the header: the frame opens, and closes on the rose again ---------- */
+
+  .logo-link :is(.logo-corner, .logo-dot) {
+    /* A little past its place and back, as a lens that finds its focus. */
+    transition: transform 350ms cubic-bezier(0.34, 1.7, 0.5, 1);
+  }
+
+  @media (hover: hover) {
+    .logo-link:hover .logo-corner {
+      transform: translate(17px, -17px);
+    }
+
+    .logo-link:hover .logo-dot {
+      transform: scale(1.18);
+    }
+  }
+
+  .logo-link:focus-visible .logo-corner {
+    transform: translate(17px, -17px);
+  }
+
+  .logo-link:active .logo-corner {
+    transform: none;
+    transition-duration: 120ms;
+  }
+
+  /* ---------- Beside its post: the same, once ---------- */
+
+  .post-thumbnail[data-playing] .logo-corner {
+    animation: logo-focus var(--thumbnail-duration) var(--thumbnail-ease-back);
+  }
+
+  /* ---------- The story: the parts come together, one after the other ---------- */
+
+  .logo-story {
+    --story: 14s;
+
+    background: var(--logo-ground);
+    color: var(--logo-petal);
+
+    .logo-shape {
+      animation: logo-story-end var(--story) linear infinite;
+    }
+
+    .logo-dot {
+      animation: logo-story-dot var(--story) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+    }
+
+    .logo-petal-side path {
+      stroke-dasharray: 1 2;
+      animation: logo-story-draw var(--story) cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    .logo-petal-turned {
+      animation: logo-story-turn var(--story) cubic-bezier(0.65, 0, 0.25, 1) infinite;
+    }
+
+    .logo-corner {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: logo-story-frame var(--story) cubic-bezier(0.45, 0, 0.2, 1) infinite;
+    }
+
+    .logo-story-step {
+      opacity: 0;
+      animation: logo-story-step var(--story) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+
+      /* Where each part starts to move, as a share of the story. */
+      &:nth-child(1) {
+        animation-delay: calc(var(--story) * 0.02);
+      }
+
+      &:nth-child(2) {
+        animation-delay: calc(var(--story) * 0.17);
+      }
+
+      &:nth-child(3) {
+        animation-delay: calc(var(--story) * 0.34);
+      }
+
+      &:nth-child(4) {
+        animation-delay: calc(var(--story) * 0.52);
+      }
+    }
+
+    .logo-story-name {
+      animation: logo-story-name var(--story) cubic-bezier(0.23, 1, 0.32, 1) infinite;
+    }
+
+    &[data-paused="true"] * {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-link *,
+    .post-thumbnail .logo-corner,
+    .logo-story * {
+      transition: none;
+      animation: none !important;
+    }
+
+    .logo-story .logo-petal-side path {
+      stroke-dasharray: none;
+    }
+  }
+}
+
+@keyframes logo-focus {
+  40% {
+    transform: translate(17px, -17px);
+  }
+}
+
+@keyframes logo-story-end {
+  0%,
+  95% {
+    opacity: 1;
+  }
+
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes logo-story-dot {
+  0%,
+  1% {
+    transform: scale(0);
+  }
+
+  /* Alone on the stage it is a little larger. */
+  6%,
+  13% {
+    transform: scale(1.35);
+  }
+
+  18%,
+  65% {
+    transform: scale(1);
+  }
+
+  67% {
+    transform: scale(1.18);
+  }
+
+  71%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes logo-story-draw {
+  0%,
+  16% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  16.4% {
+    opacity: 1;
+  }
+
+  24%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes logo-story-turn {
+  0%,
+  33% {
+    transform: rotate(-90deg);
+    opacity: 0;
+  }
+
+  33.1% {
+    opacity: 1;
+  }
+
+  42%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes logo-story-frame {
+  0%,
+  51% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  55%,
+  57% {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* The viewfinder looks for its focus, and finds it. */
+  61%,
+  63% {
+    transform: translate(20px, -20px);
+  }
+
+  66%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes logo-story-step {
+  0% {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  3%,
+  13% {
+    opacity: 1;
+    transform: none;
+  }
+
+  15%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes logo-story-name {
+  0%,
+  74% {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  78%,
+  95% {
+    opacity: 1;
+    transform: none;
+  }
+
+  98%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}

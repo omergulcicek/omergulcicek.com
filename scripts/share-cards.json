@@ -2,831 +2,836 @@
   "en": {
     "title": "",
     "description": "",
-    "hash": "afb3403a4cf9"
+    "hash": "0d37446b12fb"
   },
   "en/about": {
     "title": "About",
     "description": "I'm a software engineer living in Sakarya, Turkey. I build web products, design systems and open-source projects.",
-    "hash": "db4c082f081b"
+    "hash": "17bcd173472a"
   },
   "en/blog": {
     "title": "Blog",
     "description": "This is where I write about what I learn with React, CSS, and AI, and the decisions I make while building my own projects.",
-    "hash": "8295928047da"
+    "hash": "63c883c47973"
   },
   "en/blog/building-a-frontend-ecosystem": {
     "title": "ViraStack: Building a Frontend Ecosystem",
     "description": "From Turkuaz CSS to seven open-source products.",
-    "hash": "8679a1d89373"
+    "hash": "3355d0ddecbf"
   },
   "en/blog/button-hierarchy-design-systems": {
     "title": "Button Hierarchy: What Design Systems Recommend",
     "description": "Where nine design systems agree and where they split.",
-    "hash": "3c663b54bdc8"
+    "hash": "268c43b112f0"
   },
   "en/blog/design-token-architecture": {
     "title": "Design Token Architecture: Layers, Naming and Themes",
     "description": "Recoloring a whole site by changing one variable.",
-    "hash": "fe5e3afc8681"
+    "hash": "f40ecdeef29f"
   },
   "en/blog/documentation-for-machines-llms-txt": {
     "title": "Documentation for Machines: llms.txt",
     "description": "A Markdown file that tells agents how to read a site.",
-    "hash": "4b1911a1e1dd"
+    "hash": "1699c1c18dc5"
   },
   "en/blog/from-scattered-ui-to-design-system": {
     "title": "From a scattered UI to a design system: the story of five admin panels",
     "description": "Tokens, shared components and one primary per page.",
-    "hash": "a1ce6558fee4"
+    "hash": "6d746c48797e"
   },
   "en/blog/gitscout-github-profile-player-cards": {
     "title": "Gitscout: Turning GitHub Profiles into Player Cards",
     "description": "547 cards on day one, then a 503 on every site I host.",
-    "hash": "5684fe328daa"
+    "hash": "9959aeb42324"
   },
   "en/blog/personal-site-v11": {
     "title": "The 11th Version of My Site: A Side Menu, Two Languages and a New Mark",
     "description": "The old menu had run out of room for new pages.",
-    "hash": "3945970750d4"
+    "hash": "dc2c971bd0d1"
   },
   "en/blog/portre-live-avatar": {
     "title": "Portre: Create Your Own Live Avatar",
     "description": "Make an avatar that blinks and follows your pointer.",
-    "hash": "9bd0ed0983b4"
+    "hash": "d6cc6f466e9d"
   },
   "en/blog/react-doctor-findings-are-hypotheses": {
     "title": "React Doctor scored my site 52: every finding is a hypothesis",
     "description": "Why I left almost half the findings unfixed.",
-    "hash": "f889f99b9486"
+    "hash": "ad975e73a4ae"
   },
   "en/blog/react-state-management-architecture": {
     "title": "React State Management Architecture: Start With the Kind of State",
     "description": "React's own tools first, libraries last.",
-    "hash": "ddc4c45d17c2"
+    "hash": "5cd2cd4af5ff"
   },
   "en/blog/ship-first-or-build-foundations-first": {
     "title": "Ship First or Build Foundations First? A Phased E-Commerce Example",
     "description": "Screens can wait, but the data model can't.",
-    "hash": "7929cd5898ab"
+    "hash": "3fa76cf36e64"
   },
   "en/blog/state-of-js-2026-frontend-highlights": {
     "title": "State of JS 2026: Frontend highlights",
     "description": "Next.js: top meta-framework in usage, last in satisfaction.",
-    "hash": "532b74c07010"
+    "hash": "0a88666dec55"
   },
   "en/blog/tanstack-start-resolving-the-tanstack-start-injected-head-scripts-error": {
     "title": "TanStack Start: Resolving the tanstack-start-injected-head-scripts Error",
     "description": "My root cause: a blurred server/client boundary.",
-    "hash": "4e68f27fecc2"
+    "hash": "90145ddf1fa8"
   },
   "en/blog/virastack-academy-free-frontend-guides": {
     "title": "ViraStack Academy: Free Guides for Frontend Developers",
     "description": "What to learn, in what order, and from which sources.",
-    "hash": "ec38db585089"
+    "hash": "131eeec1e30d"
   },
   "en/blog/virastack-ai-architecture-rules-for-agents": {
     "title": "ViraStack AI: Architecture Rules for Claude Code, Cursor and AGENTS.md",
     "description": "Stop explaining your project's rules in every request.",
-    "hash": "b93aca3b267f"
+    "hash": "ee0d834f4b9a"
   },
   "en/blog/virastack-mask-react-hook-form-input-masks": {
     "title": "ViraStack Mask: Input Masks for React Hook Form",
     "description": "Users see the formatted value; the form keeps the raw one.",
-    "hash": "6d9ae89ffa46"
+    "hash": "adf559c557e1"
   },
   "en/blog/virastack-new-logo": {
     "title": "ViraStack's New Logo",
     "description": "From a glass shape to a V that stays sharp when small.",
-    "hash": "6d80cf4ecb13"
+    "hash": "92f232cbc443"
   },
   "en/blog/virastack-password-accessible-password-hook": {
     "title": "ViraStack Password: An Accessible Password Hook for React",
     "description": "Visibility, strength and confirmation in one hook.",
-    "hash": "fd7ca4bee3b6"
+    "hash": "9e03ec1aca23"
   },
   "en/blog/virastack-start-nextjs-tanstack-start-cli": {
     "title": "ViraStack Start: A CLI for Next.js and TanStack Start Projects",
     "description": "Folder structure, packages and agent rules in one command.",
-    "hash": "f2aec30bdf53"
+    "hash": "b0df421b0077"
   },
   "en/blog/what-is-ui-sdk": {
     "title": "What Is UI SDK? Behaviors, Not Components, for Agents",
     "description": "Interfaces can differ, but the behavior stays the same.",
-    "hash": "58d914ac80f7"
+    "hash": "65090e559169"
   },
   "en/blog/when-to-write-an-agent-skill": {
     "title": "When to write a skill: stop explaining the same thing to your agent",
     "description": "Facts go in CLAUDE.md, procedures go in a skill.",
-    "hash": "0b9de37acef3"
+    "hash": "8b3bafd5343d"
   },
   "en/bookmarks": {
     "title": "Bookmarks",
     "description": "Blogs I follow, packages I use and sites I come back to.",
-    "hash": "e83ec56b23df"
+    "hash": "94879d8a81a5"
   },
   "en/brand": {
     "title": "Brand",
-    "description": "I drew the character in my logo with Portre. It lets you make your own avatar that blinks, follows the pointer and reacts to clicks. It is free and open source.",
-    "hash": "5cfb5d319487"
+    "description": "A rose made of four curly brackets: my surname, the code I write and my love of photography in one logo.",
+    "hash": "9008340949ff"
   },
   "en/experiences": {
     "title": "Experience",
     "description": "The companies I've worked for, what I did there and the results I could measure.",
-    "hash": "da1c82924cd2"
+    "hash": "05ea9e552c0f"
   },
   "en/films": {
     "title": "Films and series",
     "description": "Films, series and YouTube videos I love.",
-    "hash": "b450f3f54e31"
+    "hash": "77431263e575"
   },
   "en/journey": {
     "title": "Journey",
     "description": "The milestones in my work and life, year by year.",
-    "hash": "7bf0e9da6c3b"
+    "hash": "fa797a19e767"
   },
   "en/library": {
     "title": "Library",
     "description": "Ottoman history, Islam and Sufism fill more than half of these shelves.",
-    "hash": "5d67eb29323d"
+    "hash": "bd21bc202236"
   },
   "en/notes": {
     "title": "Notes",
     "description": "This is where I write, in Turkish, about films, books and current events, and look back on my goals at the end of the year.",
-    "hash": "32717db9c4fe"
+    "hash": "c4a9e744f13c"
   },
   "en/projects": {
     "title": "Projects",
     "description": "This is where I keep the open-source or free products and tools I build.",
-    "hash": "b22cc626c0d7"
+    "hash": "d31a886049ab"
   },
   "en/uses": {
     "title": "Uses",
     "description": "The desk I sit at every day, the tools I use and the technologies I pick for my projects.",
-    "hash": "b2b44cb05d6e"
+    "hash": "489eb65d5984"
   },
   "tr": {
     "title": "",
     "description": "",
-    "hash": "564fc2561f77"
+    "hash": "d6bd5f7dc69e"
   },
   "tr/about": {
     "title": "Hakkımda",
     "description": "Sakarya'da yaşayan bir yazılım mühendisiyim. Web ürünleri, tasarım sistemleri ve açık kaynak projeler geliştiriyorum.",
-    "hash": "2688be513c59"
+    "hash": "7eafd21b0ddd"
   },
   "tr/blog": {
     "title": "Blog",
     "description": "React, CSS ve yapay zekâ üzerine öğrendiklerimi ve kendi projelerimi geliştirirken verdiğim kararları burada yazıyorum.",
-    "hash": "daea1ece1c39"
+    "hash": "ae57ce0e1fa1"
   },
   "tr/blog/2022-css-istatistikleri": {
     "title": "2022 CSS İstatistikleri",
     "description": "En çok kullanılan class yine active, px açık ara önde.",
-    "hash": "393a3bf2a74b"
+    "hash": "4ad2dad4fe1f"
   },
   "tr/blog/2025-yilinda-frontend-developer-olmak": {
     "title": "2025 Yılında Frontend Developer Olmak",
     "description": "Önerdiğim araçlar ve yapay zekâyı kullanma biçimim.",
-    "hash": "c638ec739b34"
+    "hash": "396b57fc3472"
   },
   "tr/blog/2026-icin-react-ve-yapay-zeka-stacki": {
     "title": "2026 için React ve Yapay Zekâ Stack'i",
     "description": "Builder.io çevirisi, kendi araç tercihlerimle birlikte.",
-    "hash": "4758dee0652f"
+    "hash": "78a793042248"
   },
   "tr/blog/2026da-hayatimiza-girecek-yeni-css-ozellikleri": {
     "title": "2026'da Hayatımıza Girecek Yeni CSS Özellikleri",
     "description": "corner-shape'ten sibling-index()'e altı özellik.",
-    "hash": "540bcfd2c33b"
+    "hash": "4c690425726c"
   },
   "tr/blog/barrel-file": {
     "title": "Barrel File: index.ts Dosyası Gerekli mi?",
     "description": "Eskiden öneriyordum, ölçümleri okuyunca vazgeçtim.",
-    "hash": "ace157e6299d"
+    "hash": "769693d1ecf9"
   },
   "tr/blog/bind-fonksiyonu": {
     "title": "Bind() Fonksiyonu",
     "description": "React'te onClick fonksiyonları neden this'e bağlanır?",
-    "hash": "51a97844b4dd"
+    "hash": "a211a76a367d"
   },
   "tr/blog/box-shadowa-guclu-alternatif-drop-shadow": {
     "title": "Box Shadow'a Güçlü Alternatif: Drop Shadow",
     "description": "Gölgeyi kutu yerine görünen şekle vermek.",
-    "hash": "02bce48b12f7"
+    "hash": "5b554fe3c9d3"
   },
   "tr/blog/buton-hiyerarsisi": {
     "title": "Buton Hiyerarşisi: Tasarım Sistemleri Ne Öneriyor?",
     "description": "Çoğu sistem aynı kuralda birleşiyor: tek primary buton.",
-    "hash": "125a3a47f461"
+    "hash": "478321431cec"
   },
   "tr/blog/canonical-ve-yonlendirme": {
     "title": "Canonical ve Yönlendirme: Lighthouse'ın Görmediği SEO Hatası",
     "description": "Puan 100'dü ama canonical başka adrese gidiyordu.",
-    "hash": "5fb90e4e8e59"
+    "hash": "75bb013a85fe"
   },
   "tr/blog/change-title": {
     "title": "Başlık Değiştirme",
     "description": "Sekmeden ayrılınca geçen süreyi başlıkta gösteren sayaç.",
-    "hash": "bdb3e478fff5"
+    "hash": "bb3d6bc3c414"
   },
   "tr/blog/claude-code-calisma-seklimi-olctum": {
     "title": "Claude Code ile Çalışma Şeklimi Ölçtüm",
     "description": "Kararı çoğunlukla ben veriyorum, düzelteceğim iki şey var.",
-    "hash": "216f0c0dfb2b"
+    "hash": "aeac2b56edfb"
   },
   "tr/blog/css-attr-icin-yeni-yetkinlikler": {
     "title": "CSS attr() İçin Yeni Yetkinlikler",
     "description": "data-* değerlerini sayı, renk ve uzunluk olarak kullanmak.",
-    "hash": "98fbfc3f204e"
+    "hash": "3d31a91e911b"
   },
   "tr/blog/css-container-sorgulari": {
     "title": "CSS Container Sorguları",
     "description": "Aynı kartın farklı genişlikteki alanlara uyum sağlaması.",
-    "hash": "ad8bbd0353d8"
+    "hash": "35c6a830c8b4"
   },
   "tr/blog/css-framework-anket-sonuclari": {
     "title": "CSS Framework Anket Sonuçları",
     "description": "69 yanıtta Bootstrap'ın en çok anılan artısı grid.",
-    "hash": "f4d0c6f1f67d"
+    "hash": "08bfb31f291e"
   },
   "tr/blog/css-mantiksal-ozellikler": {
     "title": "CSS Mantıksal Özellikler",
     "description": "Sağ ve sol yerine yazım yönüne göre start ve end.",
-    "hash": "76833ca1396e"
+    "hash": "a09ede909e04"
   },
   "tr/blog/css-object-view-box": {
     "title": "CSS Object View Box",
     "description": "Resmi sarmalayıcı element olmadan, CSS ile kırpmak.",
-    "hash": "a680bff270e9"
+    "hash": "6469e266b1a5"
   },
   "tr/blog/csste-min-max-ve-clamp-fonksiyonlari": {
     "title": "CSS'te Min, Max ve Clamp Fonksiyonları",
     "description": "Genişlik ve font boyutunu tek satırda sınırlamak.",
-    "hash": "9661db57e24f"
+    "hash": "74b3f47d2890"
   },
   "tr/blog/daginik-arayuzden-tasarim-sistemine": {
     "title": "Dağınık Arayüzden Tasarım Sistemine: Beş Panelin Hikâyesi",
     "description": "Önce analiz, sonra token'lar ve ortak bileşenler.",
-    "hash": "4a5c8dd83ac8"
+    "hash": "f3df5819628b"
   },
   "tr/blog/design-token-mimarisi": {
     "title": "Design Token Mimarisi: Katmanlar, İsimlendirme ve Temalar",
     "description": "Bileşene dokunmadan bütün sitenin rengini değiştirmek.",
-    "hash": "7f0f00c4331b"
+    "hash": "f0beb3f889ef"
   },
   "tr/blog/devtools-ile-javascript-debug": {
     "title": "DevTools ile JavaScript Debug",
     "description": "3 + 7 neden 37 çıkıyor, breakpoint ile bulmak.",
-    "hash": "9b56c4a987b9"
+    "hash": "a0997ff25311"
   },
   "tr/blog/erisilebilirlik-genelgesi-wcag-2-2": {
     "title": "Erişilebilirlik Genelgesi: Frontend için WCAG 2.2 Rehberi",
     "description": "Kimleri kapsıyor, ne istiyor, nasıl test edilir?",
-    "hash": "cc980ee6f5af"
+    "hash": "446a5da52dcf"
   },
   "tr/blog/feature-driven-proje-yapisi": {
     "title": "Feature-Driven Proje Yapısı",
     "description": "Birlikte değişen kodu aynı klasörde tutmak.",
-    "hash": "10aba24997bb"
+    "hash": "d3f8edc0e26e"
   },
   "tr/blog/focus-ve-focus-within-farki": {
     "title": "Focus ve Focus-Within Farkı",
     "description": "Biri elementin kendisini, diğeri kapsayıcısını seçer.",
-    "hash": "f974ee943a0e"
+    "hash": "988d241169b7"
   },
   "tr/blog/frontend-calisma-ortamim-cursor-eklentiler": {
     "title": "Frontend Çalışma Ortamım: Cursor, Eklentiler ve Daha Fazlası",
     "description": "Donanımdan klasör yapısına, 2025'te kullandığım düzen.",
-    "hash": "b38fbd8a03aa"
+    "hash": "b95ed9f1b136"
   },
   "tr/blog/frontend-ekosistemi-insa-etmek": {
     "title": "ViraStack: Frontend Ekosistemi",
     "description": "Turkuaz CSS'ten yedi açık kaynak ürüne uzanan yol.",
-    "hash": "f15341dbf1d3"
+    "hash": "34ff8591779f"
   },
   "tr/blog/frontendin-parlayan-yildizi-shadcn-ui-ile-tanisin": {
     "title": "Frontend'in Parlayan Yıldızı: shadcn/ui ile Tanışın",
     "description": "Projeye kopyalanıp özelleştirilen React bileşenleri.",
-    "hash": "59affb503f5d"
+    "hash": "b4fceb5407f0"
   },
   "tr/blog/gatsbyden-nextjse-gecis": {
     "title": "Gatsby'den Next.js'e Geçiş",
     "description": "Sitemin v7 sürümü ve Tailwind CSS ile ilk deneyimim.",
-    "hash": "b4cf5c0d20e2"
+    "hash": "5ddb824e92cd"
   },
   "tr/blog/gitscout": {
     "title": "Gitscout: Kart Merakımdan Doğan Proje",
     "description": "İlk gün 547 kart, sonra kullanıcıyı geri getirme derdi.",
-    "hash": "90682f3e736a"
+    "hash": "e0d59e947a43"
   },
   "tr/blog/gitstats": {
     "title": "GitStats",
     "description": "GitHub katkılarını konsolda yüzdelik tabloya dökmek.",
-    "hash": "c6431e511233"
+    "hash": "de5af6de03ab"
   },
   "tr/blog/gitstats-v2-github-api": {
     "title": "GitStats v2 - GitHub API",
     "description": "Repo katkılarını artık REST API'den çekiyorum.",
-    "hash": "b03756b254cb"
+    "hash": "1d687c545aa2"
   },
   "tr/blog/google-fontlari-daha-hizli-yuklemek": {
     "title": "Google Fontları Daha Hızlı Yüklemek",
     "description": "preconnect, fontu kendin barındırmak ve font-display.",
-    "hash": "685da822a3a5"
+    "hash": "499d6a7ff3d5"
   },
   "tr/blog/google-fonts-turkce-karakterler": {
     "title": "Google Fonts ve Türkçe: latin-ext Neden 85 KB?",
     "description": "Altı karakterlik bir subset aynı işi 3 KB ile görüyor.",
-    "hash": "01cdf5f7e07d"
+    "hash": "ec05e70b924a"
   },
   "tr/blog/grid-template-areas-ile-layout-olusturmak": {
     "title": "Grid Template Areas ile Layout Oluşturmak",
     "description": "Alanlara isim verip yerlerini yalnızca CSS ile değiştirmek.",
-    "hash": "bb2610e498ce"
+    "hash": "1d5e3998702a"
   },
   "tr/blog/javascript-selectorlerinin-calisma-hizlari": {
     "title": "JavaScript Selectorlerinin Çalışma Hızları",
     "description": "En hızlısı getElementById, scope daraltmak da önemli.",
-    "hash": "a452dbeb834a"
+    "hash": "2746b6c9ae05"
   },
   "tr/blog/jquery-ile-css-important": {
     "title": "jQuery ile CSS important",
     "description": "!important içeren stili cssText ile ezmek.",
-    "hash": "07bde0b71c75"
+    "hash": "708fee71b75c"
   },
   "tr/blog/jsx-nedir": {
     "title": "JSX Nedir?",
     "description": "React elementi üreten, HTML'e benzeyen syntax.",
-    "hash": "5c848affcb18"
+    "hash": "d27f87f4d965"
   },
   "tr/blog/kisisel-site-denetimi": {
     "title": "Kişisel Site Denetimi: Ölçerek Düzelttiklerim",
     "description": "Lighthouse'un çoğunu göstermediği hataları ölçüp düzelttim.",
-    "hash": "4a521a8ad24b"
+    "hash": "8d55834bdd49"
   },
   "tr/blog/kisisel-site-v11": {
     "title": "Sitemin 11. Sürümü: Sol Menü, İki Dil ve Yeni Bir Simge",
     "description": "Header'a sığmayan sayfalara yer açan yenileme.",
-    "hash": "34845f4528bd"
+    "hash": "c1db6e23d122"
   },
   "tr/blog/linkleri-yeni-sekmede-acmak": {
     "title": "Linkleri Yeni Sekmede Açmak",
     "description": "noopener noreferrer eklemenin güvenlik gerekçesi.",
-    "hash": "db1f9c75c659"
+    "hash": "809eec2326ce"
   },
   "tr/blog/logolari-css-ile-hizalama": {
     "title": "Logoları CSS ile Hizalama",
     "description": "Farklı boyutlardaki logolar için object-fit ve flex.",
-    "hash": "500cf7ebc70a"
+    "hash": "50fe19b2e2b0"
   },
   "tr/blog/makineler-icin-dokumantasyon-llms-txt": {
     "title": "Makineler İçin Dokümantasyon: llms.txt",
     "description": "Yapay zekâ ajanlarına siteyi Markdown ile tanıtmak.",
-    "hash": "6199480958b6"
+    "hash": "d465b5c18bdc"
   },
   "tr/blog/mjml-ile-responsive-mail-template": {
     "title": "MJML ile Responsive Mail Template",
     "description": "Table ve inline CSS yazmadan e-posta kodlamak.",
-    "hash": "92dac579e328"
+    "hash": "e9d92828db73"
   },
   "tr/blog/nextjs-15-ile-tasarim-ve-mimari-yenilemesi": {
     "title": "Next.js 15 ile Tasarım ve Mimari Yenilemesi",
     "description": "Container layout, zengin ana sayfa ve site içi arama.",
-    "hash": "b2906b964a0b"
+    "hash": "ddd74172b848"
   },
   "tr/blog/nextjs-16-turbopack-cache-components-ve-yeni-mimari-donemi": {
     "title": "Next.js 16: Turbopack, Cache Components ve Yeni Mimari Dönemi",
     "description": "Turbopack varsayılan, önbellek geliştiricinin kontrolünde.",
-    "hash": "0afdd8de2930"
+    "hash": "a0b84ac16315"
   },
   "tr/blog/nextjs-ve-shadcn-ui-ile-site-yenilemesi": {
     "title": "Next.js ve shadcn/ui ile Site Yenilemesi",
     "description": "2024 sürümüyle gelen filtreler, yer imleri ve yol haritası.",
-    "hash": "9fd8226e1128"
+    "hash": "02d612e2254f"
   },
   "tr/blog/nextjsten-tanstack-ve-supabasee-gecis": {
     "title": "Next.js'ten TanStack ve Supabase'e Geçiş",
     "description": "Genel düzen aynı kaldı, framework ve veri kaynağı değişti.",
-    "hash": "61300af2d4a6"
+    "hash": "d296c1d93e7f"
   },
   "tr/blog/once-cikti-mi-once-temel-mi": {
     "title": "Önce Çıktı mı, Önce Temel mi? Fazlara Bölünmüş Bir E-Ticaret Örneği",
     "description": "Ekranlar sonraya kalabilir ama veri modeli kalmamalı.",
-    "hash": "4e1654ed6c1c"
+    "hash": "b49426ce99ce"
   },
   "tr/blog/photopea-com": {
     "title": "Photopea.com",
     "description": "Photoshop kurulu olmayan bilgisayarda PSD açmak.",
-    "hash": "764423a3609c"
+    "hash": "79063cfe5e3c"
   },
   "tr/blog/portre": {
     "title": "Portre: Canlı Avatarını Oluştur",
     "description": "Göz kırpan, imleci izleyen avatarını oluştur, sitene ekle.",
-    "hash": "8503381426f8"
+    "hash": "5b862a52eeb8"
   },
   "tr/blog/position-sticky": {
     "title": "Position: Sticky",
     "description": "Scroll sırasında menüyü verilen top değerinde sabitlemek.",
-    "hash": "d24d6f94eca7"
+    "hash": "b9126af0cc70"
   },
   "tr/blog/react-19-ile-gelen-yenilik-use-optimistic-hook-kullanimi": {
     "title": "React 19 ile Gelen Yenilik: useOptimistic Hook Kullanımı",
     "description": "Sunucu yanıtını beklemeden sonucu ekranda göstermek.",
-    "hash": "da7332494660"
+    "hash": "038a48af19e1"
   },
   "tr/blog/react-componentini-npm-paketi-yapmak": {
     "title": "React Componentini NPM Paketi Yapmak",
     "description": "Yuvarlak bir progress bar'ı npm'de yayınlama adımları.",
-    "hash": "d1fd78607c12"
+    "hash": "16e71c609159"
   },
   "tr/blog/react-doctor-bulgulari": {
     "title": "React Doctor Sitemi 52 Puanla Kritik Buldu: Bulgu Bir Hipotezdir",
     "description": "13 sorunun 7'sini düzelttim, 6'sını gerekçesiyle bıraktım.",
-    "hash": "53267d3e8d1f"
+    "hash": "acccbb8afa7f"
   },
   "tr/blog/react-hook-form-icin-akilli-mask-ve-dogrulama": {
     "title": "React Hook Form İçin Akıllı Mask ve Doğrulama",
     "description": "ViraStack Mask'ın eski sürümü, kurulumu ve kullanımı.",
-    "hash": "f4ac34670300"
+    "hash": "2242ab969f24"
   },
   "tr/blog/react-parola-inputlari-icin-goster-gizle-hooku": {
     "title": "React Parola Inputları İçin Göster/Gizle Hooku",
     "description": "Paketin eski sürümü, bugünkü adıyla @virastack/password.",
-    "hash": "1513ac6cff18"
+    "hash": "5ac4136ca191"
   },
   "tr/blog/react-state-yonetim-mimarisi": {
     "title": "React State Yönetim Mimarisi",
     "description": "Önce state'in türünü belirle, kütüphaneyi en son seç.",
-    "hash": "7b50dacf1e69"
+    "hash": "2f2bb85de1d2"
   },
   "tr/blog/react-virtualization-buyuk-verilerin-ekranda-verimli-gosterimi": {
     "title": "React Virtualization: Büyük Verilerin Ekranda Verimli Gösterimi",
     "description": "Yalnızca görünen öğeleri render eden üç paket.",
-    "hash": "ca4acc282ff6"
+    "hash": "ee323824ff45"
   },
   "tr/blog/reading-time-paketi": {
     "title": "Reading Time Paketi",
     "description": "Okuma süresini saniye, dakika ya da saat olarak hesaplar.",
-    "hash": "0369794fba55"
+    "hash": "f92f9dd92dac"
   },
   "tr/blog/renk-kontrastini-hesaplama": {
     "title": "Renk Kontrastını Hesaplama",
     "description": "Arka plana göre siyah ya da beyaz yazı seçmek.",
-    "hash": "a6510209f9b1"
+    "hash": "d303c58364d8"
   },
   "tr/blog/resimlerde-srcset-kullanimi": {
     "title": "Resimlerde srcset Kullanımı",
     "description": "Tarayıcının ekrana uygun en küçük resmi seçmesi için.",
-    "hash": "27070f377dbb"
+    "hash": "55caf7b90898"
   },
   "tr/blog/resimleri-gorunurse-yuklemek": {
     "title": "Resimleri Görünürse Yüklemek",
     "description": "İki küçük JavaScript fonksiyonuyla lazy loading.",
-    "hash": "bfe934b9a628"
+    "hash": "6d8891d89f9f"
   },
   "tr/blog/skill-ne-zaman-yazilir": {
     "title": "Ajana Aynı Şeyi Tekrar Anlatma: Skill Ne Zaman Yazılır?",
     "description": "Bilgi CLAUDE.md'ye, tekrar eden süreç skill'e.",
-    "hash": "54424e553dba"
+    "hash": "cbd0ebb2d37a"
   },
   "tr/blog/state-of-js-2026": {
     "title": "State of JS 2026: Frontend'de Öne Çıkanlar",
     "description": "Next.js en çok kullanılan ama en az sevilen meta-framework.",
-    "hash": "7bda84d8ac17"
+    "hash": "a3a9a73113da"
   },
   "tr/blog/styled-component-ile-dinamik-css-yazmak": {
     "title": "Styled Component ile Dinamik CSS Yazmak",
     "description": "API'den gelen stilleri, CSS ezmeden butona uygulamak.",
-    "hash": "f34c2960856b"
+    "hash": "fc6e25d4d63a"
   },
   "tr/blog/tailwind-css-v4": {
     "title": "Tailwind CSS v4",
     "description": "Yeni motor, Vite entegrasyonu ve OKLCH renk paleti.",
-    "hash": "3fecf076c96f"
+    "hash": "2f0dfab1a63f"
   },
   "tr/blog/tanstack-router-ve-query-birlikte-kullanmak": {
     "title": "TanStack Router ve Query'yi Birlikte Kullanmak",
     "description": "Fetch loader'da başlar, veri component'te Query'den okunur.",
-    "hash": "ca0d9d1ac1b4"
+    "hash": "01985cc400e7"
   },
   "tr/blog/tanstack-start-injected-head-scripts-hatasi-cozumu": {
     "title": "TanStack Start: tanstack-start-injected-head-scripts Hatası ve Çözümü",
     "description": "Kök neden, server ile client kodunun birbirine karışması.",
-    "hash": "14cfcb300c39"
+    "hash": "21f2699e326c"
   },
   "tr/blog/tanstack-start-vs-nextjs": {
     "title": "TanStack Start mı, Next.js mi? 2026 Karşılaştırması",
     "description": "Net kazanan yok, kendi projelerimde seçimim TanStack Start.",
-    "hash": "1a528d6cd8ea"
+    "hash": "d4f23c1ec675"
   },
   "tr/blog/turkuaz-css": {
     "title": "Turkuaz CSS",
     "description": "Türkçe sınıf adları da olan bir CSS framework'ü.",
-    "hash": "9a94cdea5aa1"
+    "hash": "6b9d5a7b95f7"
   },
   "tr/blog/ui-sdk-nedir": {
     "title": "UI SDK Nedir? Ajanlar İçin Bileşen Değil, Davranış",
     "description": "Ajanların arayüzü hem kurması hem de kullanması için.",
-    "hash": "e8d5bea96da0"
+    "hash": "b05f3444b7a8"
   },
   "tr/blog/virastack-academy": {
     "title": "ViraStack Academy: Frontend için Ücretsiz Rehberler",
     "description": "Neyi hangi sırayla ve hangi kaynaktan öğrenmeli?",
-    "hash": "40c8f2897782"
+    "hash": "36130d6549bb"
   },
   "tr/blog/virastack-address": {
     "title": "ViraStack Address: Türkiye Adresleri için React Hook'u",
     "description": "İl, ilçe ve mahalle seçilir, posta kodu kendiliğinden gelir.",
-    "hash": "08a9bd6790df"
+    "hash": "2fce7c83fef1"
   },
   "tr/blog/virastack-ai": {
     "title": "ViraStack AI: Claude Code, Cursor ve AGENTS.md için Mimari Kurallar",
     "description": "Proje kurallarını asistana her seferinde anlatmamak için.",
-    "hash": "d49c647e77c7"
+    "hash": "fde9fcb34ff5"
   },
   "tr/blog/virastack-mask": {
     "title": "ViraStack Mask: React Hook Form için Input Maskeleme",
     "description": "Kullanıcı formatlı değeri görür, form ham değeri tutar.",
-    "hash": "aea714f09a97"
+    "hash": "67eb9f6e21f3"
   },
   "tr/blog/virastack-password": {
     "title": "ViraStack Password: React için Erişilebilir Parola Hook'u",
     "description": "Göster/gizle, parola gücü ve parola tekrarı tek bir hook'ta.",
-    "hash": "d678ff509e4f"
+    "hash": "e1f82d66452a"
   },
   "tr/blog/virastack-start": {
     "title": "ViraStack Start (CLI): Next.js ve TanStack Start Şablonları",
     "description": "Klasör yapısı, paketler ve agent kuralları tek komutta.",
-    "hash": "3448e4ba288c"
+    "hash": "0372d284f4a4"
   },
   "tr/blog/virastack-yeni-logo": {
     "title": "ViraStack'in Yeni Logosu",
     "description": "Cam efektli şekilden küçük boyutta da okunan bir V'ye.",
-    "hash": "25e717df87b0"
+    "hash": "ceafc9164510"
   },
   "tr/blog/yapay-zeka-caginda-frontend-bitti-mi": {
     "title": "Yapay Zekâ Çağında Frontend Bitti mi?",
     "description": "Meslek ölmedi, kabuk değiştiriyor.",
-    "hash": "da6b8b41327d"
+    "hash": "b61d437a3aa7"
   },
   "tr/blog/yapay-zekanin-sorunlari": {
     "title": "Yapay Zekânın Sorunları",
     "description": "Addy Osmani'nin yazısı ve kendi deneyimlerim.",
-    "hash": "aa868f0a3b3c"
+    "hash": "abb066e9b86b"
+  },
+  "tr/blog/yeni-logom": {
+    "title": "Yeni Logom: Parantezden Açan Gül",
+    "description": "Soyadım, kod ve fotoğraf aynı logoda.",
+    "hash": "47a1595433e3"
   },
   "tr/blog/yerellestirme-ceviri-degildir": {
     "title": "Yerelleştirme Çeviri Değildir: Türkçe Arayüzde Yapılan Hatalar",
     "description": "Ekler, İ/ı, çoğul ve tarih biçimleri nerede bozuluyor?",
-    "hash": "2e0cb7c700b8"
+    "hash": "f130ae716321"
   },
   "tr/blog/zustand-ve-react-context": {
     "title": "Zustand ve React Context",
     "description": "Her store'un global olması gerekmiyor.",
-    "hash": "b4decf8c0336"
+    "hash": "b68993aea62c"
   },
   "tr/bookmarks": {
     "title": "Yer imleri",
     "description": "Takip ettiğim bloglar, kullandığım paketler ve dönüp baktığım siteler.",
-    "hash": "5fa0c186d260"
+    "hash": "8ee7f17a0b29"
   },
   "tr/brand": {
     "title": "Marka",
-    "description": "Logomdaki karakteri Portre ile çizdim. Portre'de göz kırpan, imleci izleyen ve tıklayınca tepki veren kendi avatarını oluşturuyorsun. Ücretsiz ve açık kaynak.",
-    "hash": "ebaf5d3788e4"
+    "description": "Dört süslü parantezden açan bir gül: soyadım, yazdığım kod ve fotoğraf merakım tek logoda.",
+    "hash": "0f72b135cf37"
   },
   "tr/experiences": {
     "title": "Deneyimler",
     "description": "Çalıştığım firmalar, yaptığım işler ve ölçebildiğim sonuçlar.",
-    "hash": "cf56098d6b8f"
+    "hash": "8fa2bb4f0cd8"
   },
   "tr/films": {
     "title": "Film ve diziler",
     "description": "Sevdiğim filmler, diziler ve YouTube videoları.",
-    "hash": "04e501ed49a1"
+    "hash": "8a5ee7fc0ece"
   },
   "tr/journey": {
     "title": "Yolculuk",
     "description": "Yıllara göre işimde ve hayatımda öne çıkanlar.",
-    "hash": "624f017e7b3a"
+    "hash": "fa485161c1c4"
   },
   "tr/library": {
     "title": "Kitaplık",
     "description": "Rafların yarısından fazlasını Osmanlı tarihi, İslam ve tasavvuf dolduruyor.",
-    "hash": "94e131f4c3b7"
+    "hash": "564eb104c7be"
   },
   "tr/notes": {
     "title": "Notlar",
     "description": "İzlediğim filmleri, okuduğum kitapları ve gündeme dair düşündüklerimi burada yazıyor, yıl sonlarında hedeflerime dönüp bakıyorum.",
-    "hash": "52f2e25a5c34"
+    "hash": "4473e4d470d1"
   },
   "tr/notes/2018-yili-hedeflerim": {
     "title": "2018 Yılı Hedeflerim",
     "description": "React, Türkçe dokümanlar ve Turkuaz CSS v1.0.0.",
-    "hash": "131d74a7e326"
+    "hash": "159c03fa555b"
   },
   "tr/notes/2019-degerlendirmesi": {
     "title": "2019 Değerlendirmesi",
     "description": "Yüzme, satranç, askerlik ve düzelmeyen uyku düzeni.",
-    "hash": "e7e483c67707"
+    "hash": "c51ce3c1bc54"
   },
   "tr/notes/2020-degerlendirmesi": {
     "title": "2020 Değerlendirmesi",
     "description": "Pandemi, biten okul, yeni iş ve satrançta 1293 elo.",
-    "hash": "95422a976b3f"
+    "hash": "74d07b3f0c72"
   },
   "tr/notes/2021-degerlendirmesi": {
     "title": "2021 Değerlendirmesi",
     "description": "Biten borçlar, göz ameliyatı ve projelere verilen ara.",
-    "hash": "b0166afe2b61"
+    "hash": "503e7c2a9b91"
   },
   "tr/notes/2021-hedeflerim": {
     "title": "2021 Hedeflerim",
     "description": "Düzenli iş, ehliyet, 1500 elo ve göz ameliyatı.",
-    "hash": "0b236b1fc6ba"
+    "hash": "5651962d11d1"
   },
   "tr/notes/2022-degerlendirmesi": {
     "title": "2022 Değerlendirmesi",
     "description": "İstanbul gezileri, fotoğraf ve geride kalan İngilizce.",
-    "hash": "7914cc576788"
+    "hash": "2977d7707900"
   },
   "tr/notes/2022-hedeflerim": {
     "title": "2022 Hedeflerim",
     "description": "İstanbul'u semt semt gezmek, fotoğraf ve yeni iş.",
-    "hash": "6fb17986604d"
+    "hash": "8087e87f30e4"
   },
   "tr/notes/2024-degerlendirmesi": {
     "title": "2024 Değerlendirmesi",
     "description": "Nişan, yeni iş, tasarruf ve borsaya dönüş.",
-    "hash": "c074ac9f7198"
+    "hash": "646971af3174"
   },
   "tr/notes/2025-hedeflerim": {
     "title": "2025 Hedeflerim",
     "description": "Evlilik, Frontend Lead unvanı ve en az 15 yazı.",
-    "hash": "ab5366daf66d"
+    "hash": "da05076a9184"
   },
   "tr/notes/2025ten-2026ya-degerlendirme-ve-hedefler": {
     "title": "2025'ten 2026'ya: Değerlendirme ve Hedefler",
     "description": "Evlilik, Sakarya'da yeni ev ve daha anlamlı üretim.",
-    "hash": "397c0e3a1f60"
+    "hash": "40d3add64bf9"
   },
   "tr/notes/apex": {
     "title": "Apex",
     "description": "Senaryosu tahmin edilebilir, kovalamacası güçlü.",
-    "hash": "7c1d0faf64fa"
+    "hash": "a7964f2c1f40"
   },
   "tr/notes/cep-herkulu-naim-suleymanoglu": {
     "title": "Cep Herkülü: Naim Süleymanoğlu",
     "description": "Bulgaristan'da yaşanan acıları da yansıtan bir film.",
-    "hash": "39819d380527"
+    "hash": "2654e3a21196"
   },
   "tr/notes/dijital-bir-hayalet-gunlugu": {
     "title": "Dijital Bir Hayalet Günlüğü",
     "description": "Az görüntülense de nitelikli içerik üretmeye devam.",
-    "hash": "88523363e553"
+    "hash": "63c1ae2b7ccf"
   },
   "tr/notes/fatih-sultan-mehmed-dogunun-ve-batinin-efendisi": {
     "title": "Fâtih Sultan Mehmed - Doğu’nun ve Batı’nın Efendisi",
     "description": "İlber Ortaylı'dan düşünce insanı yönüyle Fatih.",
-    "hash": "0963e82ae0a9"
+    "hash": "27b086bc7ce5"
   },
   "tr/notes/footy-futbol-bilgini-sahaya-yansit": {
     "title": "Footy: Futbol Bilgini Sahaya Yansıt",
     "description": "Dört oyun modu ve haftalık kupalarla futbol platformu.",
-    "hash": "30771633efc6"
+    "hash": "f7a5d9381348"
   },
   "tr/notes/gelenekten-gelecege-ramazan-adabi-ve-teknik-hedefler": {
     "title": "Gelenekten Geleceğe: Ramazan Adabı",
     "description": "Mahyadan zimem defterine, yaşatmak istediğim gelenekler.",
-    "hash": "8ec06b775892"
+    "hash": "312c269dbd4b"
   },
   "tr/notes/google-maps-kisisel-listelerim": {
     "title": "Google Maps: Kişisel Listelerim",
     "description": "Tarihi yapılardan müzelere paylaştığım altı liste.",
-    "hash": "eb65c8caed8c"
+    "hash": "a51e969eb0ab"
   },
   "tr/notes/gunumuz-turkiyesi-2019": {
     "title": "Günümüz Türkiyesi 2019",
     "description": "Eğitimden medyaya eleştirilerim, çözüm olarak çalışmak.",
-    "hash": "7005b11b02a1"
+    "hash": "19d21ba572f3"
   },
   "tr/notes/gunumuz-turkiyesi-2025": {
     "title": "Günümüz Türkiyesi 2025",
     "description": "Kendimizden başlayıp üreterek düzelmek.",
-    "hash": "c0fdb8b916e4"
+    "hash": "7df12da3b3ee"
   },
   "tr/notes/ilgi-alanlarinizi-tek-tikla-takviminize-ekleyin": {
     "title": "İlgi Alanlarınızı Tek Tıkla Takviminize Ekleyin",
     "description": "Kandillerden maçlara, kendini güncelleyen abonelikler.",
-    "hash": "880d440f902c"
+    "hash": "da9d0a2f0bca"
   },
   "tr/notes/is-bulmak": {
     "title": "İş Bulmak",
     "description": "30'dan önce 30 listemde üstünü çizdiğim madde.",
-    "hash": "bdbcc3503fdb"
+    "hash": "58b36f281311"
   },
   "tr/notes/izmir-marmaris-oludeniz-tatili": {
     "title": "İzmir, Marmaris, Ölüdeniz Tatili",
     "description": "Üniversite arkadaşlarımla kod yazmadan geçen 10 gün.",
-    "hash": "aa1317db4822"
+    "hash": "df40c5e5ddcb"
   },
   "tr/notes/japonizm": {
     "title": "Japonizm",
     "description": "Japon kültürünü kavramlarıyla tanıtan bir kitap.",
-    "hash": "9ad4947657b3"
+    "hash": "554ad28794b9"
   },
   "tr/notes/kaliteli-yazilimci-nasil-olunur": {
     "title": "Kaliteli Yazılımcı Nasıl Olunur?",
     "description": "İyi kod yetmez, planlama ve iletişim de gerekir.",
-    "hash": "b9e6cfe3eab6"
+    "hash": "8f35d1c3ad44"
   },
   "tr/notes/kartvizit-tasarimim": {
     "title": "Kartvizit Tasarımım",
     "description": "Sıfırdan çizmek yerine hazır bir PSD şablonu.",
-    "hash": "b86810ccaf3d"
+    "hash": "ea7b62ecdc29"
   },
   "tr/notes/macbook-pro-m1-deneyimlerim": {
     "title": "MacBook Pro M1 Deneyimlerim",
     "description": "Hızı ve pili çok iyi, en büyük eksisi program uyumu.",
-    "hash": "772935d9901a"
+    "hash": "0d6adc1b3a6a"
   },
   "tr/notes/medya-kusatmasi-ve-ruhsuz-egitim-manevi-bosluktaki-zombi-nesil": {
     "title": "Medya Kuşatması ve Ruhsuz Eğitim: Manevi Boşluktaki Zombi Nesil",
     "description": "Okul baskınlarının ardında manevi bir boşluk görüyorum.",
-    "hash": "a8bf3b35535e"
+    "hash": "27ca17483b24"
   },
   "tr/notes/miyop-lazer-goz-ameliyati": {
     "title": "Miyop Lazer Göz Ameliyatı",
     "description": "Muayeneden 1,5 ay sonrasına no touch lazer deneyimim.",
-    "hash": "ec829567ed12"
+    "hash": "afb004e123b2"
   },
   "tr/notes/nevsehir-tatili": {
     "title": "Nevşehir Tatili",
     "description": "Kapadokya'da 4 gecenin rotası, maliyeti ve ipuçları.",
-    "hash": "25ac42b6667a"
+    "hash": "02fd65663f05"
   },
   "tr/notes/sait-kosk-hemdem": {
     "title": "Sait Köşk - Hemdem",
     "description": "Yazarın iç sesi Feride ile dinî soru-cevapları.",
-    "hash": "d5b7abcbed50"
+    "hash": "a9009f034ceb"
   },
   "tr/notes/satranc-blitz-deneyimim": {
     "title": "Satranç: Blitz Deneyimim",
     "description": "Yedi bin maçın günlük hayatta da işe yarayan dersleri.",
-    "hash": "e1b2b988a299"
+    "hash": "8de59c97632f"
   },
   "tr/notes/see": {
     "title": "See",
     "description": "Görme yetisini kaybetmiş bir dünyada aile ve güç.",
-    "hash": "5894e4e48560"
+    "hash": "c272f89caded"
   },
   "tr/notes/takvim-abonelikleri-zamani-zenginlestirin": {
     "title": "Takvim Abonelikleri: Zamanı Zenginleştirin",
     "description": "Önemli günleri elle eklemeden takip etmenin yolu.",
-    "hash": "18fe5563b3ab"
+    "hash": "7ac466145861"
   },
   "tr/notes/takvim-projemi-kullanan-tanimadigim-insanlar": {
     "title": "Takvim Projemi Kullanan Tanımadığım İnsanlar",
     "description": "Loglarda 24 saatte 109 Apple cihazı gördüm.",
-    "hash": "2eceb8a866dc"
+    "hash": "33c44077d5d8"
   },
   "tr/notes/the-imitation-game": {
     "title": "The Imitation Game",
     "description": "Alan Turing, Enigma ve iki gün üst üste izlediğim film.",
-    "hash": "565774b25b9b"
+    "hash": "11c0251b819e"
   },
   "tr/notes/the-queens-gambit": {
     "title": "The Queen's Gambit",
     "description": "Satranç detayları başarılı, bazı sahneleri gereksiz.",
-    "hash": "c721d4f36393"
+    "hash": "00d4db70b463"
   },
   "tr/notes/turkiye-israil-savasi-buyuk-hesaplasma": {
     "title": "Türkiye-İsrail Savaşı: Büyük Hesaplaşma",
     "description": "Son gelişmeleri neden savaş hazırlığı olarak okuyorum?",
-    "hash": "8288ba9b85de"
+    "hash": "54a78dde4028"
   },
   "tr/notes/walter-isaacson-gelecegi-kesfedenler": {
     "title": "Walter Isaacson - Geleceği Keşfedenler",
     "description": "Dijital çağın öncüleri, bol isimli uzun bir kitapta.",
-    "hash": "36d87a7f8ed9"
+    "hash": "adcb1c2c81bf"
   },
   "tr/notes/yan-yana": {
     "title": "Yan Yana",
     "description": "Can Dostum uyarlaması, sıcak ve keyifli.",
-    "hash": "2cb26c174922"
+    "hash": "b4ddb99db571"
   },
   "tr/notes/yapay-zekalar-arkamdan-ne-konusuyor": {
     "title": "Yapay Zekâlar Arkamdan Ne Konuşuyor?",
     "description": "Trend bir prompt'tan çıkan komik ve isabetli sohbet.",
-    "hash": "8a74e22f6ef3"
+    "hash": "e452059d80ee"
   },
   "tr/projects": {
     "title": "Projeler",
     "description": "Kendi geliştirdiğim açık kaynak ya da ücretsiz ürünleri ve araçları burada topluyorum.",
-    "hash": "3aefe5109343"
+    "hash": "ec6db3ca61f6"
   },
   "tr/uses": {
     "title": "Kullandıklarım",
     "description": "Her gün başına oturduğum masa, kullandığım araçlar ve projelerimde seçtiğim teknolojiler.",
-    "hash": "0a4ec0723c05"
+    "hash": "724ef021be34"
   }
 }

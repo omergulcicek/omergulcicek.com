@@ -1,11 +1,10 @@
 import { Link } from "@tanstack/react-router"
-import { Portre } from "portre/react"
 
-import { PORTRE_ID } from "@/constants/portre.constants"
 import { siteConfig } from "@/config/site.config"
 
 import { getLangParam } from "@/helpers/localized-url"
 
+import { LogoMark } from "@/components/shared/LogoMark"
 import {
   ContextMenu,
   ContextMenuContent,
@@ -29,9 +28,9 @@ export function SiteLogo() {
             aria-label={m.nav_home_label({ name: siteConfig.name })}
           />
         }
-        className="block shrink-0 rounded-md transition-[scale] duration-200 ease-out outline-none hover:scale-105 focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none"
+        className="logo-link block shrink-0 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
-        <Portre id={PORTRE_ID} size={28} popOut animated={false} />
+        <LogoMark className="size-7" />
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem render={<Link to="/{-$lang}/brand" params={params} />}>
