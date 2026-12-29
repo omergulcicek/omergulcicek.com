@@ -44,11 +44,6 @@
     fill: oklch(0.4 0.15 259);
   }
 
-  .logo-leaf {
-    fill: var(--logo-corner);
-  }
-
-  .logo-seed,
   .logo-glaze {
     fill: var(--logo-petal);
   }
