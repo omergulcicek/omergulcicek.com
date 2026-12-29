@@ -38,6 +38,21 @@
     fill: var(--logo-dot);
   }
 
+  /* ---------- On a wall of tiles ---------- */
+
+  .logo-grout {
+    fill: oklch(0.4 0.15 259);
+  }
+
+  .logo-leaf {
+    fill: var(--logo-corner);
+  }
+
+  .logo-seed,
+  .logo-glaze {
+    fill: var(--logo-petal);
+  }
+
   /* ---------- One part at a time ---------- */
 
   .logo-mark[data-part] :is(.logo-petal, .logo-corner, .logo-dot) {
