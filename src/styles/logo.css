@@ -41,7 +41,9 @@
   /* ---------- On a wall of tiles ---------- */
 
   .logo-grout {
-    fill: oklch(0.4 0.15 259);
+    fill: none;
+    stroke: oklch(0.42 0.16 259);
+    stroke-width: 2.5;
   }
 
   .logo-glaze {
