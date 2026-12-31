@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://omergulcicek.com/en">
-  <img src=".github/cover.webp" alt="The home page of omergulcicek.com" width="800" />
+  <img src=".github/cover.webp" alt="The logo of Ömer Gülçiçek: a rose made of four curly brackets" width="800" />
 </a>
 
 # omergulcicek.com
