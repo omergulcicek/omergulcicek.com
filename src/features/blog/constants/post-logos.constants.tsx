@@ -18,6 +18,8 @@ import { GitscoutIcon } from "@/components/shared/icons/gitscout"
 import { GoogleCalendarIcon } from "@/components/shared/icons/google-calendar"
 import { MicrosoftOutlookIcon } from "@/components/shared/icons/microsoft-outlook"
 import { NextjsIcon } from "@/components/shared/icons/nextjs"
+import { PortreIcon } from "@/components/shared/icons/portre"
+import { TakvimIcon } from "@/components/shared/icons/takvim"
 import { TanStackIcon } from "@/components/shared/icons/tanstack"
 import { ViraStackIcon } from "@/components/shared/icons/virastack"
 import { AngularIcon } from "@/features/blog/icons/angular"
@@ -73,12 +75,14 @@ export const POST_LOGOS: Partial<Record<string, Logo | (typeof TOPICS)["blog"]>>
   nuxt: NuxtIcon,
   outlook: MicrosoftOutlookIcon,
   playwright: PlaywrightIcon,
+  portre: PortreIcon,
   preact: PreactIcon,
   react: ReactMarkIcon,
   remix: RemixIcon,
   solid: SolidIcon,
   spotify: SpotifyIcon,
   svelte: SvelteIcon,
+  takvim: TakvimIcon,
   tanstack: TanStackIcon,
   virastack: ViraStackIcon,
   vite: ViteIcon,

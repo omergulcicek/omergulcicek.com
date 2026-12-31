@@ -64,6 +64,7 @@ export const NOTE_THUMBNAILS: Partial<Record<string, ReactNode>> = {
   "sait-kosk-hemdem": <NoteInnerVoiceThumbnail />,
   "kartvizit-tasarimim": <NoteBusinessCardThumbnail />,
   // The yearly series shares one drawing: a review shows a checked list, goals show a target.
+  "2026-degerlendirmesi": <NoteYearReviewThumbnail review={2026} goals={2027} />,
   "2025ten-2026ya-degerlendirme-ve-hedefler": (
     <NoteYearReviewThumbnail review={2025} goals={2026} />
   ),
