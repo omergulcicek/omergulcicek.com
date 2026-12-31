@@ -1,5 +1,6 @@
 import type { ComponentProps, ComponentType } from "react"
 
+import { LogoStory } from "@/components/shared/LogoStory"
 import { AddressDemo } from "@/features/blog/components/demos/AddressDemo"
 import { ButtonHierarchyDemo } from "@/features/blog/components/demos/ButtonHierarchyDemo"
 import {
@@ -48,6 +49,7 @@ const DEMOS: [component: string, name: DemoName, Demo: ComponentType<{ locale: L
   ["ClipPath", "clip-path", ClipPathDemo],
   ["CornerShape", "corner-shape", CornerShapeDemo],
   ["GitscoutCards", "gitscout-cards", GitscoutCardsDemo],
+  ["LogoStory", "logo-story", LogoStory],
   ["PickerIcon", "picker-icon", PickerIconDemo],
   ["PortreAvatar", "portre", PortreDemo],
   ["PortrePeople", "portre-people", PortrePeopleDemo],

@@ -5,6 +5,7 @@ export const DEMO_NAMES = [
   "clip-path",
   "corner-shape",
   "gitscout-cards",
+  "logo-story",
   "mask",
   "password",
   "picker-icon",

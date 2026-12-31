@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 import { DesignTokenThumbnail } from "@/features/blog/components/DesignTokenThumbnail"
 import { GitscoutThumbnail } from "@/features/blog/components/GitscoutThumbnail"
 import { LocalizationThumbnail } from "@/features/blog/components/LocalizationThumbnail"
+import { NewLogoThumbnail } from "@/features/blog/components/NewLogoThumbnail"
 import { ReactStateThumbnail } from "@/features/blog/components/ReactStateThumbnail"
 import { StateOfJsThumbnail } from "@/features/blog/components/StateOfJsThumbnail"
 import { ViraStackLogoThumbnail } from "@/features/blog/components/ViraStackLogoThumbnail"
@@ -12,6 +13,7 @@ import { ViraStackLogoThumbnail } from "@/features/blog/components/ViraStackLogo
  * post with a drawing enters the home page, a test asks to move the drawing here.
  */
 export const HOME_THUMBNAILS: Partial<Record<string, ReactNode>> = {
+  "yeni-logom": <NewLogoThumbnail />,
   "state-of-js-2026": <StateOfJsThumbnail />,
   "state-of-js-2026-frontend-highlights": <StateOfJsThumbnail />,
   gitscout: <GitscoutThumbnail />,
