@@ -34,7 +34,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "prepare": "husky",
-    "postinstall": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide"
+    "postinstall": "node scripts/compile-messages.ts"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [

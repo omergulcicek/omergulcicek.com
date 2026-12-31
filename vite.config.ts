@@ -6,6 +6,7 @@ import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react"
 import { nitro } from "nitro/vite"
 import { defineConfig } from "vite"
 
+import { PARAGLIDE_OPTIONS } from "./scripts/paraglide-options.ts"
 import { getPrerenderRoutes } from "./scripts/prerender-routes.ts"
 import { shareCards } from "./scripts/share-cards-plugin.ts"
 
@@ -69,29 +70,7 @@ const config = defineConfig({
     viteReact(),
     babel({ presets: [reactCompilerPreset()] }),
     shareCards(),
-    paraglideVitePlugin({
-      project: "./project.inlang",
-      outdir: "./src/paraglide",
-      // The URL alone decides the language: no redirect ever comes from a cookie or a header.
-      strategy: ["url", "baseLocale"],
-      urlPatterns: [
-        // Without this entry, the English home page comes out as `/en/`, which the router redirects.
-        {
-          pattern: "/",
-          localized: [
-            ["en", "/en"],
-            ["tr", "/"]
-          ]
-        },
-        {
-          pattern: "/:path(.*)?",
-          localized: [
-            ["en", "/en/:path(.*)?"],
-            ["tr", "/:path(.*)?"]
-          ]
-        }
-      ]
-    })
+    paraglideVitePlugin(PARAGLIDE_OPTIONS)
   ]
 })
 
