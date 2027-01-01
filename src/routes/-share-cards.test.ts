@@ -39,7 +39,7 @@ it.each(locales)("only says on the cards in %s what the pages say", (locale) => 
   >
   const texts = Object.values(messages).map((text) => String(text).replaceAll("*", ""))
   const pageIds = Object.keys(cards).filter(
-    (id) => id.startsWith(`${locale}/`) && id.split("/").length === 2
+    (id) => id.startsWith(`${locale}/`) && !posts.some((post) => post.id === id)
   )
 
   expect(pageIds.length).toBeGreaterThan(0)

@@ -28,12 +28,15 @@ import { Route as Char123LangChar125FilmsRouteImport } from './routes/{-$lang}/f
 import { Route as Char123LangChar125JourneyRouteImport } from './routes/{-$lang}/journey'
 import { Route as Char123LangChar125LibraryRouteImport } from './routes/{-$lang}/library'
 import { Route as Char123LangChar125NotesRouteImport } from './routes/{-$lang}/notes'
+import { Route as Char123LangChar125PrivacyRouteImport } from './routes/{-$lang}/privacy'
 import { Route as Char123LangChar125ProjectsRouteImport } from './routes/{-$lang}/projects'
 import { Route as Char123LangChar125UsesRouteImport } from './routes/{-$lang}/uses'
 import { Route as Char123LangChar125BlogSlugRouteImport } from './routes/{-$lang}/blog_.$slug'
 import { Route as Char123LangChar125BlogChar123slugChar125DotmdRouteImport } from './routes/{-$lang}/blog_.{$slug}[.]md'
 import { Route as Char123LangChar125NotesSlugRouteImport } from './routes/{-$lang}/notes_.$slug'
 import { Route as Char123LangChar125NotesChar123slugChar125DotmdRouteImport } from './routes/{-$lang}/notes_.{$slug}[.]md'
+import { Route as Char123LangChar125PrivacyPelerinRouteImport } from './routes/{-$lang}/privacy_.pelerin'
+import { Route as Char123LangChar125PrivacyPortreRouteImport } from './routes/{-$lang}/privacy_.portre'
 
 const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
   id: '/feed.xml',
@@ -134,6 +137,12 @@ const Char123LangChar125NotesRoute = Char123LangChar125NotesRouteImport.update({
   path: '/notes',
   getParentRoute: () => Char123LangChar125Route,
 } as any)
+const Char123LangChar125PrivacyRoute =
+  Char123LangChar125PrivacyRouteImport.update({
+    id: '/privacy',
+    path: '/privacy',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
 const Char123LangChar125ProjectsRoute =
   Char123LangChar125ProjectsRouteImport.update({
     id: '/projects',
@@ -169,6 +178,18 @@ const Char123LangChar125NotesChar123slugChar125DotmdRoute =
     path: '/notes/{$slug}.md',
     getParentRoute: () => Char123LangChar125Route,
   } as any)
+const Char123LangChar125PrivacyPelerinRoute =
+  Char123LangChar125PrivacyPelerinRouteImport.update({
+    id: '/privacy_/pelerin',
+    path: '/privacy/pelerin',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
+const Char123LangChar125PrivacyPortreRoute =
+  Char123LangChar125PrivacyPortreRouteImport.update({
+    id: '/privacy_/portre',
+    path: '/privacy/portre',
+    getParentRoute: () => Char123LangChar125Route,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/feed.xml': typeof FeedDotxmlRoute
@@ -189,6 +210,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/journey': typeof Char123LangChar125JourneyRoute
   '/{-$lang}/library': typeof Char123LangChar125LibraryRoute
   '/{-$lang}/notes': typeof Char123LangChar125NotesRoute
+  '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/projects': typeof Char123LangChar125ProjectsRoute
   '/{-$lang}/uses': typeof Char123LangChar125UsesRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
@@ -196,6 +218,8 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/blog/{$slug}.md': typeof Char123LangChar125BlogChar123slugChar125DotmdRoute
   '/{-$lang}/notes/$slug': typeof Char123LangChar125NotesSlugRoute
   '/{-$lang}/notes/{$slug}.md': typeof Char123LangChar125NotesChar123slugChar125DotmdRoute
+  '/{-$lang}/privacy/pelerin': typeof Char123LangChar125PrivacyPelerinRoute
+  '/{-$lang}/privacy/portre': typeof Char123LangChar125PrivacyPortreRoute
 }
 export interface FileRoutesByTo {
   '/feed.xml': typeof FeedDotxmlRoute
@@ -215,6 +239,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/journey': typeof Char123LangChar125JourneyRoute
   '/{-$lang}/library': typeof Char123LangChar125LibraryRoute
   '/{-$lang}/notes': typeof Char123LangChar125NotesRoute
+  '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/projects': typeof Char123LangChar125ProjectsRoute
   '/{-$lang}/uses': typeof Char123LangChar125UsesRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
@@ -222,6 +247,8 @@ export interface FileRoutesByTo {
   '/{-$lang}/blog/{$slug}.md': typeof Char123LangChar125BlogChar123slugChar125DotmdRoute
   '/{-$lang}/notes/$slug': typeof Char123LangChar125NotesSlugRoute
   '/{-$lang}/notes/{$slug}.md': typeof Char123LangChar125NotesChar123slugChar125DotmdRoute
+  '/{-$lang}/privacy/pelerin': typeof Char123LangChar125PrivacyPelerinRoute
+  '/{-$lang}/privacy/portre': typeof Char123LangChar125PrivacyPortreRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -243,6 +270,7 @@ export interface FileRoutesById {
   '/{-$lang}/journey': typeof Char123LangChar125JourneyRoute
   '/{-$lang}/library': typeof Char123LangChar125LibraryRoute
   '/{-$lang}/notes': typeof Char123LangChar125NotesRoute
+  '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/projects': typeof Char123LangChar125ProjectsRoute
   '/{-$lang}/uses': typeof Char123LangChar125UsesRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
@@ -250,6 +278,8 @@ export interface FileRoutesById {
   '/{-$lang}/blog_/{$slug}.md': typeof Char123LangChar125BlogChar123slugChar125DotmdRoute
   '/{-$lang}/notes_/$slug': typeof Char123LangChar125NotesSlugRoute
   '/{-$lang}/notes_/{$slug}.md': typeof Char123LangChar125NotesChar123slugChar125DotmdRoute
+  '/{-$lang}/privacy_/pelerin': typeof Char123LangChar125PrivacyPelerinRoute
+  '/{-$lang}/privacy_/portre': typeof Char123LangChar125PrivacyPortreRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -272,6 +302,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/journey'
     | '/{-$lang}/library'
     | '/{-$lang}/notes'
+    | '/{-$lang}/privacy'
     | '/{-$lang}/projects'
     | '/{-$lang}/uses'
     | '/{-$lang}/'
@@ -279,6 +310,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/blog/{$slug}.md'
     | '/{-$lang}/notes/$slug'
     | '/{-$lang}/notes/{$slug}.md'
+    | '/{-$lang}/privacy/pelerin'
+    | '/{-$lang}/privacy/portre'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/feed.xml'
@@ -298,6 +331,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/journey'
     | '/{-$lang}/library'
     | '/{-$lang}/notes'
+    | '/{-$lang}/privacy'
     | '/{-$lang}/projects'
     | '/{-$lang}/uses'
     | '/{-$lang}'
@@ -305,6 +339,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/blog/{$slug}.md'
     | '/{-$lang}/notes/$slug'
     | '/{-$lang}/notes/{$slug}.md'
+    | '/{-$lang}/privacy/pelerin'
+    | '/{-$lang}/privacy/portre'
   id:
     | '__root__'
     | '/feed.xml'
@@ -325,6 +361,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/journey'
     | '/{-$lang}/library'
     | '/{-$lang}/notes'
+    | '/{-$lang}/privacy'
     | '/{-$lang}/projects'
     | '/{-$lang}/uses'
     | '/{-$lang}/'
@@ -332,6 +369,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/blog_/{$slug}.md'
     | '/{-$lang}/notes_/$slug'
     | '/{-$lang}/notes_/{$slug}.md'
+    | '/{-$lang}/privacy_/pelerin'
+    | '/{-$lang}/privacy_/portre'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -481,6 +520,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125NotesRouteImport
       parentRoute: typeof Char123LangChar125Route
     }
+    '/{-$lang}/privacy': {
+      id: '/{-$lang}/privacy'
+      path: '/privacy'
+      fullPath: '/{-$lang}/privacy'
+      preLoaderRoute: typeof Char123LangChar125PrivacyRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
     '/{-$lang}/projects': {
       id: '/{-$lang}/projects'
       path: '/projects'
@@ -523,6 +569,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125NotesChar123slugChar125DotmdRouteImport
       parentRoute: typeof Char123LangChar125Route
     }
+    '/{-$lang}/privacy_/pelerin': {
+      id: '/{-$lang}/privacy_/pelerin'
+      path: '/privacy/pelerin'
+      fullPath: '/{-$lang}/privacy/pelerin'
+      preLoaderRoute: typeof Char123LangChar125PrivacyPelerinRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
+    '/{-$lang}/privacy_/portre': {
+      id: '/{-$lang}/privacy_/portre'
+      path: '/privacy/portre'
+      fullPath: '/{-$lang}/privacy/portre'
+      preLoaderRoute: typeof Char123LangChar125PrivacyPortreRouteImport
+      parentRoute: typeof Char123LangChar125Route
+    }
   }
 }
 
@@ -536,6 +596,7 @@ interface Char123LangChar125RouteChildren {
   Char123LangChar125JourneyRoute: typeof Char123LangChar125JourneyRoute
   Char123LangChar125LibraryRoute: typeof Char123LangChar125LibraryRoute
   Char123LangChar125NotesRoute: typeof Char123LangChar125NotesRoute
+  Char123LangChar125PrivacyRoute: typeof Char123LangChar125PrivacyRoute
   Char123LangChar125ProjectsRoute: typeof Char123LangChar125ProjectsRoute
   Char123LangChar125UsesRoute: typeof Char123LangChar125UsesRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
@@ -543,6 +604,8 @@ interface Char123LangChar125RouteChildren {
   Char123LangChar125BlogChar123slugChar125DotmdRoute: typeof Char123LangChar125BlogChar123slugChar125DotmdRoute
   Char123LangChar125NotesSlugRoute: typeof Char123LangChar125NotesSlugRoute
   Char123LangChar125NotesChar123slugChar125DotmdRoute: typeof Char123LangChar125NotesChar123slugChar125DotmdRoute
+  Char123LangChar125PrivacyPelerinRoute: typeof Char123LangChar125PrivacyPelerinRoute
+  Char123LangChar125PrivacyPortreRoute: typeof Char123LangChar125PrivacyPortreRoute
 }
 
 const Char123LangChar125RouteChildren: Char123LangChar125RouteChildren = {
@@ -555,6 +618,7 @@ const Char123LangChar125RouteChildren: Char123LangChar125RouteChildren = {
   Char123LangChar125JourneyRoute: Char123LangChar125JourneyRoute,
   Char123LangChar125LibraryRoute: Char123LangChar125LibraryRoute,
   Char123LangChar125NotesRoute: Char123LangChar125NotesRoute,
+  Char123LangChar125PrivacyRoute: Char123LangChar125PrivacyRoute,
   Char123LangChar125ProjectsRoute: Char123LangChar125ProjectsRoute,
   Char123LangChar125UsesRoute: Char123LangChar125UsesRoute,
   Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
@@ -564,6 +628,8 @@ const Char123LangChar125RouteChildren: Char123LangChar125RouteChildren = {
   Char123LangChar125NotesSlugRoute: Char123LangChar125NotesSlugRoute,
   Char123LangChar125NotesChar123slugChar125DotmdRoute:
     Char123LangChar125NotesChar123slugChar125DotmdRoute,
+  Char123LangChar125PrivacyPelerinRoute: Char123LangChar125PrivacyPelerinRoute,
+  Char123LangChar125PrivacyPortreRoute: Char123LangChar125PrivacyPortreRoute,
 }
 
 const Char123LangChar125RouteWithChildren =

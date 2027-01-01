@@ -154,6 +154,21 @@
     "description": "This is where I write, in Turkish, about films, books and current events, and look back on my goals at the end of the year.",
     "hash": "c4a9e744f13c"
   },
+  "en/privacy": {
+    "title": "Privacy",
+    "description": "Read which information my apps use, what they keep on the device and how to contact me about your data, on one page per app.",
+    "hash": "1879a9e96380"
+  },
+  "en/privacy/pelerin": {
+    "title": "Pelerin privacy policy",
+    "description": "See what Pelerin keeps on the phone, what is sent to Apple if Game Center is used and how sharing a score works in the game.",
+    "hash": "e31a5c4c72ae"
+  },
+  "en/privacy/portre": {
+    "title": "Portre privacy policy",
+    "description": "Which information the Portre website and the iPhone and iPad app use.",
+    "hash": "382b99ec2e1b"
+  },
   "en/projects": {
     "title": "Projects",
     "description": "This is where I keep the open-source or free products and tools I build.",
@@ -828,6 +843,21 @@
     "title": "Yapay Zekâlar Arkamdan Ne Konuşuyor?",
     "description": "Trend bir prompt'tan çıkan komik ve isabetli sohbet.",
     "hash": "e452059d80ee"
+  },
+  "tr/privacy": {
+    "title": "Gizlilik",
+    "description": "Uygulamalarımın hangi bilgileri kullandığını, neleri cihazda sakladığını ve verilerle ilgili bana nasıl ulaşılacağını buradan okuyabilirsin.",
+    "hash": "a13c6c522423"
+  },
+  "tr/privacy/pelerin": {
+    "title": "Pelerin gizlilik politikası",
+    "description": "Pelerin'in telefonda neleri sakladığı, Game Center kullanılırsa Apple'a nelerin gittiği ve skor paylaşımının nasıl çalıştığı.",
+    "hash": "46bac8469125"
+  },
+  "tr/privacy/portre": {
+    "title": "Portre gizlilik politikası",
+    "description": "Portre sitesinin ve iPhone, iPad uygulamasının hangi bilgileri kullandığı.",
+    "hash": "740c5d5a26d1"
   },
   "tr/projects": {
     "title": "Projeler",

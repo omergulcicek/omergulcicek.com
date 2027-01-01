@@ -101,5 +101,26 @@ export const SITE_PAGES = {
     description: (locale) => m.meta_brand_description({}, { locale }),
     label: (locale) => m.nav_brand({}, { locale }),
     type: "WebPage"
+  },
+  privacy: {
+    path: "/privacy",
+    title: (locale) => m.privacy_title({}, { locale }),
+    description: (locale) => m.privacy_description({}, { locale }),
+    label: (locale) => m.privacy_title({}, { locale }),
+    type: "CollectionPage"
+  },
+  privacyPelerin: {
+    path: "/privacy/pelerin",
+    title: (locale) => m.privacy_pelerin_title({}, { locale }),
+    description: (locale) => m.privacy_pelerin_description({}, { locale }),
+    label: (locale) => m.privacy_pelerin_title({}, { locale }),
+    type: "WebPage"
+  },
+  privacyPortre: {
+    path: "/privacy/portre",
+    title: (locale) => m.privacy_portre_title({}, { locale }),
+    description: (locale) => m.meta_privacy_portre_description({}, { locale }),
+    label: (locale) => m.privacy_portre_title({}, { locale }),
+    type: "WebPage"
   }
 } as const satisfies Record<string, SitePage>
