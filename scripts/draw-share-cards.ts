@@ -273,7 +273,10 @@ export async function drawShareCards(origin: string, { force = false } = {}) {
         .digest("hex")
         .slice(0, 12)
       const file = join(OUTPUT, `${id}.png`)
-      if (id.split("/").length > 2 && !/<(path|rect|circle|image|text|use)/.test(card.drawing)) {
+      if (
+        /^\w+\/(blog|notes)\//.test(id) &&
+        !/<(path|rect|circle|image|text|use)/.test(card.drawing)
+      ) {
         throw new Error(`The post ${id} has no drawing for its share card`)
       }
       record[id] = { title: toText(card.title), description: toText(card.description), hash }

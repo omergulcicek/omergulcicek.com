@@ -25,7 +25,8 @@ const readNames = (root: string, folder: string, extension: string) =>
 export function getPagePaths(root: string) {
   const pages = readNames(root, PAGES_FOLDER, ".tsx")
     .filter((name) => !name.includes("$"))
-    .map((name) => (name === "index" ? "" : `/${name}`))
+    // `privacy_.pelerin.tsx` is the page at `/privacy/pelerin`.
+    .map((name) => (name === "index" ? "" : `/${name.replace("_.", "/")}`))
 
   return LANGUAGE_PREFIXES.flatMap((prefix) => pages.map((page) => `${prefix}${page}` || "/"))
 }
