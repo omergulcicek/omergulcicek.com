@@ -9,7 +9,8 @@ import * as m from "@/paraglide/messages.js"
 /** The apps with a policy of their own. */
 const APPS = [
   { to: "/{-$lang}/privacy/pelerin", name: "Pelerin", summary: m.privacy_pelerin_summary },
-  { to: "/{-$lang}/privacy/portre", name: "Portre", summary: m.privacy_portre_summary }
+  { to: "/{-$lang}/privacy/portre", name: "Portre", summary: m.privacy_portre_summary },
+  { to: "/{-$lang}/privacy/siper", name: "Siper", summary: m.privacy_siper_summary }
 ] as const
 
 /** The content of the privacy page. */

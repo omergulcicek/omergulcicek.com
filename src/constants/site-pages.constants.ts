@@ -122,5 +122,12 @@ export const SITE_PAGES = {
     description: (locale) => m.meta_privacy_portre_description({}, { locale }),
     label: (locale) => m.privacy_portre_title({}, { locale }),
     type: "WebPage"
+  },
+  privacySiper: {
+    path: "/privacy/siper",
+    title: (locale) => m.privacy_siper_title({}, { locale }),
+    description: (locale) => m.privacy_siper_description({}, { locale }),
+    label: (locale) => m.privacy_siper_title({}, { locale }),
+    type: "WebPage"
   }
 } as const satisfies Record<string, SitePage>

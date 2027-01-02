@@ -169,6 +169,11 @@
     "description": "Which information the Portre website and the iPhone and iPad app use.",
     "hash": "382b99ec2e1b"
   },
+  "en/privacy/siper": {
+    "title": "Siper privacy policy",
+    "description": "See what Siper keeps on the phone, what is sent to Apple if Game Center is used and how inviting a friend works in the game.",
+    "hash": "6dab76c866f5"
+  },
   "en/projects": {
     "title": "Projects",
     "description": "This is where I keep the open-source or free products and tools I build.",
@@ -858,6 +863,11 @@
     "title": "Portre gizlilik politikası",
     "description": "Portre sitesinin ve iPhone, iPad uygulamasının hangi bilgileri kullandığı.",
     "hash": "740c5d5a26d1"
+  },
+  "tr/privacy/siper": {
+    "title": "Siper gizlilik politikası",
+    "description": "Siper'in telefonda neleri sakladığı, Game Center kullanılırsa Apple'a nelerin gittiği ve arkadaş davetinin nasıl çalıştığı.",
+    "hash": "5994ab02a3a3"
   },
   "tr/projects": {
     "title": "Projeler",
